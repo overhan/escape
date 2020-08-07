@@ -28,19 +28,19 @@ let scene_down = "";
 
 function preload () {
     // UI
-    this.load.html('input', 'assets/html/input.html');
-    this.load.svg('circle', 'assets/svg/circle.svg');
-    this.load.svg('rect', 'assets/svg/rect.svg');
+    this.load.html('input', '/game/assets/html/input.html');
+    this.load.svg('circle', '/game/assets/svg/circle.svg');
+    this.load.svg('rect', '/game/assets/svg/rect.svg');
 
     // Backgrounds
-    this.load.image('p1', 'assets/background/p1.jpeg');
-    this.load.image('p2', 'assets/background/p2.jpeg');
-    this.load.image('dark', 'assets/background/dark.jpeg');
-    this.load.image('light', 'assets/background/light.jpeg');
+    this.load.image('p1', '/game/assets/background/p1.jpeg');
+    this.load.image('p2', '/game/assets/background/p2.jpeg');
+    this.load.image('dark', '/game/assets/background/dark.jpeg');
+    this.load.image('light', '/game/assets/background/light.jpeg');
     
     // Audio
-    this.load.audio('door_sound', ['assets/audio/door.mp3']);
-    this.load.audio('switch_sound', ['assets/audio/switch.mp3']);
+    this.load.audio('door_sound', ['/game/assets/audio/door.mp3']);
+    this.load.audio('switch_sound', ['/game/assets/audio/switch.mp3']);
 }
 
 function create() {
