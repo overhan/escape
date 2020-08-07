@@ -1,0 +1,14 @@
+localhost:80 {
+  proxy /game engine:80 {
+    transparent
+  }
+  proxy /api site:3000 {
+    transparent
+  }
+  proxy / site:3000 {
+    transparent
+  }
+	log stdout
+	errors stdout
+  tls self_signed
+}
