@@ -12,3 +12,4 @@
 ## Endpoints
 - [http://localhost/game](http://localhost/game) game engine
 - [http://localhost](http://localhost) site
+- [http://localhost/admin/](http://localhost/admin/) Admin panel `admin@escape.de:password`
