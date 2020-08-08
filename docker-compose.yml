@@ -14,6 +14,7 @@ services:
     command: ./bin/start.sh
     volumes:
       - ./site:/usr/src/site/:cached
+      - ./game_configs:/usr/src/site/game_configs/:cached
       - bundle-cache:/usr/local/bundle:cached
     ports:
       - 3000
