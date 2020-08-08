@@ -37,7 +37,7 @@
                                 <li class="nav-item <%= params[:action] == 'about' ? 'active' : '' %>">
                                     <a class="nav-link tm-nav-link" href="/about">About</a>
                                 </li>
-                                <li class="nav-item <%= params[:controller] == 'codes' ? 'active' : '' %>">
+                                <li class="nav-item <%= params[:controller] == 'access_codes' ? 'active' : '' %>">
                                     <a class="nav-link tm-nav-link" href="/code">Code</a>
                                 </li>                            
                                 <li class="nav-item <%= params[:action] == 'contact' ? 'active' : '' %>">
@@ -52,6 +52,22 @@
             <div class="tm-row">
                 <div class="tm-col-left"></div>
                 <main class="tm-col-right">
+                  <% if flash[:notice] %>
+                  <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    <%= flash[:notice] %>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                  <% end %>
+                  <% if flash[:error] %>
+                  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <%= flash[:error] %>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                  <% end %>
                   <%= yield %>
                 </main>
             </div>

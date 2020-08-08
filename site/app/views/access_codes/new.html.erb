@@ -1,0 +1,13 @@
+<section class="tm-content">
+  <h2 class="mb-5 tm-content-title">Escape</h2>
+  <p class="mb-5">Escape is a virtual quest room. Buy your code and experience the magnificent puzzles.</p>
+  <!--<hr class="mb-5">-->
+  <p class="mb-5">You can share the code with your friends, but when any of you input the last key - the code becomes unavailable.</p>
+
+  <%= form_with(url: "/enter_code", method: "post") do %>
+    <div class="form-group mb-4">
+      <input type="text" name="access_code" class="form-control" placeholder="Access Code" required="" />
+    </div>
+    <input type="submit" class="btn btn-primary" value="Enter">
+  <% end %>
+</section>

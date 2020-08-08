@@ -5,4 +5,6 @@ Rails.application.routes.draw do
   root 'home#home'
   get '/about', to: 'home#about'
   get '/contact', to: 'home#contact'
+  get '/code', to: 'access_codes#new'
+  post '/enter_code', to: 'access_codes#enter'
 end
