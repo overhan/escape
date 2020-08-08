@@ -10,12 +10,18 @@ gem 'sass-rails', '>= 6'
 gem 'sprockets', '~> 4'
 gem 'sprockets-rails', :require => 'sprockets/railtie'
 
+# Admin
 gem 'activeadmin'
 gem 'devise'
 
+# Front
 gem 'jquery-rails'
 gem 'bootstrap'
 gem 'font-awesome-sass', '~> 5.13.0'
+
+# Api
+gem "apitome", github: "jejacks0n/apitome"
+gem 'rspec_api_documentation'
 
 # Reduces boot times through caching; required in config/boot.rb
 gem 'bootsnap', '>= 1.4.2', require: false
@@ -35,7 +41,8 @@ group :development do
 end
 
 group :test do
-
+  gem 'rspec-rails'
+  gem 'database_cleaner'
 end
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem

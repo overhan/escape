@@ -1,0 +1,45 @@
+{
+  "resources": [
+    {
+      "name": "Games",
+      "explanation": null,
+      "examples": [
+        {
+          "description": "Enter stage code",
+          "link": "games/enter_stage_code.json",
+          "groups": "all",
+          "route": "/api/v1/enter_code",
+          "method": "post"
+        },
+        {
+          "description": "Enter wrong stage code",
+          "link": "games/enter_wrong_stage_code.json",
+          "groups": "all",
+          "route": "/api/v1/enter_code",
+          "method": "post"
+        },
+        {
+          "description": "Get current game config",
+          "link": "games/get_current_game_config.json",
+          "groups": "all",
+          "route": "/api/v1/get_config",
+          "method": "get"
+        },
+        {
+          "description": "Return Not Authorized for enter_code",
+          "link": "games/return_not_authorized_for_enter_code.json",
+          "groups": "all",
+          "route": "/api/v1/enter_code",
+          "method": "post"
+        },
+        {
+          "description": "Return Not Authorized for get_config",
+          "link": "games/return_not_authorized_for_get_config.json",
+          "groups": "all",
+          "route": "/api/v1/get_config",
+          "method": "get"
+        }
+      ]
+    }
+  ]
+}

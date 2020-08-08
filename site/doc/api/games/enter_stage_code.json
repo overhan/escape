@@ -1,0 +1,52 @@
+{
+  "resource": "Games",
+  "resource_explanation": null,
+  "http_method": "POST",
+  "route": "/api/v1/enter_code",
+  "description": "Enter stage code",
+  "explanation": null,
+  "parameters": [
+    {
+      "required": true,
+      "name": "code",
+      "description": "Stage code"
+    }
+  ],
+  "response_fields": [
+
+  ],
+  "requests": [
+    {
+      "request_method": "POST",
+      "request_path": "/api/v1/enter_code",
+      "request_body": "code=testcode",
+      "request_headers": {
+        "Host": "example.org",
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Cookie": ""
+      },
+      "request_query_parameters": {
+      },
+      "request_content_type": "application/x-www-form-urlencoded",
+      "response_status": 200,
+      "response_status_text": "OK",
+      "response_body": "{\n  \"id\": \"stage2\",\n  \"title\": \"Stage2\",\n  \"code\": null\n}",
+      "response_headers": {
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-XSS-Protection": "1; mode=block",
+        "X-Content-Type-Options": "nosniff",
+        "X-Download-Options": "noopen",
+        "X-Permitted-Cross-Domain-Policies": "none",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Content-Type": "application/json; charset=utf-8",
+        "ETag": "W/\"0c408adfa32831de13c18ad27bc00954\"",
+        "Cache-Control": "max-age=0, private, must-revalidate",
+        "X-Request-Id": "59076356-095c-45b0-9441-ba6daf75fdb7",
+        "X-Runtime": "0.048321",
+        "Content-Length": "44"
+      },
+      "response_content_type": "application/json; charset=utf-8",
+      "curl": null
+    }
+  ]
+}
