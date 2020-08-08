@@ -1,0 +1,18 @@
+{
+  "id": "game1",
+  "title": "Game1",
+  "description": "Game 1 description",
+  "cover_image": "images/game1.jpg",
+  "stages": [
+    {
+      "id": "stage1",
+      "title": "Stage1",
+      "code": "123456"
+    },
+    {
+      "id": "stage2",
+      "title": "Stage2",
+      "code": "testcode"
+    }
+  ]
+}
