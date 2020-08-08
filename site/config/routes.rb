@@ -9,4 +9,11 @@ Rails.application.routes.draw do
   post '/enter_code', to: 'access_codes#enter'
   get '/choose_game', to: 'games#index'
   post '/do_choose_game', to: 'games#do_choose_game'
+
+  namespace :api do
+    namespace :v1 do
+      get '/get_config', to: 'games#get_config'
+      post '/enter_code', to: 'games#enter_code'
+    end
+  end
 end

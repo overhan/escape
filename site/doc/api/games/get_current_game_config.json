@@ -1,0 +1,47 @@
+{
+  "resource": "Games",
+  "resource_explanation": null,
+  "http_method": "GET",
+  "route": "/api/v1/get_config",
+  "description": "Get current game config",
+  "explanation": null,
+  "parameters": [
+
+  ],
+  "response_fields": [
+
+  ],
+  "requests": [
+    {
+      "request_method": "GET",
+      "request_path": "/api/v1/get_config",
+      "request_body": null,
+      "request_headers": {
+        "Host": "example.org",
+        "Cookie": ""
+      },
+      "request_query_parameters": {
+      },
+      "request_content_type": null,
+      "response_status": 200,
+      "response_status_text": "OK",
+      "response_body": "{\n  \"id\": \"game1\",\n  \"title\": \"Game1\",\n  \"description\": \"Game 1 description\",\n  \"cover_image\": \"images/game1.jpg\",\n  \"stages\": [\n    {\n      \"id\": \"stage1\",\n      \"title\": \"Stage1\",\n      \"code\": null\n    },\n    {\n      \"id\": \"stage2\",\n      \"title\": \"Stage2\",\n      \"code\": null\n    }\n  ]\n}",
+      "response_headers": {
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-XSS-Protection": "1; mode=block",
+        "X-Content-Type-Options": "nosniff",
+        "X-Download-Options": "noopen",
+        "X-Permitted-Cross-Domain-Policies": "none",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Content-Type": "application/json; charset=utf-8",
+        "ETag": "W/\"dfe4b7817278f5d627e3fca6b24795ca\"",
+        "Cache-Control": "max-age=0, private, must-revalidate",
+        "X-Request-Id": "e78d93e9-2a10-46f8-9154-6a3c4bac6f8d",
+        "X-Runtime": "0.051057",
+        "Content-Length": "199"
+      },
+      "response_content_type": "application/json; charset=utf-8",
+      "curl": null
+    }
+  ]
+}

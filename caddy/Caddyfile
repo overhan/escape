@@ -1,8 +1,8 @@
 localhost:80 {
-  proxy /game engine:80 {
+  proxy /api site:3000 {
     transparent
   }
-  proxy /api site:3000 {
+  proxy /game engine:80 {
     transparent
   }
   proxy / site:3000 {
