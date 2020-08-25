@@ -5,14 +5,483 @@
   "cover_image": "images/game1.jpg",
   "stages": [
     {
-      "id": "stage1",
-      "title": "Stage1",
-      "code": "123456"
+      "id": "entrance",
+      "code": "start",
+      "scenes": [
+        {
+          "id": "yard",
+          "background": "assets/background/6811.jpg",
+          "objects": [
+            {
+              "id": "staircase",
+              "x": 0.5,
+              "y": 0.5,
+              "width": 0.2,
+              "height": 0.3
+            }
+          ],
+          "interactive": {
+            "staircase": [
+              {
+                "actions": [
+                  {
+                    "type": "go_to_scene",
+                    "scene": "smile"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "smile",
+          "background": "assets/background/6827.jpg",
+          "objects": [
+            {
+              "id": "smile_door",
+              "x": 0.5,
+              "y": 0.5,
+              "width": 0.2,
+              "height": 0.3
+            }
+          ],
+          "interactive": {
+            "smile_door": [
+              {
+                "guard": {
+                  "type": "variable",
+                  "variable": "scene_basement_unlocked",
+                  "value": false
+                },
+                "actions": [
+                  {
+                    "type": "show_text",
+                    "text": "Enter code."
+                  }
+                ]
+              },
+              {
+                "guard": {
+                  "type": "variable",
+                  "variable": "scene_basement_unlocked",
+                  "value": true
+                },
+                "actions": [
+                  {
+                    "type": "go_to_scene",
+                    "scene": "smile"
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "actions": [
+                  {
+                    "type": "go_to_scene",
+                    "scene": "yard"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
     },
     {
-      "id": "stage2",
-      "title": "Stage2",
-      "code": "testcode"
+      "id": "basement",
+      "code": "HOTBOX",
+      "load_actions": [
+        {
+          "type": "set_variable",
+          "variable": "scene_basement_unlocked",
+          "value": true
+        }
+      ],
+      "scenes": [
+        {
+          "id": "box_room",
+          "background": "assets/background/6837.jpg",
+          "objects": [
+            {
+              "id": "box",
+              "x": 0.5,
+              "y": 0.5,
+              "width": 0.1,
+              "height": 0.1
+            },
+            {
+              "id": "lock_door",
+              "x": 0.8,
+              "y": 0.5,
+              "width": 0.1,
+              "height": 0.5
+            }
+          ],
+          "interactive": {
+            "box": [
+              {
+                "guard": {
+                  "type": "inventory_contains",
+                  "item": "key"
+                },
+                "actions": [
+                  {
+                    "type": "show_text",
+                    "text": "There is a key in the box."
+                  },
+                  {
+                    "type": "add_inventory",
+                    "item": "key"
+                  }
+                ]
+              },
+              {
+                "guard": {
+                  "type": "inventory_doesnt_contain",
+                  "item": "key"
+                },
+                "actions": [
+                  {
+                    "type": "show_text",
+                    "text": "The box is empty."
+                  }
+                ]
+              }
+            ],
+            "lock_door": [
+              {
+                "guard": {
+                  "type": "inventory_contains",
+                  "item": "key"
+                },
+                "actions": [
+                  {
+                    "type": "remove_inventory",
+                    "item": "key"
+                  },
+                  {
+                    "type": "go_to_scene",
+                    "scene": "puddle"
+                  }
+                ]
+              },
+              {
+                "guard": {
+                  "type": "inventory_doesnt_contain",
+                  "item": "key"
+                },
+                "actions": [
+                  {
+                    "type": "show_text",
+                    "text": "The door is locked."
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "actions": [
+                  {
+                    "type": "go_to_scene",
+                    "scene": "smile"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "puddle",
+          "background": "assets/background/6847.jpg",
+          "interactive": {
+            "down": [
+              {
+                "actions": [
+                  {
+                    "type": "go_to_scene",
+                    "scene": "box_room"
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "actions": [
+                  {
+                    "type": "go_to_scene",
+                    "scene": "machine"
+                  }
+                ]
+              }
+            ],
+            "up": [
+              {
+                "actions": [
+                  {
+                    "type": "go_to_scene",
+                    "scene": "flur"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "machine",
+          "background": "assets/background/6872.jpg",
+          "objects": [
+            {
+              "id": "display",
+              "x": 0.4,
+              "y": 0.1,
+              "width": 0.05,
+              "height": 0.05
+            }
+          ],
+          "interactive": {
+            "right": [
+              {
+                "actions": [
+                  {
+                    "type": "go_to_scene",
+                    "scene": "puddle"
+                  }
+                ]
+              }
+            ],
+            "display": [
+              {
+                "guard": {
+                  "type": "variable",
+                  "variable": "power_switched",
+                  "value": false
+                },
+                "actions": [
+                  {
+                    "type": "show_text",
+                    "text": "The display is black."
+                  }
+                ]
+              },
+              {
+                "guard": {
+                  "type": "variable",
+                  "variable": "power_switched",
+                  "value": true
+                },
+                "actions": [
+                  {
+                    "type": "show_text",
+                    "text": "Display says 335."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "flur",
+          "background": "assets/background/6850.jpg",
+          "objects": [
+            {
+              "id": "blue_door",
+              "x": 0.5,
+              "y": 0.5,
+              "width": 0.1,
+              "height": 0.7
+            }
+          ],
+          "interactive": {
+            "down": [
+              {
+                "actions": [
+                  {
+                    "type": "go_to_scene",
+                    "scene": "puddle"
+                  }
+                ]
+              }
+            ],
+            "blue_door": [
+              {
+                "guard": {
+                  "type": "variable",
+                  "variable": "scene_parking_unlocked",
+                  "value": false
+                },
+                "actions": [
+                  {
+                    "type": "show_text",
+                    "text": "Enter code."
+                  }
+                ]
+              },
+              {
+                "guard": {
+                  "type": "variable",
+                  "variable": "scene_parking_unlocked",
+                  "value": true
+                },
+                "actions": [
+                  {
+                    "type": "go_to_scene",
+                    "scene": "pillars"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "parking",
+      "code": "MOTOR",
+      "load_actions": [
+        {
+          "type": "set_variable",
+          "variable": "scene_parking_unlocked",
+          "value": true
+        }
+      ],
+      "scenes": [
+        {
+          "id": "pillars",
+          "background": "assets/background/6858.jpg",
+          "objects": [
+            {
+              "id": "p104",
+              "x": 0.7,
+              "y": 0.5,
+              "width": 0.1,
+              "height": 0.7
+            }
+          ],
+          "interactive": {
+            "down": [
+              {
+                "actions": [
+                  {
+                    "type": "go_to_scene",
+                    "scene": "flur"
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "actions": [
+                  {
+                    "type": "go_to_scene",
+                    "scene": "control_room"
+                  }
+                ]
+              }
+            ],
+            "p104": [
+              {
+                "actions": [
+                  {
+                    "type": "go_to_scene",
+                    "scene": "pillar_104"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "pillar_104",
+          "background": "assets/background/6864.jpg",
+          "interactive": {
+            "down": [
+              {
+                "actions": [
+                  {
+                    "type": "go_to_scene",
+                    "scene": "pillars"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "control_room",
+          "background": "assets/background/6866.jpg",
+          "objects": [
+            {
+              "id": "switch",
+              "x": 0.2,
+              "y": 0.5,
+              "width": 0.1,
+              "height": 0.1
+            }
+          ],
+          "interactive": {
+            "right": [
+              {
+                "actions": [
+                  {
+                    "type": "go_to_scene",
+                    "scene": "pillars"
+                  }
+                ]
+              }
+            ],
+            "switch": [
+              {
+                "guard": {
+                  "type": "variable",
+                  "variable": "power_switched",
+                  "value": false
+                },
+                "actions": [
+                  {
+                    "type": "show_text",
+                    "text": "You switch power ON."
+                  },
+                  {
+                    "type": "set_variable",
+                    "variable": "power_switched",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "guard": {
+                  "type": "variable",
+                  "variable": "power_switched",
+                  "value": true
+                },
+                "actions": [
+                  {
+                    "type": "show_text",
+                    "text": "You switch power OFF."
+                  },
+                  {
+                    "type": "set_variable",
+                    "variable": "power_switched",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "code": "335",
+      "scenes": [
+        {
+          "id": "win",
+          "background": "assets/background/win.jpg"
+        }
+      ]
     }
   ]
 }
+
