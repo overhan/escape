@@ -1,6 +1,7 @@
 module Api
   module V1
     class GamesController < ApplicationController
+      skip_before_action :verify_authenticity_token
       before_action :entered_code_json?
       before_action :get_game
 
