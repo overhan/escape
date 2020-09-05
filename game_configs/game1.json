@@ -7,16 +7,22 @@
     {
       "id": "entrance",
       "code": "start",
+      "load_actions": [
+        {
+            "type": "go_to_scene",
+            "scene": "yard"
+        }
+      ],
       "scenes": [
         {
           "id": "yard",
-          "background": "assets/background/6811.jpg",
+          "background": "6811.jpg",
           "objects": [
             {
               "id": "staircase",
-              "x": 0.5,
-              "y": 0.5,
-              "width": 0.2,
+              "x": 0.385,
+              "y": 0.7,
+              "width": 0.15,
               "height": 0.3
             }
           ],
@@ -35,14 +41,14 @@
         },
         {
           "id": "smile",
-          "background": "assets/background/6827.jpg",
+          "background": "6827.jpg",
           "objects": [
             {
               "id": "smile_door",
-              "x": 0.5,
-              "y": 0.5,
-              "width": 0.2,
-              "height": 0.3
+              "x": 0.48,
+              "y": 0.4,
+              "width": 0.15,
+              "height": 0.5
             }
           ],
           "interactive": {
@@ -69,7 +75,7 @@
                 "actions": [
                   {
                     "type": "go_to_scene",
-                    "scene": "smile"
+                    "scene": "box_room"
                   }
                 ]
               }
@@ -101,45 +107,52 @@
       "scenes": [
         {
           "id": "box_room",
-          "background": "assets/background/6837.jpg",
+          "background": "6837.jpg",
           "objects": [
             {
               "id": "box",
-              "x": 0.5,
-              "y": 0.5,
-              "width": 0.1,
-              "height": 0.1
+              "x": 0.49,
+              "y": 0.65,
+              "width": 0.15,
+              "height": 0.05
             },
             {
               "id": "lock_door",
-              "x": 0.8,
+              "x": 0.76,
               "y": 0.5,
-              "width": 0.1,
-              "height": 0.5
+              "width": 0.05,
+              "height": 0.9
             }
           ],
           "interactive": {
             "box": [
               {
                 "guard": {
-                  "type": "inventory_contains",
-                  "item": "key"
+                  "type": "variable",
+                  "variable": "key_taken",
+                  "value": false
                 },
                 "actions": [
                   {
                     "type": "show_text",
-                    "text": "There is a key in the box."
+                    "text": "There is a key in the box. You take it."
                   },
                   {
                     "type": "add_inventory",
                     "item": "key"
+                  },
+                  {
+                    "type": "set_variable",
+                    "variable": "key_taken",
+                    "value": true
                   }
                 ]
               },
               {
                 "guard": {
-                  "type": "inventory_doesnt_contain",
-                  "item": "key"
+                  "type": "variable",
+                  "variable": "key_taken",
+                  "value": true
                 },
                 "actions": [
                   {
@@ -160,6 +173,24 @@
                     "type": "remove_inventory",
                     "item": "key"
                   },
+                  {
+                    "type": "set_variable",
+                    "variable": "key_door_open",
+                    "value": true
+                  },
+                  {
+                    "type": "go_to_scene",
+                    "scene": "puddle"
+                  }
+                ]
+              },
+              {
+                "guard": {
+                  "type": "variable",
+                  "variable": "key_door_open",
+                  "value": true
+                },
+                "actions": [
                   {
                     "type": "go_to_scene",
                     "scene": "puddle"
@@ -193,7 +224,7 @@
         },
         {
           "id": "puddle",
-          "background": "assets/background/6847.jpg",
+          "background": "6847.jpg",
           "interactive": {
             "down": [
               {
@@ -229,14 +260,14 @@
         },
         {
           "id": "machine",
-          "background": "assets/background/6872.jpg",
+          "background": "6872.jpg",
           "objects": [
             {
               "id": "display",
-              "x": 0.4,
-              "y": 0.1,
-              "width": 0.05,
-              "height": 0.05
+              "x": 0.448,
+              "y": 0.16,
+              "width": 0.08,
+              "height": 0.1
             }
           ],
           "interactive": {
@@ -282,14 +313,14 @@
         },
         {
           "id": "flur",
-          "background": "assets/background/6850.jpg",
+          "background": "6850.jpg",
           "objects": [
             {
               "id": "blue_door",
-              "x": 0.5,
-              "y": 0.5,
-              "width": 0.1,
-              "height": 0.7
+              "x": 0.54,
+              "y": 0.4,
+              "width": 0.07,
+              "height": 0.5
             }
           ],
           "interactive": {
@@ -348,14 +379,14 @@
       "scenes": [
         {
           "id": "pillars",
-          "background": "assets/background/6858.jpg",
+          "background": "6858.jpg",
           "objects": [
             {
               "id": "p104",
-              "x": 0.7,
-              "y": 0.5,
-              "width": 0.1,
-              "height": 0.7
+              "x": 0.745,
+              "y": 0.38,
+              "width": 0.07,
+              "height": 0.37
             }
           ],
           "interactive": {
@@ -393,7 +424,7 @@
         },
         {
           "id": "pillar_104",
-          "background": "assets/background/6864.jpg",
+          "background": "6864.jpg",
           "interactive": {
             "down": [
               {
@@ -409,14 +440,14 @@
         },
         {
           "id": "control_room",
-          "background": "assets/background/6866.jpg",
+          "background": "6866.jpg",
           "objects": [
             {
               "id": "switch",
-              "x": 0.2,
-              "y": 0.5,
-              "width": 0.1,
-              "height": 0.1
+              "x": 0.195,
+              "y": 0.478,
+              "width": 0.01,
+              "height": 0.05
             }
           ],
           "interactive": {
@@ -475,10 +506,16 @@
     {
       "id": "finish",
       "code": "335",
+      "load_actions": [
+        {
+           "type": "go_to_scene",
+           "scene": "win"
+        }
+      ],
       "scenes": [
         {
           "id": "win",
-          "background": "assets/background/win.jpg"
+          "background": "win.jpg"
         }
       ]
     }

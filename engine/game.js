@@ -1,5 +1,16 @@
 let X = 1200;
 let Y = 600
+
+let BACKGROUNDS_PATH = '/game/assets/background/';
+
+function bg_image(scene_id) {
+    return scene_id + '_bg';
+}
+
+function bg_url(scene) {
+    return BACKGROUNDS_PATH + scene.background;
+}
+
 let config = {
     type: Phaser.AUTO,
     parent: 'game',
@@ -14,178 +25,71 @@ let config = {
     height: Y,
     scene: {
         preload: preload,
-        create: create
+        create: create,
+//        update: update
     }
 };
 
 let game = new Phaser.Game(config);
-let current_scene = "p1";
-let light_on = false;
-let scene_left = "";
-let scene_right = "";
-let scene_up = "";
-let scene_down = "";
 
 function preload () {
-    // UI
-    this.load.html('input', '/game/assets/html/input.html');
-    this.load.svg('circle', '/game/assets/svg/circle.svg');
-    this.load.svg('rect', '/game/assets/svg/rect.svg');
+    this.objects = {};
+    this.backgrounds = {};
+    this.scenes = {};
+    this.game_state = {};
+    this.game_state.current_scene = null;
+    this.game_state.current_stage = null;
+    this.game_state.variables = {};
+    this.game_state.inventory = [];
 
-    // Backgrounds
-    this.load.image('p1', '/game/assets/background/p1.jpeg');
-    this.load.image('p2', '/game/assets/background/p2.jpeg');
-    this.load.image('dark', '/game/assets/background/dark.jpeg');
-    this.load.image('light', '/game/assets/background/light.jpeg');
-    
-    // Audio
-    this.load.audio('door_sound', ['/game/assets/audio/door.mp3']);
-    this.load.audio('switch_sound', ['/game/assets/audio/switch.mp3']);
+    load_general_ui(this);
+}
+
+function load_general_ui(phaser_scene) {
+    phaser_scene.load.html('input', '/game/assets/html/input.html');
+    phaser_scene.load.svg('circle', '/game/assets/svg/circle.svg');
+    phaser_scene.load.svg('rect', '/game/assets/svg/rect.svg');
 }
 
 function create() {
-    // Arrows
-    this.left_arrow = this.add.image(70, Y-70, 'circle');
-    arrowHover(this.left_arrow);
-    this.left_arrow.on('pointerdown', left_arrow_click.bind(this));
-
-    this.right_arrow = this.add.image(X-70, Y-70, 'circle');
-    arrowHover(this.right_arrow);
-    this.right_arrow.on('pointerdown', right_arrow_click.bind(this));
+    create_general_ui(this);
+    load_initial_stage(this);
     
-    this.up_arrow = this.add.image(X/2, 70, 'circle');
-    arrowHover(this.up_arrow);
-    this.up_arrow.on('pointerdown', up_arrow_click.bind(this));
-
-    this.down_arrow = this.add.image(X/2, Y-150, 'circle');
-    arrowHover(this.down_arrow);
-    this.down_arrow.on('pointerdown', down_arrow_click.bind(this));
-
-    // Code
-    this.add.dom( X/2, Y - 50).createFromCache('input');
-    document.getElementById('code_form').addEventListener('submit', codeSubmit);
-
-    // Backgrounds
-    this.backgrounds = {}
-    this.backgrounds['p1'] = this.add.image(X/2, Y/2, 'p1').setDisplaySize(X, Y).setVisible(false).setDepth(-1);
-    this.backgrounds['p2'] = this.add.image(X/2, Y/2, 'p2').setDisplaySize(X, Y).setVisible(false).setDepth(-1);
-    this.backgrounds['dark'] = this.add.image(X/2, Y/2, 'dark').setDisplaySize(X, Y).setVisible(false).setDepth(-1);
-    this.backgrounds['light'] = this.add.image(X/2, Y/2, 'light').setDisplaySize(X, Y).setVisible(false).setDepth(-1);
-
-    // Objects
-    this.hover_areas = {}
-    this.hover_areas['knob'] = this.add.image(630, 165, 'rect').setDisplaySize(30, 30).setVisible(false);
-    areaHover(this.hover_areas['knob']);
-    this.hover_areas['knob'].on('pointerdown', () => {
-        this.sound.play('door_sound');
-        if (light_on) {
-            switch_to_scene(this, "light");
-        } else {
-            switch_to_scene(this, "dark");
-        }
-    });
-    
-    
-    this.hover_areas['switch'] = this.add.image(340, 145, 'rect').setDisplaySize(45, 105).setVisible(false);
-    areaHover(this.hover_areas['switch']);
-    this.hover_areas['switch'].on('pointerdown', () => {
-        this.sound.play('switch_sound');
-        light_on = !light_on;
-        if (light_on) {
-            switch_to_scene(this, "light");
-        } else {
-            switch_to_scene(this, "dark");
-        }
-    });
-
-    // Audio
-    this.sound.add('door_sound');
-    this.sound.add('switch_sound');
-
-    switch_to_scene(this, current_scene);
+//    text = this.add.text(10, 10, '', { fill: '#00ff00', font: '32px' }).setDepth(1);
 }
 
-function switch_to_scene(phaser_scene, scene_name) {
-    phaser_scene.left_arrow.setVisible(false);
-    phaser_scene.right_arrow.setVisible(false);
-    phaser_scene.up_arrow.setVisible(false);
-    phaser_scene.down_arrow.setVisible(false);
-    scene_left = "";
-    scene_right = "";
-    scene_up = "";
-    scene_down = "";
+//function update ()
+//{
+//    var pointer = this.input.activePointer;
+//    text.setText([
+//        'x: ' + (pointer.worldX / X),
+//        'y: ' + (pointer.worldY / Y),
+//    ]);
+//}
 
-    phaser_scene.backgrounds[current_scene].setVisible(false);
-    phaser_scene.backgrounds[scene_name].setVisible(true);
-
-    if (current_scene == "p1") {
-        leave_p1(phaser_scene);
-    }
-    if (current_scene == "p2") {
-        leave_p2(phaser_scene);
-    }
-    if (current_scene == "dark") {
-        leave_dark(phaser_scene);
-    }
-    if (current_scene == "light") {
-        leave_light(phaser_scene);
-    }
-
-    if (scene_name == "p1") {
-        switch_to_p1(phaser_scene);
-    }
-    if (scene_name == "p2") {
-        switch_to_p2(phaser_scene);
-    }
-    if (scene_name == "dark") {
-        switch_to_dark(phaser_scene);
-    }
-    if (scene_name == "light") {
-        switch_to_light(phaser_scene);
-    }
-    current_scene = scene_name;
-
-    phaser_scene.left_arrow.setVisible(scene_left !== "");
-    phaser_scene.right_arrow.setVisible(scene_right !== "");
-    phaser_scene.up_arrow.setVisible(scene_up !== "");
-    phaser_scene.down_arrow.setVisible(scene_down !== "");
+function load_initial_stage(phaser_scene) {
+    process_code(phaser_scene, 'start');
 }
 
-function switch_to_p1(phaser_scene) {
-    scene_right = "p2";
+function create_general_ui(phaser_scene) {
+    create_arrow(phaser_scene, 0.0583 * X, 0.8833 * Y, 'left');
+    create_arrow(phaser_scene, 0.9417 * X, 0.8833 * Y, 'right');
+    create_arrow(phaser_scene, 0.5 * X, 0.1167 * Y, 'up');
+    create_arrow(phaser_scene, 0.5 * X, 0.75 * Y, 'down');
+
+    phaser_scene.add.dom(0.5 * X, 0.9167 * Y).createFromCache('input');
+    document.getElementById('code_form').addEventListener('submit', submit_code.bind(phaser_scene));
 }
 
-function leave_p1(phaser_scene) {}
-
-function switch_to_p2(phaser_scene) {
-    scene_left = "p1";
-
-    phaser_scene.hover_areas['knob'].setVisible(true);
+function create_arrow(phaser_scene, x, y, name) {
+    phaser_scene.objects[name] = phaser_scene.add.image(x, y, 'circle');
+    phaser_scene.objects[name].setDisplaySize(0.0833 * X, 0.1667 * Y);
+    arrow_hover(phaser_scene.objects[name]);
+    phaser_scene.objects[name].on('pointerdown', object_clicked.bind(null, phaser_scene, name));
+    phaser_scene.objects[name].setVisible(false);
 }
 
-function leave_p2(phaser_scene) {
-    phaser_scene.hover_areas['knob'].setVisible(false);
-}
-
-function switch_to_light(phaser_scene) {
-    scene_down = "p2";
-    phaser_scene.hover_areas['switch'].setVisible(true);
-}
-
-function leave_light(phaser_scene) {
-    phaser_scene.hover_areas['switch'].setVisible(false);
-}
-
-function switch_to_dark(phaser_scene) {
-    scene_down = "p2";
-    phaser_scene.hover_areas['switch'].setVisible(true);
-}
-
-function leave_dark(phaser_scene) {
-    phaser_scene.hover_areas['switch'].setVisible(false);
-}
-
-function arrowHover(arrow) {
+function arrow_hover(arrow) {
     arrow.setInteractive({ useHandCursor: true });
     arrow.setAlpha(0.7);
     arrow.on('pointerover', () => {
@@ -196,31 +100,133 @@ function arrowHover(arrow) {
     });
 }
 
-function left_arrow_click() {
-    if (scene_left) {
-        switch_to_scene(this, scene_left);
+function submit_code(event) {
+    event.preventDefault();
+    code = document.getElementById('code_input').value;
+    document.getElementById('code_input').value = '';
+    process_code(this, code);
+}
+
+function process_code(phaser_scene, code) {
+    let xhttp = new XMLHttpRequest();
+
+    xhttp.onreadystatechange = function() {
+        if (this.readyState === 4 && this.status === 200) {
+            if (code !== 'start') {
+                alert("Correct code " + code);
+            }
+            load_stage(phaser_scene, JSON.parse(this.responseText));
+        } else if (this.readyState === 4 && this.status === 404) {
+            alert("Wrong code " + code);
+        }
+    }
+
+    xhttp.open("POST", "/api/v1/enter_code", true);
+    xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xhttp.send("code=" + code);
+}
+
+function load_stage(phaser_scene, stage) {
+    preload_stage(phaser_scene, stage);
+    phaser_scene.load.start();
+    phaser_scene.load.once('complete', create_stage.bind(null, phaser_scene, stage));
+}
+
+function preload_stage(phaser_scene, stage) {
+    preload_scene_backgrounds(phaser_scene, stage);
+}
+
+function preload_scene_backgrounds(phaser_scene, stage) {
+    for (let i = 0; i < stage.scenes.length; i++) {
+        const scene = stage.scenes[i];
+        phaser_scene.scenes[scene.id] = scene;
+        phaser_scene.load.image(bg_image(scene.id), bg_url(scene));
     }
 }
 
-function right_arrow_click() {
-    if (scene_right) {
-        switch_to_scene(this, scene_right);
+function create_stage(phaser_scene, stage) {
+    create_variables(phaser_scene, stage);
+    create_objects(phaser_scene, stage);
+    create_scenes(phaser_scene, stage);
+    if ('load_actions' in stage) {
+        process_actions(phaser_scene, stage.load_actions);
     }
 }
 
-function up_arrow_click() {
-    if (scene_up) {
-        switch_to_scene(this, scene_up);
+function create_variables(phaser_scene, stage) {
+    let variables = gather_variable_names(stage);
+    for (let i = 0; i < variables.length; i++) {
+        let variable = variables[i];
+        if (!(variable in phaser_scene.game_state.variables)) {
+            phaser_scene.game_state.variables[variable] = false;
+        }
     }
 }
 
-function down_arrow_click() {
-    if (scene_down) {
-        switch_to_scene(this, scene_down);
+function gather_variable_names(stage) {
+    variables = [];
+    actions = [];
+    if ('load_actions' in stage) {
+        for (let i = 0; i < stage.load_actions.length; i++) {
+            actions.push(stage.load_actions[i]);
+        }
+    }
+    for (let i = 0; i < stage.scenes.length; i++) {
+        let scene = stage.scenes[i];
+        if ('interactive' in scene) {
+            for (const obj in scene.interactive) {
+                let interactions = scene.interactive[obj];
+                for (let j = 0; j < interactions.length; j++) {
+                    let interaction = interactions[j];
+                    if ('guard' in interaction && interaction.guard.type === 'variable') {
+                        variables.push(interaction.guard.variable);
+                    }
+                    for (let k = 0; k < interaction.actions.length; k++) {
+                        actions.push(interaction.actions[k]);
+                    }
+                }
+            }
+        }
+    }
+
+    for (let i = 0; i < actions.length; i++) {
+        let action = actions[i];
+        if (action.type === 'set_variable') {
+            variables.push(action.variable);
+        }
+    }
+    return variables;
+}
+
+function create_objects(phaser_scene, stage) {
+    let objects = gather_objects(stage);
+    for (let i = 0; i < objects.length; i++) {
+        create_object(phaser_scene, objects[i]);
     }
 }
 
-function areaHover(area) {
+function gather_objects(stage) {
+    let objects = [];
+    for (let i = 0; i < stage.scenes.length; i++) {
+        let scene = stage.scenes[i];
+        if ('objects' in scene) {
+            for (let j = 0; j < scene.objects.length; j++) {
+                objects.push(scene.objects[j]);
+            }
+        }
+    }
+    return objects;
+}
+
+function create_object(phaser_scene, object) {
+    phaser_scene.objects[object.id] = phaser_scene.add.image(object.x * X, object.y * Y, 'rect');
+    phaser_scene.objects[object.id].setDisplaySize(object.width * X, object.height * Y);
+    area_hover(phaser_scene.objects[object.id]);
+    phaser_scene.objects[object.id].on('pointerdown', object_clicked.bind(null, phaser_scene, object.id));
+    phaser_scene.objects[object.id].setVisible(false);
+}
+
+function area_hover(area) {
     area.setInteractive({ useHandCursor: true });
     area.setAlpha(0.000001);
     //area.setAlpha(0.5);
@@ -232,8 +238,115 @@ function areaHover(area) {
     });
 }
 
-function codeSubmit(event) {
-    alert("Wrong code: " + document.getElementById('code_input').value);
-    event.preventDefault();
+function create_scenes(phaser_scene, stage) {
+    for (let i = 0; i < stage.scenes.length; i++) {
+        const scene = stage.scenes[i];
+        phaser_scene.backgrounds[scene.id] = phaser_scene.add.image(X/2, Y/2, bg_image(scene.id))
+                                                .setDisplaySize(X, Y)
+                                                .setVisible(false)
+                                                .setDepth(-1);
+    }
+}
+
+
+function check_guard(game_state, guard) {
+    if (guard.type === 'variable') {
+        return game_state.variables[guard.variable] === guard.value;
+    }
+    else if (guard.type === 'inventory_contains') {
+        return game_state.inventory.includes(guard.item);
+    }
+    else if (guard.type === 'inventory_doesnt_contain') {
+        return !game_state.inventory.includes(guard.item);
+    }
+}
+
+function process_actions(phaser_scene, actions) {
+    for (let i = 0; i < actions.length; i++) {
+        process_action(phaser_scene, actions[i]);
+    }
+}
+
+function process_action(phaser_scene, action) {
+    if (action.type === 'go_to_scene') {
+        change_scene(phaser_scene, action.scene);
+    }
+    else if (action.type === 'show_text') {
+        show_text(phaser_scene, action.text);
+    }
+    else if (action.type === 'set_variable') {
+        phaser_scene.game_state.variables[action.variable] = action.value;
+    }
+    else if (action.type === 'add_inventory') {
+        //TODO UI
+        phaser_scene.game_state.inventory.push(action.item);
+    }
+    else if (action.type === 'remove_inventory') {
+        //TODO UI
+        const index = phaser_scene.game_state.inventory.indexOf(action.item);
+        if (index > -1) {
+            phaser_scene.game_state.inventory.splice(index, 1);
+        }
+    }
+}
+
+function show_text(phaser_scene, text) {
+    //TODO proper implementation
+    alert(text);
+}
+
+function change_scene(phaser_scene, new_scene_id) {
+    if (phaser_scene.game_state.current_scene !== null) {
+        leave_current_scene(phaser_scene);
+    }
+    enter_scene(phaser_scene, new_scene_id);
+}
+
+function leave_current_scene(phaser_scene) {
+    const cur_scene_id = phaser_scene.game_state.current_scene;
+    phaser_scene.backgrounds[cur_scene_id].setVisible(false);
+    if ('interactive' in phaser_scene.scenes[cur_scene_id]) {
+        for (const obj in phaser_scene.scenes[cur_scene_id].interactive) {
+            phaser_scene.objects[obj].setVisible(false);
+        }
+    }
+    phaser_scene.game_state.current_scene = null;
+}
+
+function enter_scene(phaser_scene, new_scene_id) {
+    phaser_scene.game_state.current_scene = new_scene_id;
+    phaser_scene.backgrounds[new_scene_id].setVisible(true);
+    if ('interactive' in phaser_scene.scenes[new_scene_id]) {
+        for (const obj in phaser_scene.scenes[new_scene_id].interactive) {
+            const interactions = phaser_scene.scenes[new_scene_id].interactive[obj];
+            if (check_active_interaction(phaser_scene, interactions)) {
+                phaser_scene.objects[obj].setVisible(true);
+            }
+        }
+    }
+}
+
+function check_active_interaction(phaser_scene, interactions) {
+    for (let i = 0; i < interactions.length; i++) {
+        if (!('guard' in interactions[i])) {
+            return true;
+        } else {
+            if (check_guard(phaser_scene.game_state, interactions[i].guard)) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+function object_clicked(phaser_scene, object_name) {
+    const cur_scene_id = phaser_scene.game_state.current_scene;
+    const interactions = phaser_scene.scenes[cur_scene_id].interactive[object_name];
+    for (let i = 0; i < interactions.length; i++) {
+        if (!('guard' in interactions[i]) || check_guard(phaser_scene.game_state, interactions[i].guard)) {
+            process_actions(phaser_scene, interactions[i].actions)
+            return;
+        }
+    }
 }
 
