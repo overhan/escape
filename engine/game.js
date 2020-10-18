@@ -98,6 +98,7 @@ function create_code_input(phaser_scene) {
     document.getElementById('hint1').addEventListener('click', show_hint.bind(null, phaser_scene, "hint1"));
     document.getElementById('hint2').addEventListener('click', show_hint.bind(null, phaser_scene, "hint2"));
     document.getElementById('hint3').addEventListener('click', show_hint.bind(null, phaser_scene, "hint3"));
+    phaser_scene.ui['input'].setAlpha(0.6);
     phaser_scene.ui['input'].setVisible(false);
 }
 
