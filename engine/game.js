@@ -1,5 +1,5 @@
-let X = 1200;
-let Y = 600
+let X = 1366;
+let Y = 768;
 
 let BACKGROUNDS_PATH = '/game/assets/background/';
 
@@ -74,8 +74,8 @@ function load_initial_stage(phaser_scene) {
 }
 
 function create_general_ui(phaser_scene) {
-    create_arrow(phaser_scene, 0.0583 * X, 0.8833 * Y, 'left');
-    create_arrow(phaser_scene, 0.9417 * X, 0.8833 * Y, 'right');
+    create_arrow(phaser_scene, 0.0583 * X, 0.5 * Y, 'left');
+    create_arrow(phaser_scene, 0.9417 * X, 0.5 * Y, 'right');
     create_arrow(phaser_scene, 0.5 * X, 0.1167 * Y, 'up');
     create_arrow(phaser_scene, 0.5 * X, 0.75 * Y, 'down');
 
@@ -85,7 +85,8 @@ function create_general_ui(phaser_scene) {
 
 function create_arrow(phaser_scene, x, y, name) {
     phaser_scene.objects[name] = phaser_scene.add.image(x, y, 'circle');
-    phaser_scene.objects[name].setDisplaySize(0.0833 * X, 0.1667 * Y);
+    const arrow_size = 0.0833 * X;
+    phaser_scene.objects[name].setDisplaySize(arrow_size, arrow_size);
     arrow_hover(phaser_scene.objects[name]);
     phaser_scene.objects[name].on('pointerdown', object_clicked.bind(null, phaser_scene, name));
     phaser_scene.objects[name].setVisible(false);
@@ -94,6 +95,7 @@ function create_arrow(phaser_scene, x, y, name) {
 function create_code_input(phaser_scene) {
     phaser_scene.ui['input'] = phaser_scene.add.dom(0.5 * X, 0.9167 * Y).createFromCache('input');
     document.getElementById('code_form').addEventListener('submit', submit_code.bind(phaser_scene));
+    phaser_scene.ui['input'].setVisible(false);
 }
 
 function create_message_box(phaser_scene) {
@@ -153,12 +155,9 @@ function process_code(phaser_scene, code) {
 
     xhttp.onreadystatechange = function() {
         if (this.readyState === 4 && this.status === 200) {
-            if (code !== 'start') {
-                alert("Correct code " + code);
-            }
             load_stage(phaser_scene, JSON.parse(this.responseText));
         } else if (this.readyState === 4 && this.status === 404) {
-            alert("Wrong code " + code);
+            show_text(phaser_scene, "Wrong code " + code);
         }
     }
 
@@ -346,6 +345,9 @@ function leave_current_scene(phaser_scene) {
             phaser_scene.objects[obj].setVisible(false);
         }
     }
+    if (phaser_scene.scenes[cur_scene_id].code === true) {
+        phaser_scene.ui['input'].setVisible(false);
+    }
     phaser_scene.game_state.current_scene = null;
 }
 
@@ -359,6 +361,9 @@ function enter_scene(phaser_scene, new_scene_id) {
                 phaser_scene.objects[obj].setVisible(true);
             }
         }
+    }
+    if (phaser_scene.scenes[new_scene_id].code === true) {
+        phaser_scene.ui['input'].setVisible(true);
     }
 }
 
