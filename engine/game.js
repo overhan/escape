@@ -95,12 +95,15 @@ function create_arrow(phaser_scene, x, y, name) {
 function create_code_input(phaser_scene) {
     phaser_scene.ui['input'] = phaser_scene.add.dom(0.5 * X, 0.9167 * Y).createFromCache('input');
     document.getElementById('code_form').addEventListener('submit', submit_code.bind(phaser_scene));
+    document.getElementById('hint1').addEventListener('click', show_hint.bind(null, phaser_scene, "hint1"));
+    document.getElementById('hint2').addEventListener('click', show_hint.bind(null, phaser_scene, "hint2"));
+    document.getElementById('hint3').addEventListener('click', show_hint.bind(null, phaser_scene, "hint3"));
     phaser_scene.ui['input'].setVisible(false);
 }
 
 function create_message_box(phaser_scene) {
     phaser_scene.ui['message'] = phaser_scene.add.dom(0.5 * X, 0.5 * Y).createFromCache('message');
-    document.getElementById('message_box_close').addEventListener('click', hide_message.bind(null, phaser_scene));
+    document.getElementById('message_box_close').addEventListener('pointerdown', hide_message.bind(null, phaser_scene));
 
     var message_box_style = phaser_scene.ui['message'].node.style;
     message_box_style.width = (0.8 * X) + 'px';
@@ -130,6 +133,13 @@ function show_text(phaser_scene, message) {
 
 function hide_message(phaser_scene) {
     phaser_scene.ui['message'].setVisible(false);
+}
+
+function show_hint(phaser_scene, hint_field) {
+    const cur_scene = phaser_scene.scenes[phaser_scene.game_state.current_scene];
+    if (hint_field in cur_scene) {
+        show_text(phaser_scene, cur_scene[hint_field]);
+    }
 }
 
 function arrow_hover(arrow) {

@@ -95,6 +95,9 @@
           "id": "dr",
           "background": "dr.jpg",
           "code": true,
+          "hint1": "Count the triangles.",
+          "hint2": "Count the triangles of all sizes.",
+          "hint3": "Answer is 13.",
           "interactive": {
             "left": [
               {
@@ -130,6 +133,9 @@
           "id": "bc",
           "background": "bc.jpg",
           "code": true,
+          "hint1": "Check the box lid.",
+          "hint2": "Solve the expression on the box.",
+          "hint3": "Answer is 69.",
           "objects": [
             {
               "id": "box",
