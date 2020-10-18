@@ -9,3 +9,27 @@ body {
 #code_input {
     font-size: 32px;
 }
+
+#message_box {
+    font-size: 32px;
+}
+
+#message_box_content {
+  background-color: #fefefe;
+  padding: 20px;
+}
+
+#message_box_close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+#message_box_close:hover,
+#message_box_close:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+

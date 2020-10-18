@@ -34,6 +34,7 @@ let game = new Phaser.Game(config);
 
 function preload () {
     this.objects = {};
+    this.ui = {};
     this.backgrounds = {};
     this.scenes = {};
     this.game_state = {};
@@ -49,6 +50,7 @@ function load_general_ui(phaser_scene) {
     phaser_scene.load.html('input', '/game/assets/html/input.html');
     phaser_scene.load.svg('circle', '/game/assets/svg/circle.svg');
     phaser_scene.load.svg('rect', '/game/assets/svg/rect.svg');
+    phaser_scene.load.html('message', '/game/assets/html/message.html');
 }
 
 function create() {
@@ -77,8 +79,8 @@ function create_general_ui(phaser_scene) {
     create_arrow(phaser_scene, 0.5 * X, 0.1167 * Y, 'up');
     create_arrow(phaser_scene, 0.5 * X, 0.75 * Y, 'down');
 
-    phaser_scene.add.dom(0.5 * X, 0.9167 * Y).createFromCache('input');
-    document.getElementById('code_form').addEventListener('submit', submit_code.bind(phaser_scene));
+    create_code_input(phaser_scene);
+    create_message_box(phaser_scene);
 }
 
 function create_arrow(phaser_scene, x, y, name) {
@@ -87,6 +89,45 @@ function create_arrow(phaser_scene, x, y, name) {
     arrow_hover(phaser_scene.objects[name]);
     phaser_scene.objects[name].on('pointerdown', object_clicked.bind(null, phaser_scene, name));
     phaser_scene.objects[name].setVisible(false);
+}
+
+function create_code_input(phaser_scene) {
+    phaser_scene.ui['input'] = phaser_scene.add.dom(0.5 * X, 0.9167 * Y).createFromCache('input');
+    document.getElementById('code_form').addEventListener('submit', submit_code.bind(phaser_scene));
+}
+
+function create_message_box(phaser_scene) {
+    phaser_scene.ui['message'] = phaser_scene.add.dom(0.5 * X, 0.5 * Y).createFromCache('message');
+    document.getElementById('message_box_close').addEventListener('click', hide_message.bind(null, phaser_scene));
+
+    var message_box_style = phaser_scene.ui['message'].node.style;
+    message_box_style.width = (0.8 * X) + 'px';
+    phaser_scene.ui['message'].updateSize();
+    phaser_scene.ui['message'].setVisible(false);
+}
+
+function show_text(phaser_scene, message) {
+    document.getElementById('message').innerHTML = message;
+
+    const message_box = phaser_scene.ui['message'];
+    message_box.setVisible(true);
+
+    const outside_click_listener = event => {
+        if (!message_box.node.contains(event.target) && message_box.visible) {
+          hide_message(phaser_scene);
+          remove_click_listener();
+        }
+    }
+
+    const remove_click_listener = () => {
+        document.removeEventListener('pointerdown', outside_click_listener)
+    }
+
+    document.addEventListener('pointerdown', outside_click_listener);
+}
+
+function hide_message(phaser_scene) {
+    phaser_scene.ui['message'].setVisible(false);
 }
 
 function arrow_hover(arrow) {
@@ -288,11 +329,6 @@ function process_action(phaser_scene, action) {
             phaser_scene.game_state.inventory.splice(index, 1);
         }
     }
-}
-
-function show_text(phaser_scene, text) {
-    //TODO proper implementation
-    alert(text);
 }
 
 function change_scene(phaser_scene, new_scene_id) {
