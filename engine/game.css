@@ -10,6 +10,10 @@ body {
     font-size: 32px;
 }
 
+.hint_button {
+    font-size: 32px;
+}
+
 #message_box {
     font-size: 32px;
 }
