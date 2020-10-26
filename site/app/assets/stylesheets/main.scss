@@ -179,6 +179,17 @@ hr { border-top: 1px solid white; }
   padding: 40px 0 20px;
   max-width: 660px;
   font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+  .legals {
+    a {
+      color: white;
+      opacity: 0.5;
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
 }
 
 .tm-col-footer { padding-left: 0; }
