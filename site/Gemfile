@@ -18,6 +18,7 @@ gem 'devise'
 gem 'jquery-rails'
 gem 'bootstrap'
 gem 'font-awesome-sass', '~> 5.13.0'
+gem 'cookies_eu'
 
 # Api
 gem "apitome", github: "jejacks0n/apitome"
