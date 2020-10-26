@@ -53,3 +53,7 @@ $(document).ready(function () {
       setBgOverlay();
   });
 });
+
+$(function () {
+  $('[data-toggle="tooltip"]').tooltip();
+});

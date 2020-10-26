@@ -7,4 +7,13 @@ class HomeController < ApplicationController
 
   def contact
   end
+
+  def agb
+  end
+
+  def data_protection
+  end
+
+  def imprint
+  end
 end

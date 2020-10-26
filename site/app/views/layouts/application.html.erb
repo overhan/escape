@@ -6,7 +6,6 @@
     <%= csp_meta_tag %>
 
     <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
-    <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
   </head>
 
   <body>
@@ -83,7 +82,21 @@
             </div>        
             <div class="tm-col-right tm-col-footer">
                 <footer class="tm-site-footer text-right">
-                    <p class="mb-0">Copyright 2020 Escape</p>
+                    <p class="legals">
+                      <a href="<%= agb_path %>" data-toggle="tooltip" data-placement="top" title="AGB" target="_blank" class="mr-2">
+                        <i class="fas fa-scroll"></i>
+                      </a>
+                      <a href="<%= data_protection_path %>" data-toggle="tooltip" data-placement="top" title="Datenschutzerklärung" target="_blank" class="mr-2">
+                        <i class="fas fa-user-secret"></i>
+                      </a>
+                      <a href="<%= imprint_path %>" data-toggle="tooltip" data-placement="top" title="Impressum" target="_blank" class="mr-2">
+                        <i class="fas fa-balance-scale"></i>
+                      </a>
+                      <a href="<%= contact_path %>" data-toggle="tooltip" data-placement="top" title="Mail" target="_blank" class="mr-2">
+                        <i class="fas fa-envelope"></i>
+                      </a>
+                    </p>
+                    <p class="mb-0">Copyright <%= Time.new.year == 2020 ? '2020' : "2020-#{Time.new.year}" %> Escape</p>
                 </footer>
             </div>  
         </div>
@@ -94,5 +107,7 @@
             <div class="tm-bg-right"></div>
         </div>
     </div>
+
+    <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
   </body>
 </html>
