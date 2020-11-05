@@ -18,3 +18,6 @@
 ## Game configs
 Game configs are stored in json format in `game_configs` folder.
 Site dynamically reads them.
+
+## Payments
+- use `4242 4242 4242 4242` as a testing working credit card

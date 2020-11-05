@@ -110,5 +110,6 @@
     <%= render 'cookies_eu/consent_banner', link: '/data_protection', target: '_blank' %>
 
     <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
+    <%= if content_for?(:javascript) then yield(:javascript) end %>
   </body>
 </html>
