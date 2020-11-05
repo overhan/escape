@@ -16,4 +16,8 @@ class ApplicationController < ActionController::Base
       render json: { error: 'Not Authorized' }, status: 401 and return if session[:access_code].nil?
     end
   end
+
+  def set_admin_locale
+    I18n.locale = :en
+  end
 end

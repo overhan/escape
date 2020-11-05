@@ -12,6 +12,7 @@ gem 'sprockets-rails', :require => 'sprockets/railtie'
 
 # Admin
 gem 'activeadmin'
+gem 'activeadmin_settings_cached'
 gem 'devise'
 
 # Front
@@ -23,6 +24,9 @@ gem 'cookies_eu'
 # Api
 gem "apitome", github: "jejacks0n/apitome"
 gem 'rspec_api_documentation'
+
+# Payment
+gem 'stripe'
 
 # Reduces boot times through caching; required in config/boot.rb
 gem 'bootsnap', '>= 1.4.2', require: false

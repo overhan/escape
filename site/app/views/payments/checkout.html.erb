@@ -1,0 +1,13 @@
+<section class="tm-content">
+  <h1> Processing </h1>
+</section>
+
+<% content_for :javascript do %>
+<script src="https://js.stripe.com/v3/"></script>
+<script type='text/javascript'>
+$(function () {
+  var stripe = Stripe("<%= ENV['STRIPE_PK'] %>");
+  stripe.redirectToCheckout({ sessionId: "<%= @session.id %>" });
+});
+</script>
+<% end %>
