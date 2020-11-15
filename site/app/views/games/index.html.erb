@@ -1,11 +1,108 @@
-<section class="tm-content">
+<div id="impress"
+  data-transition-duration="1000"
+  data-width="1024"
+  data-height="768"
+  data-max-scale="3"
+  data-min-scale="0"
+  data-perspective="1000">
+  <div id="intro1" class="step" data-x="0" data-y="0">
+    <p>Wir schreiben das Jahr 2139. Verschiedenste Terroranschläge haben die Welt verändert. Es
+    wurden verschiedene Maßnahmen ins Leben gerufen, um für Frieden zu sorgen. So wird
+    zum Beispiel die Großstadt, die weltweit die niedrigste Verbrechensrate vorweisen kann,
+    jedes Jahr mit einem Preisgeld von 10 Milliarden US Dollar ausgezeichnet.</p>
+  </div>
+  <div id="intro2" class="step" data-x="1200" data-y="0">
+    <p>In Overhan City hat sich der mächtige Tyrann Murtnez Emhi an die Regierungsspitze gesetzt.
+    Er will das Preisgeld gewinnen. Er will aber auch einen Großteil davon unterschlagen.
+    Murtnez Emhis Credo lautet „Ordnung um jeden Preis!“. Und damit nimmt er es sehr genau.
+    Er will die Stadt frei von jeglichen Straftaten halten. Überall wurden Überwachungskameras
+    installiert. Schon die allerkleinste Widrigkeit wird mit einer lebenslangen Gefängnisstrafe
+    geahndet, auf schwerwiegende Verbrechen steht sogar die Todesstrafe.</p>
+  </div>
+  <div id="intro3" class="step" data-x="2400" data-y="0">
+    <p>Und tatsächlich
+    werden in Overhan City seitdem nur wenige Straftaten registriert. Die Stimmung in der Stadt
+    ist durch die Überwachungssituation allerdings dauerhaft angespannt. Die Bürger haben
+    Angst, etwas falsch zu machen. Und trotz großer Achtsamkeit passiert auch unbescholtenen
+    Bürgern immer mal wieder der ein oder andere Fauxpas.</p>
+  </div>
+  <div id="chars" class="step" data-x="3600" data-y="0">
+    <p class="char"><b class="positioning">John</b> ist bei Rot über eine Ampel gegangen.</p>
+    <p class="char"><b class="positioning">Emma</b> hat beim Fahrradfahren telefoniert.</p>
+    <p class="char"><b class="positioning">Alex</b> hat ein Kaugummi auf die Straße gespuckt, anstatt in den Mülleimer.</p>
+  </div>
+  <div id="sit" class="step" data-x="1800" data-y="1000" data-scale="4">
+    <h1 class="center">Nun sitzen alle drei hinter Gittern.</h1>
+  </div>
+  <div id="intro4" class="step" data-x="1800" data-y="2000">
+    <p>Murtnez Emhi genießt seine Macht. Er will sich aber auch von seiner „gütigen“ Seite zeigen:
+    Einmal in der Woche gibt er drei Gefangenen die Chance, zurück in die Freiheit zu gelangen.
+    Zurück zu Familie und Freunden. Zurück ins Leben. Dazu lässt er sie durch ein altes
+    Fabrikgelände laufen, in dem auch die Gefängniszellen untergebracht sind. Auch hier wird
+    jeder Raum videoüberwacht und Murtnez Emhi schaut sich das Ganze zu seiner
+    Unterhaltung vor den Monitoren an.</p>
+  </div>
+  <div id="intro5" class="step" data-x="1800" data-y="3000">
+    <p>Jeder Raum ist mit Rätseln gefüllt und nur, wer es
+    vermag, sie zu lösen, kommt der Freiheit ein Stück näher. Am Ende wartet ein Fahrstuhl.
+    Dieser Fahrstuhl bietet genau Platz für eine Person und fährt auch nur ein einziges Mal. Wer
+    zuerst ankommt, darf zurück in die Freiheit.</p>
+  </div>
+  <div id="game_day" class="step" data-x="1800" data-y="4000" data-rotate="90">
+    <h1 class="center">Heute ist wieder "Game Day"!</h1>
+  </div>
+  <div id="choose_text" class="step" data-x="2800" data-y="4000" data-rotate="90">
+    <p>Wem möchtest du helfen? Wähle eine der drei möglichen Figuren durch einen Klick auf das
+    Bild. Wähle weise – nach dem Klick beginnt sofort das Spiel und die Figur kann nicht mehr
+    geändert werden.</p>
+  </div>
+  <div id="choose_char" class="step stop" data-x="3800" data-y="4000" data-rotate="90">
+    <div class="characters">
+      <a class="character" data-char="john" href="/do_choose_game?game_id=overhan_john">
+        <%= image_tag("john") %>
+      </a>
+      <a class="character" data-char="emma" href="/do_choose_game?game_id=overhan_emma">
+        <%= image_tag("emma") %>
+      </a>
+      <a class="character" data-char="alex" href="/do_choose_game?game_id=overhan_alex">
+        <%= image_tag("alex") %>
+      </a>
+    </div>
+    <p class="char-hint" id="john-desc">John – Zuverlässiger Bankangestellter, Mann einer liebreizenden Frau und Vater von einem
+    kleinen Baby. John ist sehr groß.</p>
+    <p class="char-hint" id="emma-desc">Emma – Engagierte Journalistin, erst seit kurzem mit ihrem langjährigen Schwarm
+    zusammen und Besitzerin eines alten Bearded Collies, in den sie total vernarrt ist. Emma ist
+    sehr stark.</p>
+    <p class="char-hint" id="alex-desc">Alex – Single, mit Leib und Seele der Musik verfallen und studiert mit ähnlicher Passion
+    Sprachwissenschaft. Alex ist zierlich und extrem wendig.</p>
+  </div>
+</div>
+<div class="hint">
+    <p>Verwenden Sie zum Navigieren eine Leertaste oder Pfeiltasten..</p>
+</div>
+<% content_for :javascript do %>
+  <script>
+  if ("ontouchstart" in document.documentElement) { 
+      document.querySelector(".hint").innerHTML = "<p>Wischen Sie nach links oder rechts, um zu navigieren</p>";
+  }
+  $('.character').mouseenter(function(el) {
+    $('.char-hint').hide();
+    $(`#${$(el.currentTarget).attr('data-char')}-desc`).show();
+  });
+  $('.character').mouseleave(function(el) {
+    $(`#${$(el.currentTarget).attr('data-char')}-desc`).hide();
+  });
+  </script>
+  <script>impress().init();</script>
+<% end %>
+<!--<section class="tm-content">
   <% @games.each do |game| %>
   <div class="media my-3 mb-5 tm-service-media tm-service-media-img-l">
     <img src="<%= game['cover_image'] %>" alt="Image" class="tm-service-img">
     <div class="media-body tm-service-text">
       <h2 class="mb-4 tm-content-title"><%= game['title'] %></h2>
       <p><%= game['description'] %></p>
-      <%= form_with(url: "/do_choose_game", method: "post") do %>
+      <%= form_with(url: "/do_choose_game", method: "get") do %>
         <input type="hidden" name="game_id" value="<%= game["id"] %>"/>
         <input type="submit" class="btn btn-primary" value="Play">
       <% end %>
@@ -13,3 +110,4 @@
   </div>
   <% end %>                   
 </section>
+-->

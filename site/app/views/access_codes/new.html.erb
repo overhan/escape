@@ -6,7 +6,7 @@
 
   <%= form_with(url: "/enter_code", method: "post") do %>
     <div class="form-group mb-4">
-      <input type="text" name="access_code" class="form-control" placeholder="Access Code" required="" />
+      <input type="text" name="access_code" class="form-control" value="<%= session[:access_code] %>" placeholder="Access Code" required="required" />
     </div>
     <input type="submit" class="btn btn-primary" value="Enter">
   <% end %>

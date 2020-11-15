@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Escape</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag 'impress', media: 'all', 'data-turbolinks-track': 'reload' %>
+  </head>
+
+  <body class="impress-not-supported">
+    <div class="fallback-message">
+      <p>Ihr Browser <b> unterstützt nicht die von impression.js geforderten Funktionen </b>, sodass Ihnen eine vereinfachte Version dieser Präsentation angezeigt wird.</p>
+      <p>Verwenden Sie für die beste Erfahrung den neuesten Browser <b> Chrome </b>, <b> Safari </b> oder <b> Firefox </b>.</p>
+    </div>
+    <%= yield %>
+    <%= render 'cookies_eu/consent_banner', link: '/data_protection', target: '_blank' %>
+    <%= javascript_include_tag 'impress', 'data-turbolinks-track': 'reload' %>
+    <%= if content_for?(:javascript) then yield(:javascript) end %>
+  </body>
+</html>
