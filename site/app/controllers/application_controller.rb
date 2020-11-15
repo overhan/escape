@@ -5,6 +5,8 @@ class ApplicationController < ActionController::Base
     if access_code.nil? || access_code.expired_at.present?
       session[:access_code] = nil
       redirect_to '/code' and return
+    else
+      @access_code = access_code
     end
   end
 
@@ -14,6 +16,8 @@ class ApplicationController < ActionController::Base
     if access_code.nil? || access_code.expired_at.present?
       session[:access_code] = nil
       render json: { error: 'Not Authorized' }, status: 401 and return if session[:access_code].nil?
+    else 
+      @access_code = access_code
     end
   end
 

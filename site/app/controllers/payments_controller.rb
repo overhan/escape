@@ -33,6 +33,7 @@ class PaymentsController < ApplicationController
       )
       session[:payment_token] = nil
       session[:stripe_session_id] = nil
+      session[:access_code] = @access_code.token
     else
       flash[:error] = "You payment was not successfull! Please contact administration"
       redirect_to root_path
