@@ -26,7 +26,7 @@ let config = {
     scene: {
         preload: preload,
         create: create,
-//        update: update
+        update: update
     }
 };
 
@@ -39,52 +39,56 @@ function preload () {
     this.scenes = {};
     this.game_state = {};
     this.game_state.current_scene = null;
-    this.game_state.current_stage = null;
     this.game_state.variables = {};
-    this.game_state.inventory = [];
+    this.game_state.loaded_stages = {};
+    this.game_state.visited_scenes = {};
+    this.game_state.actions_after_continue = null;  // Temporary storage of the actions after a blocking message
 
     load_general_ui(this);
 }
 
 function load_general_ui(phaser_scene) {
     phaser_scene.load.html('input', '/game/assets/html/input.html');
-    phaser_scene.load.svg('circle', '/game/assets/svg/circle.svg');
+    phaser_scene.load.svg('left_arrow', '/game/assets/svg/left_arrow.svg');
+    phaser_scene.load.svg('right_arrow', '/game/assets/svg/right_arrow.svg');
     phaser_scene.load.svg('rect', '/game/assets/svg/rect.svg');
     phaser_scene.load.html('message', '/game/assets/html/message.html');
+    phaser_scene.load.html('blocking_message', '/game/assets/html/blocking_message.html');
 }
 
 function create() {
     create_general_ui(this);
     load_initial_stage(this);
     
-//    text = this.add.text(10, 10, '', { fill: '#00ff00', font: '32px' }).setDepth(1);
+    text = this.add.text(10, 10, '', { fill: '#00ff00', font: '32px' }).setDepth(1);
 }
 
-//function update ()
-//{
-//    var pointer = this.input.activePointer;
-//    text.setText([
-//        'x: ' + (pointer.worldX / X),
-//        'y: ' + (pointer.worldY / Y),
-//    ]);
-//}
+function update ()
+{
+    var pointer = this.input.activePointer;
+    text.setText([
+        'x: ' + (pointer.worldX / X),
+        'y: ' + (pointer.worldY / Y),
+    ]);
+}
 
 function load_initial_stage(phaser_scene) {
     process_code(phaser_scene, 'start');
 }
 
 function create_general_ui(phaser_scene) {
-    create_arrow(phaser_scene, 0.0583 * X, 0.5 * Y, 'left');
-    create_arrow(phaser_scene, 0.9417 * X, 0.5 * Y, 'right');
+    create_arrow(phaser_scene, 0.0583 * X, 0.5 * Y, 'left', 'left_arrow');
+    create_arrow(phaser_scene, 0.9417 * X, 0.5 * Y, 'right', 'right_arrow');
     create_arrow(phaser_scene, 0.5 * X, 0.1167 * Y, 'up');
     create_arrow(phaser_scene, 0.5 * X, 0.75 * Y, 'down');
 
     create_code_input(phaser_scene);
     create_message_box(phaser_scene);
+    create_blocking_message_box(phaser_scene);
 }
 
-function create_arrow(phaser_scene, x, y, name) {
-    phaser_scene.objects[name] = phaser_scene.add.image(x, y, 'circle');
+function create_arrow(phaser_scene, x, y, name, image_id) {
+    phaser_scene.objects[name] = phaser_scene.add.image(x, y, image_id);
     const arrow_size = 0.0833 * X;
     phaser_scene.objects[name].setDisplaySize(arrow_size, arrow_size);
     arrow_hover(phaser_scene.objects[name]);
@@ -106,10 +110,14 @@ function create_message_box(phaser_scene) {
     phaser_scene.ui['message'] = phaser_scene.add.dom(0.5 * X, 0.5 * Y).createFromCache('message');
     document.getElementById('message_box_close').addEventListener('pointerdown', hide_message.bind(null, phaser_scene));
 
-    var message_box_style = phaser_scene.ui['message'].node.style;
+    style_message_box(phaser_scene.ui['message']);
+}
+
+function style_message_box(message_box) {
+    var message_box_style = message_box.node.style;
     message_box_style.width = (0.8 * X) + 'px';
-    phaser_scene.ui['message'].updateSize();
-    phaser_scene.ui['message'].setVisible(false);
+    message_box.updateSize();
+    message_box.setVisible(false);
 }
 
 function show_text(phaser_scene, message) {
@@ -143,6 +151,32 @@ function show_hint(phaser_scene, hint_field) {
     }
 }
 
+function create_blocking_message_box(phaser_scene) {
+    phaser_scene.ui['blocking_message'] = phaser_scene.add.dom(0.5 * X, 0.5 * Y).createFromCache('blocking_message');
+    style_message_box(phaser_scene.ui['blocking_message']);
+    document.getElementById('continue_button').addEventListener('pointerdown', continue_button_pressed.bind(null, phaser_scene));
+}
+
+function show_blocking_text(phaser_scene, message, next_actions) {
+    document.getElementById('blocking_message').innerHTML = message;
+
+    // TODO vertical centering, for normal text too
+    phaser_scene.ui['blocking_message'].setVisible(true);
+
+    hide_current_interactive_elements(phaser_scene);
+
+    phaser_scene.game_state.actions_after_continue = next_actions;
+}
+
+function continue_button_pressed(phaser_scene) {
+    phaser_scene.ui['blocking_message'].setVisible(false);
+    show_current_interactive_elements(phaser_scene);
+    const next_actions = phaser_scene.game_state.actions_after_continue;
+    phaser_scene.game_state.actions_after_continue = null;
+    process_actions(phaser_scene, next_actions);
+}
+
+
 function arrow_hover(arrow) {
     arrow.setInteractive({ useHandCursor: true });
     arrow.setAlpha(0.7);
@@ -166,9 +200,14 @@ function process_code(phaser_scene, code) {
 
     xhttp.onreadystatechange = function() {
         if (this.readyState === 4 && this.status === 200) {
-            load_stage(phaser_scene, JSON.parse(this.responseText));
+            const new_stage = JSON.parse(this.responseText);
+            if (new_stage.id in phaser_scene.game_state.loaded_stages) {
+                show_text(phaser_scene, "Nichts mehr passiert.");
+            } else {
+                load_stage(phaser_scene, new_stage);
+            }
         } else if (this.readyState === 4 && this.status === 404) {
-            show_text(phaser_scene, "Wrong code " + code);
+            show_text(phaser_scene, "Falscher Code. Versuch's weiter!");
         }
     }
 
@@ -178,6 +217,7 @@ function process_code(phaser_scene, code) {
 }
 
 function load_stage(phaser_scene, stage) {
+    phaser_scene.game_state.loaded_stages[stage.id] = true;
     preload_stage(phaser_scene, stage);
     phaser_scene.load.start();
     phaser_scene.load.once('complete', create_stage.bind(null, phaser_scene, stage));
@@ -190,7 +230,6 @@ function preload_stage(phaser_scene, stage) {
 function preload_scene_backgrounds(phaser_scene, stage) {
     for (let i = 0; i < stage.scenes.length; i++) {
         const scene = stage.scenes[i];
-        phaser_scene.scenes[scene.id] = scene;
         phaser_scene.load.image(bg_image(scene.id), bg_url(scene));
     }
 }
@@ -226,26 +265,28 @@ function gather_variable_names(stage) {
         let scene = stage.scenes[i];
         if ('interactive' in scene) {
             for (const obj in scene.interactive) {
-                let interactions = scene.interactive[obj];
-                for (let j = 0; j < interactions.length; j++) {
-                    let interaction = interactions[j];
-                    if ('guard' in interaction && interaction.guard.type === 'variable') {
-                        variables.push(interaction.guard.variable);
-                    }
-                    for (let k = 0; k < interaction.actions.length; k++) {
-                        actions.push(interaction.actions[k]);
-                    }
+                let interaction_actions = scene.interactive[obj];
+                for (let j = 0; j < interaction_actions.length; j++) {
+                    actions.push(interaction_actions[j]);
                 }
+            }
+        }
+        if ('first_entry' in scene) {
+            for (let j = 0; j < scene.first_entry.length; j++) {
+                actions.push(scene.first_entry[j]);
             }
         }
     }
 
     for (let i = 0; i < actions.length; i++) {
         let action = actions[i];
-        if (action.type === 'set_variable') {
+        if ('variable' in action) {
             variables.push(action.variable);
         }
-    }
+        if ('guard' in action && 'variable' in action.guard) {
+            variables.push(action.guard.variable);
+        }
+}
     return variables;
 }
 
@@ -292,6 +333,8 @@ function area_hover(area) {
 function create_scenes(phaser_scene, stage) {
     for (let i = 0; i < stage.scenes.length; i++) {
         const scene = stage.scenes[i];
+        phaser_scene.scenes[scene.id] = scene;
+        phaser_scene.game_state.visited_scenes[scene.id] = false;
         phaser_scene.backgrounds[scene.id] = phaser_scene.add.image(X/2, Y/2, bg_image(scene.id))
                                                 .setDisplaySize(X, Y)
                                                 .setVisible(false)
@@ -304,12 +347,6 @@ function check_guard(game_state, guard) {
     if (guard.type === 'variable') {
         return game_state.variables[guard.variable] === guard.value;
     }
-    else if (guard.type === 'inventory_contains') {
-        return game_state.inventory.includes(guard.item);
-    }
-    else if (guard.type === 'inventory_doesnt_contain') {
-        return !game_state.inventory.includes(guard.item);
-    }
 }
 
 function process_actions(phaser_scene, actions) {
@@ -319,6 +356,9 @@ function process_actions(phaser_scene, actions) {
 }
 
 function process_action(phaser_scene, action) {
+    if ('guard' in action && !check_guard(phaser_scene.game_state, action.guard)) {
+        return;
+    }
     if (action.type === 'go_to_scene') {
         change_scene(phaser_scene, action.scene);
     }
@@ -328,16 +368,8 @@ function process_action(phaser_scene, action) {
     else if (action.type === 'set_variable') {
         phaser_scene.game_state.variables[action.variable] = action.value;
     }
-    else if (action.type === 'add_inventory') {
-        //TODO UI
-        phaser_scene.game_state.inventory.push(action.item);
-    }
-    else if (action.type === 'remove_inventory') {
-        //TODO UI
-        const index = phaser_scene.game_state.inventory.indexOf(action.item);
-        if (index > -1) {
-            phaser_scene.game_state.inventory.splice(index, 1);
-        }
+    else if (action.type === 'blocking_text') {
+        show_blocking_text(phaser_scene, action.text, action.next);
     }
 }
 
@@ -349,32 +381,51 @@ function change_scene(phaser_scene, new_scene_id) {
 }
 
 function leave_current_scene(phaser_scene) {
+    hide_current_interactive_elements(phaser_scene);
     const cur_scene_id = phaser_scene.game_state.current_scene;
     phaser_scene.backgrounds[cur_scene_id].setVisible(false);
-    if ('interactive' in phaser_scene.scenes[cur_scene_id]) {
-        for (const obj in phaser_scene.scenes[cur_scene_id].interactive) {
-            phaser_scene.objects[obj].setVisible(false);
-        }
-    }
-    if (phaser_scene.scenes[cur_scene_id].code === true) {
-        phaser_scene.ui['input'].setVisible(false);
-    }
     phaser_scene.game_state.current_scene = null;
 }
 
-function enter_scene(phaser_scene, new_scene_id) {
-    phaser_scene.game_state.current_scene = new_scene_id;
-    phaser_scene.backgrounds[new_scene_id].setVisible(true);
-    if ('interactive' in phaser_scene.scenes[new_scene_id]) {
-        for (const obj in phaser_scene.scenes[new_scene_id].interactive) {
-            const interactions = phaser_scene.scenes[new_scene_id].interactive[obj];
+function hide_current_interactive_elements(phaser_scene) {
+    const scene = phaser_scene.scenes[phaser_scene.game_state.current_scene];
+    if ('interactive' in scene) {
+        for (const obj in scene.interactive) {
+            phaser_scene.objects[obj].setVisible(false);
+        }
+    }
+    if (scene.code === true) {
+        phaser_scene.ui['input'].setVisible(false);
+    }
+}
+
+function show_current_interactive_elements(phaser_scene) {
+    const scene = phaser_scene.scenes[phaser_scene.game_state.current_scene];
+    if ('interactive' in scene) {
+        for (const obj in scene.interactive) {
+            const interactions = scene.interactive[obj];
             if (check_active_interaction(phaser_scene, interactions)) {
                 phaser_scene.objects[obj].setVisible(true);
             }
         }
     }
-    if (phaser_scene.scenes[new_scene_id].code === true) {
+    if (scene.code === true) {
         phaser_scene.ui['input'].setVisible(true);
+    }
+
+}
+
+function enter_scene(phaser_scene, new_scene_id) {
+    phaser_scene.game_state.current_scene = new_scene_id;
+    phaser_scene.backgrounds[new_scene_id].setVisible(true);
+    show_current_interactive_elements(phaser_scene);
+
+    if (phaser_scene.game_state.visited_scenes[new_scene_id] === false) {
+        phaser_scene.game_state.visited_scenes[new_scene_id] = true;
+        const scene = phaser_scene.scenes[new_scene_id];
+        if ('first_entry' in scene) {
+            process_actions(phaser_scene, scene.first_entry);
+        }
     }
 }
 
@@ -394,11 +445,6 @@ function check_active_interaction(phaser_scene, interactions) {
 function object_clicked(phaser_scene, object_name) {
     const cur_scene_id = phaser_scene.game_state.current_scene;
     const interactions = phaser_scene.scenes[cur_scene_id].interactive[object_name];
-    for (let i = 0; i < interactions.length; i++) {
-        if (!('guard' in interactions[i]) || check_guard(phaser_scene.game_state, interactions[i].guard)) {
-            process_actions(phaser_scene, interactions[i].actions)
-            return;
-        }
-    }
+    process_actions(phaser_scene, interactions);
 }
 

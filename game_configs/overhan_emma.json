@@ -1,0 +1,84 @@
+{
+    "id": "overhan_emma",
+    "codes": [
+        {
+            "scene": "dr",
+            "code": "13",
+            "next_stage": "s2"
+        },
+        {
+            "scene": "bc",
+            "code": "69",
+            "next_stage": "s3"
+        }
+    ],
+    "stages": [
+        {
+            "id": "emma_start",
+            "code": "start",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "emma_cell"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "emma_cell",
+                    "background": "emma_cell.jpg",
+                    "objects": [
+                        {
+                            "id": "emma_cell_box",
+                            "x": 0.87,
+                            "y": 0.85,
+                            "width": 0.15,
+                            "height": 0.15
+                        },
+                        {
+                            "id": "emma_cell_door",
+                            "x": 0.735,
+                            "y": 0.45,
+                            "width": 0.2,
+                            "height": 0.7
+                        }
+                    ],
+                    "first_entry": [
+                        {
+                            "type": "blocking_text",
+                            "text": "Guten Morgen, Emma! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als erstes erreicht, kann damit auch zurück in die Freiheit fahren...",
+                            "next": []
+                        }
+                    ],
+                    "interactive": {
+                        "emma_cell_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_box_closed"
+                            }
+                        ],
+                        "emma_cell_door": [
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "emma_door_unlocked",
+                                    "value": false
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "emma_door_unlocked",
+                                    "value": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "floor_cells"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}
