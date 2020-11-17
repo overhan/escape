@@ -3,6 +3,10 @@
   "title": "Game1",
   "description": "Game 1 description",
   "cover_image": "images/game1.jpg",
+  "codes": [
+    {"scene":"dr", "code":"13", "next_stage":"s2"},
+    {"scene":"bc", "code":"69", "next_stage":"s3"}
+  ],
   "stages": [
     {
       "id": "entrance",

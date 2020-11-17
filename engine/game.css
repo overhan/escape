@@ -14,14 +14,15 @@ body {
     font-size: 32px;
 }
 
-#message_box {
+.message_box {
     font-size: 32px;
 }
 
-#message_box_content {
+.message_box_content {
   background-color: #fefefe;
   padding: 20px;
 }
+
 
 #message_box_close {
   color: #aaa;
@@ -37,3 +38,9 @@ body {
   cursor: pointer;
 }
 
+
+#continue_button {
+  font-size: 32px;
+  display: block;
+  margin: 0 auto;
+}
