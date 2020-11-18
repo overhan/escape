@@ -202,7 +202,7 @@ function process_code(phaser_scene, code) {
         if (this.readyState === 4 && this.status === 200) {
             const new_stage = JSON.parse(this.responseText);
             if (new_stage.id in phaser_scene.game_state.loaded_stages) {
-                show_text(phaser_scene, "Nichts mehr passiert.");
+                show_text(phaser_scene, "Nichts passiert mehr.");
             } else {
                 load_stage(phaser_scene, new_stage);
             }
@@ -344,9 +344,21 @@ function create_scenes(phaser_scene, stage) {
 
 
 function check_guard(game_state, guard) {
+    var result;
     if (guard.type === 'variable') {
-        return game_state.variables[guard.variable] === guard.value;
+        result = game_state.variables[guard.variable] === guard.value;
     }
+    else if (guard.type === 'stage_loaded') {
+        result = guard.stage in game_state.loaded_stages;
+    }
+    else if (guard.type === 'scene_visited') {
+        result = guard.scene in game_state.visited_scenes;
+    }
+
+    if (guard.not) {
+        result = !result;
+    }
+    return result;
 }
 
 function process_actions(phaser_scene, actions) {
@@ -370,6 +382,9 @@ function process_action(phaser_scene, action) {
     }
     else if (action.type === 'blocking_text') {
         show_blocking_text(phaser_scene, action.text, action.next);
+    }
+    else if (action.type === 'background_fade_in') {
+        background_fade_in(phaser_scene);
     }
 }
 
@@ -427,6 +442,18 @@ function enter_scene(phaser_scene, new_scene_id) {
             process_actions(phaser_scene, scene.first_entry);
         }
     }
+}
+
+function background_fade_in(phaser_scene) {
+    const scene_bg = phaser_scene.backgrounds[phaser_scene.game_state.current_scene];
+    scene_bg.setAlpha(0);
+
+    phaser_scene.tweens.add({
+        targets: scene_bg,
+        alpha: 1,
+        delay: 2000,
+        duration: 6000
+    });
 }
 
 function check_active_interaction(phaser_scene, interactions) {
