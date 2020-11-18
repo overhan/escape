@@ -2,14 +2,9 @@
     "id": "overhan_emma",
     "codes": [
         {
-            "scene": "dr",
-            "code": "13",
-            "next_stage": "s2"
-        },
-        {
-            "scene": "bc",
-            "code": "69",
-            "next_stage": "s3"
+            "scene": "start",
+            "code": "start",
+            "next_stage": "emma_start"
         }
     ],
     "stages": [
@@ -25,28 +20,35 @@
             "scenes": [
                 {
                     "id": "emma_cell",
-                    "background": "emma_cell.jpg",
-                    "objects": [
-                        {
-                            "id": "emma_cell_box",
-                            "x": 0.87,
-                            "y": 0.85,
-                            "width": 0.15,
-                            "height": 0.15
-                        },
-                        {
-                            "id": "emma_cell_door",
-                            "x": 0.735,
-                            "y": 0.45,
-                            "width": 0.2,
-                            "height": 0.7
-                        }
-                    ],
+                    "background": "emma_cell.jpeg",
+                    "code": true,
+                    "hint1": "Die Frage „Wie viele?“ bezieht sich nur auf das Kreidebild.",
+                    "hint2": "Was ist das für ein Fabelwesen? Und wie viele?",
+                    "hint3": "Man sieht genau einen Elf. Versuchs mal mit 111.",
                     "first_entry": [
                         {
                             "type": "blocking_text",
                             "text": "Guten Morgen, Emma! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als erstes erreicht, kann damit auch zurück in die Freiheit fahren...",
                             "next": []
+                        },
+                        {
+                            "type": "background_fade_in"
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "emma_cell_box",
+                            "x": 0.87,
+                            "y": 0.49,
+                            "width": 0.15,
+                            "height": 0.23
+                        },
+                        {
+                            "id": "emma_cell_door",
+                            "x": 0.495,
+                            "y": 0.33,
+                            "width": 0.32,
+                            "height": 0.65
                         }
                     ],
                     "interactive": {
@@ -59,21 +61,20 @@
                         "emma_cell_door": [
                             {
                                 "guard": {
-                                    "type": "variable",
-                                    "variable": "emma_door_unlocked",
-                                    "value": false
+                                    "type": "stage_loaded",
+                                    "stage": "emma_opened_cell",
+                                    "not": true
                                 },
                                 "type": "show_text",
                                 "text": "Die Tür ist verschlossen!"
                             },
                             {
                                 "guard": {
-                                    "type": "variable",
-                                    "variable": "emma_door_unlocked",
-                                    "value": true
+                                    "type": "stage_loaded",
+                                    "stage": "emma_opened_cell"
                                 },
                                 "type": "go_to_scene",
-                                "scene": "floor_cells"
+                                "scene": "emma_floor_cells"
                             }
                         ]
                     }

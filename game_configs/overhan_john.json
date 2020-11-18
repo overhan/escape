@@ -1,0 +1,308 @@
+{
+    "id": "overhan_john",
+    "codes": [
+        {
+            "scene": "start",
+            "code": "start",
+            "next_stage": "john_start"
+        }
+    ],
+    "stages": [
+        {
+            "id": "john_start",
+            "code": "start",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "john_cell"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "john_cell",
+                    "background": "john_cell.jpeg",
+                    "code": true,
+                    "hint1": "Zähle die Dreiecke.",
+                    "hint2": "Zähle ALLE Dreiecke! Die Dreiecke in den Dreiecken und die Dreiecke um die Dreiecke und die Dreiecke um die Dreiecke herum.",
+                    "hint3": "Ok, zählen gehört wohl nicht zu deinen Stärken. Auch das Dreieck aus der Frage gehört dazu. Zusammen sind es 14.",
+                    "first_entry": [
+                        {
+                            "type": "blocking_text",
+                            "text": "Guten Morgen, John! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als erstes erreicht, kann damit auch zurück in die Freiheit fahren...",
+                            "next": []
+                        },
+                        {
+                            "type": "background_fade_in"
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "john_cell_box",
+                            "x": 0.87,
+                            "y": 0.85,
+                            "width": 0.15,
+                            "height": 0.15
+                        },
+                        {
+                            "id": "john_cell_door",
+                            "x": 0.735,
+                            "y": 0.45,
+                            "width": 0.2,
+                            "height": 0.7
+                        },
+                        {
+                            "id": "john_cell_drawing",
+                            "x": 0.3,
+                            "y": 0.3,
+                            "width": 0.3,
+                            "height": 0.3
+                        }
+                    ],
+                    "interactive": {
+                        "john_cell_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_box_closed"
+                            }
+                        ],
+                        "john_cell_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "john_opened_cell",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "john_opened_cell"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "john_floor_cells"
+                            }
+                        ],
+                        "john_cell_drawing": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_wall_drawing"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "john_wall_drawing",
+                    "background": "john_wall_drawing.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "john_opened_cell_box"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "john_cell_box_open"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "john_opened_cell_box",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "john_cell"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "john_box_closed",
+                    "background": "john_box_closed.jpeg",
+                    "code": true,
+                    "hint1": "Die Lösung besteht aus zwei Ziffern.",
+                    "hint2": "Multiplikation vor Additon!",
+                    "hint3": "9 X 7 = 63 + 6 = 69",
+                    "objects": [
+                        {
+                            "id": "john_box",
+                            "x": 0.67,
+                            "y": 0.6,
+                            "width": 0.3,
+                            "height": 0.5
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_cell"
+                            }
+                        ],
+                        "john_box": [
+                            {
+                                "type": "show_text",
+                                "text": "Die Box ist verschlossen!"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "john_opened_cell_box",
+            "code": "69",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "john_box_open"
+                },
+                {
+                    "type": "show_text",
+                    "text": "Schuhe! Die kann ich sicher gut gebrauchen."
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "john_box_open",
+                    "background": "john_box_open.jpeg",
+                    "objects": [
+                        {
+                            "id": "john_shoes",
+                            "x": 0.68,
+                            "y": 0.66,
+                            "width": 0.2,
+                            "height": 0.4
+                        }
+                    ],
+                    "interactive": {
+                        "john_shoes": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_box_empty"
+                            },
+                            {
+                                "type": "show_text",
+                                "text": "Die passen mir perfekt."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "john_box_empty",
+                    "background": "john_box_empty.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_cell_box_open"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "john_cell_box_open",
+                    "background": "john_cell_box_open.jpeg",
+                    "code": true,
+                    "hint1": "Zähle die Dreiecke.",
+                    "hint2": "Zähle ALLE Dreiecke! Die Dreiecke in den Dreiecken und die Dreiecke um die Dreiecke und die Dreiecke um die Dreiecke herum.",
+                    "hint3": "Ok, zählen gehört wohl nicht zu deinen Stärken. Auch das Dreieck aus der Frage gehört dazu. Zusammen sind es 14.",
+                    "interactive": {
+                        "john_cell_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_box_empty"
+                            }
+                        ],
+                        "john_cell_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "john_opened_cell",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "john_opened_cell"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "john_floor_cells"
+                            }
+                        ],
+                        "john_cell_drawing": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_wall_drawing"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "john_opened_cell",
+            "code": "14",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Du hast es geschafft, die Tür ist offen! Aber zugegeben, das erste Rätsel war auch noch nicht besonders schwer. Nun kannst du losgehen."
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "john_floor_cells",
+                    "background": "floor_cells.jpeg",
+                    "objects": [
+                        {
+                            "id": "floor_cells_emmas_door",
+                            "x": 0.87,
+                            "y": 0.85,
+                            "width": 0.15,
+                            "height": 0.15
+                        },
+                        {
+                            "id": "floor_cells_johns_door",
+                            "x": 0.735,
+                            "y": 0.45,
+                            "width": 0.2,
+                            "height": 0.7
+                        },
+                        {
+                            "id": "floor_cells_alexs_door",
+                            "x": 0.3,
+                            "y": 0.3,
+                            "width": 0.3,
+                            "height": 0.3
+                        }
+                    ],
+                    "interactive": {
+                        "floor_cells_johns_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "john_opened_cell_box"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "john_cell_box_open"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "john_opened_cell_box",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "john_cell"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

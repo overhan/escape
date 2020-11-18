@@ -1,0 +1,38 @@
+{
+    "id": "overhan_alex",
+    "codes": [
+        {
+            "scene": "start",
+            "code": "start",
+            "next_stage": "alex_start"
+        }
+    ],
+    "stages": [
+        {
+            "id": "alex_start",
+            "code": "start",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "alex_cell"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "alex_cell",
+                    "background": "alex_cell.jpeg",
+                    "first_entry": [
+                        {
+                            "type": "blocking_text",
+                            "text": "Guten Morgen, Alex! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als erstes erreicht, kann damit auch zurück in die Freiheit fahren...",
+                            "next": []
+                        },
+                        {
+                            "type": "background_fade_in"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
