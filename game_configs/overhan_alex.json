@@ -21,6 +21,10 @@
                 {
                     "id": "alex_cell",
                     "background": "alex_cell.jpeg",
+                    "code": true,
+                    "hint1": "Zähle die Dreiecke.",
+                    "hint2": "Zähle ALLE Dreiecke! Die Dreiecke in den Dreiecken und die Dreiecke um die Dreiecke und die Dreiecke um die Dreiecke herum.",
+                    "hint3": "Ok, zählen gehört wohl nicht zu deinen Stärken. Auch das Dreieck aus der Frage gehört dazu. Zusammen sind es 14.",
                     "first_entry": [
                         {
                             "type": "blocking_text",
@@ -30,7 +34,229 @@
                         {
                             "type": "background_fade_in"
                         }
-                    ]
+                    ],
+                    "objects": [
+                        {
+                            "id": "alex_cell_box",
+                            "x": 0.795,
+                            "y": 0.755,
+                            "width": 0.14,
+                            "height": 0.21
+                        },
+                        {
+                            "id": "alex_cell_door",
+                            "x": 0.552,
+                            "y": 0.37,
+                            "width": 0.15,
+                            "height": 0.65
+                        },
+                        {
+                            "id": "alex_cell_drawing",
+                            "x": 0.28,
+                            "y": 0.28,
+                            "width": 0.25,
+                            "height": 0.35
+                        }
+                    ],
+                    "interactive": {
+                        "alex_cell_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_box_closed"
+                            }
+                        ],
+                        "alex_cell_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "alex_opened_cell",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "alex_opened_cell"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "alex_floor_cells"
+                            }
+                        ],
+                        "alex_cell_drawing": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_wall_drawing"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_wall_drawing",
+                    "background": "alex_wall_drawing.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "alex_opened_cell_box"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "alex_cell_box_open"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "alex_opened_cell_box",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "alex_cell"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_box_closed",
+                    "background": "alex_box_closed.jpeg",
+                    "code": true,
+                    "hint1": "Die Lösung besteht aus zwei Ziffern.",
+                    "hint2": "Multiplikation vor Additon!",
+                    "hint3": "9 X 7 = 63 + 6 = 69",
+                    "objects": [
+                        {
+                            "id": "alex_box",
+                            "x": 0.67,
+                            "y": 0.6,
+                            "width": 0.3,
+                            "height": 0.5
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_cell"
+                            }
+                        ],
+                        "alex_box": [
+                            {
+                                "type": "show_text",
+                                "text": "Die Box ist verschlossen!"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "alex_opened_cell_box",
+            "code": "69",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "alex_box_open"
+                },
+                {
+                    "type": "show_text",
+                    "text": "Schuhe! Die kann ich sicher gut gebrauchen."
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "alex_box_open",
+                    "background": "alex_box_open.jpeg",
+                    "objects": [
+                        {
+                            "id": "alex_shoes",
+                            "x": 0.68,
+                            "y": 0.66,
+                            "width": 0.2,
+                            "height": 0.4
+                        }
+                    ],
+                    "interactive": {
+                        "alex_shoes": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_box_empty"
+                            },
+                            {
+                                "type": "show_text",
+                                "text": "Die passen mir perfekt."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_box_empty",
+                    "background": "alex_box_empty.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_cell_box_open"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_cell_box_open",
+                    "background": "alex_cell_box_open.jpeg",
+                    "code": true,
+                    "hint1": "Zähle die Dreiecke.",
+                    "hint2": "Zähle ALLE Dreiecke! Die Dreiecke in den Dreiecken und die Dreiecke um die Dreiecke und die Dreiecke um die Dreiecke herum.",
+                    "hint3": "Ok, zählen gehört wohl nicht zu deinen Stärken. Auch das Dreieck aus der Frage gehört dazu. Zusammen sind es 14.",
+                    "interactive": {
+                        "alex_cell_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_box_empty"
+                            }
+                        ],
+                        "alex_cell_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "alex_opened_cell",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "alex_opened_cell"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "floor_cells"
+                            }
+                        ],
+                        "alex_cell_drawing": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_wall_drawing"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "alex_opened_cell",
+            "code": "14",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Du hast es geschafft, die Tür ist offen! Aber zugegeben, das erste Rätsel war auch noch nicht besonders schwer. Nun kannst du losgehen."
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "floor_cells",
+                    "background": "floor_cells.jpeg"
                 }
             ]
         }
