@@ -1,11 +1,38 @@
 {
     "id": "overhan_john",
-    "codes": [
+    "puzzles": [
         {
-            "scene": "start",
-            "code": "start",
-            "next_stage": "john_start"
+            "start": {
+                "code": "start",
+                "stage": "john_start"
+            },
+            "john_wall": {
+                "code": "14",
+                "stage": "john_opened_cell",
+                "hints": [
+                    "Zähle die Dreiecke.",
+                    "Zähle ALLE Dreiecke! Die Dreiecke in den Dreiecken und die Dreiecke um die Dreiecke und die Dreiecke um die Dreiecke herum.",
+                    "Ok, zählen gehört wohl nicht zu deinen Stärken. Auch das Dreieck aus der Frage gehört dazu. Zusammen sind es 14."
+                ]
+            },
+            "john_box": {
+                "code": "69",
+                "stage": "john_opened_cell_box",
+                "hints": [
+                    "Die Lösung besteht aus zwei Ziffern.",
+                    "Multiplikation vor Additon!",
+                    "9 X 7 = 63 + 6 = 69"
+                ]
+            },
+            "CONTROL_FLOW_FLOOR_TO_OUTSIDE": {
+                "code": "CONTROL_FLOW_FLOOR_TO_OUTSIDE",
+                "stage": "outside"
+            }
         }
+    ],
+    "includes": [
+        "tutorial.json",
+        "chapter2.json"
     ],
     "stages": [
         {
@@ -322,7 +349,8 @@
                         "floor_exit_door": [
                             {
                                 "type": "enter_code",
-                                "code": "SERVICE_CODE_FLOOR_TO_OUTSIDE"
+                                "puzzle": "CONTROL_FLOW_FLOOR_TO_OUTSIDE",
+                                "code": "CONTROL_FLOW_FLOOR_TO_OUTSIDE"
                             }
                         ]
                     }
