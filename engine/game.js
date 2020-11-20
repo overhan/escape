@@ -26,13 +26,13 @@ let config = {
     scene: {
         preload: preload,
         create: create,
-        update: update
+        update: update  // MARKING MODE
     }
 };
 
 let game = new Phaser.Game(config);
 
-function preload () {
+function preload() {
     this.objects = {};
     this.ui = {};
     this.backgrounds = {};
@@ -59,17 +59,53 @@ function load_general_ui(phaser_scene) {
 function create() {
     create_general_ui(this);
     load_initial_stage(this);
-    
-    text = this.add.text(10, 10, '', { fill: '#00ff00', font: '32px' }).setDepth(1);
+
+    create_object_marking(this);  // MARKING MODE
 }
 
-function update ()
+function create_object_marking(phaser_scene) {
+    debug_text = phaser_scene.add.text(10, 10, '', { fill: '#00ff00', font: '32px' }).setDepth(1);
+    marking_x_start = 0;
+    marking_y_start = 0;
+    marking_x_stop = 0;
+    marking_y_stop = 0;
+    marking_rect = phaser_scene.add.rectangle(1,1, 1, 1, 0x00ff00, 0.5);
+    graphics = phaser_scene.add.graphics();
+    marking_key_m = phaser_scene.input.keyboard.addKey('M');
+    marking_key_m.on('down', function (event) {
+        var pointer = phaser_scene.input.activePointer;
+        marking_x_start = pointer.worldX;
+        marking_y_start = pointer.worldY;
+    });
+    marking_key_m.on('up', function (event) {
+        var pointer = phaser_scene.input.activePointer;
+        marking_x_stop = pointer.worldX;
+        marking_y_stop = pointer.worldY;
+        const x = (marking_x_stop + marking_x_start) / 2 / X;
+        const y = (marking_y_stop + marking_y_start) / 2 / Y;
+        const w = Math.abs(marking_x_stop - marking_x_start) / X;
+        const h = Math.abs(marking_y_stop - marking_y_start) / Y;
+        var text = '"x": ' + x.toFixed(3) + ',\n"y": ' + y.toFixed(3) + ',\n"width": ' + w.toFixed(3) + ',\n"height": ' + h.toFixed(3);
+        alert(text);
+    });
+}
+
+function update()  // MARKING MODE
 {
-    var pointer = this.input.activePointer;
-    text.setText([
-        'x: ' + (pointer.worldX / X),
-        'y: ' + (pointer.worldY / Y),
-    ]);
+    if (marking_key_m.isDown) {
+        var pointer = this.input.activePointer;
+        marking_x_stop = pointer.worldX;
+        marking_y_stop = pointer.worldY;
+
+        const x = (marking_x_stop + marking_x_start) / 2;
+        const y = (marking_y_stop + marking_y_start) / 2;
+        const w = Math.abs(marking_x_stop - marking_x_start);
+        const h = Math.abs(marking_y_stop - marking_y_start);
+
+        marking_rect.setX(x);
+        marking_rect.setY(y);
+        marking_rect.setDisplaySize(w, h);
+    }
 }
 
 function load_initial_stage(phaser_scene) {
@@ -128,8 +164,8 @@ function show_text(phaser_scene, message) {
 
     const outside_click_listener = event => {
         if (!message_box.node.contains(event.target) && message_box.visible) {
-          hide_message(phaser_scene);
-          remove_click_listener();
+            hide_message(phaser_scene);
+            remove_click_listener();
         }
     }
 
@@ -198,11 +234,11 @@ function submit_code(event) {
 function process_code(phaser_scene, code) {
     let xhttp = new XMLHttpRequest();
 
-    xhttp.onreadystatechange = function() {
+    xhttp.onreadystatechange = function () {
         if (this.readyState === 4 && this.status === 200) {
             const new_stage = JSON.parse(this.responseText);
             if (new_stage.id in phaser_scene.game_state.loaded_stages) {
-                show_text(phaser_scene, "Nichts passiert mehr.");
+                show_text(phaser_scene, "Nichts passiert.");
             } else {
                 load_stage(phaser_scene, new_stage);
             }
@@ -286,7 +322,7 @@ function gather_variable_names(stage) {
         if ('guard' in action && 'variable' in action.guard) {
             variables.push(action.guard.variable);
         }
-}
+    }
     return variables;
 }
 
@@ -335,10 +371,11 @@ function create_scenes(phaser_scene, stage) {
         const scene = stage.scenes[i];
         phaser_scene.scenes[scene.id] = scene;
         phaser_scene.game_state.visited_scenes[scene.id] = false;
-        phaser_scene.backgrounds[scene.id] = phaser_scene.add.image(X/2, Y/2, bg_image(scene.id))
-                                                .setDisplaySize(X, Y)
-                                                .setVisible(false)
-                                                .setDepth(-1);
+        phaser_scene.backgrounds[scene.id] = phaser_scene.add.image(0, 0, bg_image(scene.id))
+            .setOrigin(0, 0)
+            .setDisplaySize(X, Y)
+            .setVisible(false)
+            .setDepth(-1);
     }
 }
 
@@ -385,6 +422,9 @@ function process_action(phaser_scene, action) {
     }
     else if (action.type === 'background_fade_in') {
         background_fade_in(phaser_scene);
+    }
+    else if (action.type === 'enter_code') {
+        process_code(phaser_scene, action.code);
     }
 }
 
