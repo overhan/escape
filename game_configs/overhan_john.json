@@ -282,6 +282,12 @@
                 {
                     "id": "floor_cells",
                     "background": "floor_cells.jpeg",
+                    "first_entry": [
+                        {
+                            "type": "show_text",
+                            "text": "Hier geht es nach draußen! Die anderen sind bereits vor dir. Willst du hinterher oder willst du erst noch in die anderen Zellen schauen? Denk an die Zeit!"
+                        }
+                    ],
                     "objects": [
                         {
                             "id": "floor_cells_emmas_door",
