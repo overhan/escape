@@ -8,8 +8,13 @@
   "parameters": [
     {
       "required": true,
+      "name": "puzzle",
+      "description": "Puzzle ID"
+    },
+    {
+      "required": true,
       "name": "code",
-      "description": "Stage code"
+      "description": "Puzzle code"
     }
   ],
   "response_fields": [
@@ -40,8 +45,8 @@
         "Referrer-Policy": "strict-origin-when-cross-origin",
         "Content-Type": "application/json; charset=utf-8",
         "Cache-Control": "no-cache",
-        "X-Request-Id": "83a73aea-91ee-4a0d-9fb4-807444cbfd65",
-        "X-Runtime": "0.037922",
+        "X-Request-Id": "5c1bc5c0-d377-4bbd-85db-0c3fdb5aba74",
+        "X-Runtime": "0.016889",
         "Content-Length": "26"
       },
       "response_content_type": "application/json; charset=utf-8",

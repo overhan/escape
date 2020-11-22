@@ -1,15 +1,20 @@
 {
   "resource": "Games",
   "resource_explanation": null,
-  "http_method": "POST",
-  "route": "/api/v1/enter_code",
-  "description": "Enter stage code",
+  "http_method": "GET",
+  "route": "/api/v1/get_hint?puzzle=:puzzle&n=:n",
+  "description": "Get hint",
   "explanation": null,
   "parameters": [
     {
       "required": true,
-      "name": "code",
-      "description": "Stage code"
+      "name": "puzzle",
+      "description": "Puzzle ID"
+    },
+    {
+      "required": true,
+      "name": "n",
+      "description": "Hint number"
     }
   ],
   "response_fields": [
@@ -17,20 +22,21 @@
   ],
   "requests": [
     {
-      "request_method": "POST",
-      "request_path": "/api/v1/enter_code",
-      "request_body": "code=testcode",
+      "request_method": "GET",
+      "request_path": "/api/v1/get_hint?puzzle=john_wall&n=0",
+      "request_body": null,
       "request_headers": {
         "Host": "example.org",
-        "Content-Type": "application/x-www-form-urlencoded",
         "Cookie": ""
       },
       "request_query_parameters": {
+        "puzzle": "john_wall",
+        "n": "0"
       },
-      "request_content_type": "application/x-www-form-urlencoded",
+      "request_content_type": null,
       "response_status": 200,
       "response_status_text": "OK",
-      "response_body": "{\n  \"id\": \"stage2\",\n  \"title\": \"Stage2\",\n  \"code\": null\n}",
+      "response_body": "{\n  \"hint\": \"Zähle die Dreiecke.\"\n}",
       "response_headers": {
         "X-Frame-Options": "SAMEORIGIN",
         "X-XSS-Protection": "1; mode=block",
@@ -39,11 +45,11 @@
         "X-Permitted-Cross-Domain-Policies": "none",
         "Referrer-Policy": "strict-origin-when-cross-origin",
         "Content-Type": "application/json; charset=utf-8",
-        "ETag": "W/\"0c408adfa32831de13c18ad27bc00954\"",
+        "ETag": "W/\"55079f7f8cddfa9007a486c2e30b45fd\"",
         "Cache-Control": "max-age=0, private, must-revalidate",
-        "X-Request-Id": "59076356-095c-45b0-9441-ba6daf75fdb7",
-        "X-Runtime": "0.048321",
-        "Content-Length": "44"
+        "X-Request-Id": "437f1624-fb99-467b-bd08-f92aa2f0d201",
+        "X-Runtime": "0.056491",
+        "Content-Length": "31"
       },
       "response_content_type": "application/json; charset=utf-8",
       "curl": null

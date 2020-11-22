@@ -2,11 +2,20 @@
   "resource": "Games",
   "resource_explanation": null,
   "http_method": "GET",
-  "route": "/api/v1/get_config",
+  "route": "/api/v1/get_hint?puzzle=:puzzle&n=:n",
   "description": "Return Not Authorized for get_config",
   "explanation": null,
   "parameters": [
-
+    {
+      "required": true,
+      "name": "puzzle",
+      "description": "Puzzle ID"
+    },
+    {
+      "required": true,
+      "name": "n",
+      "description": "Hint number"
+    }
   ],
   "response_fields": [
 
@@ -14,13 +23,15 @@
   "requests": [
     {
       "request_method": "GET",
-      "request_path": "/api/v1/get_config",
+      "request_path": "/api/v1/get_hint?puzzle=john_wall&n=0",
       "request_body": null,
       "request_headers": {
         "Host": "example.org",
         "Cookie": ""
       },
       "request_query_parameters": {
+        "puzzle": "john_wall",
+        "n": "0"
       },
       "request_content_type": null,
       "response_status": 401,
@@ -35,8 +46,8 @@
         "Referrer-Policy": "strict-origin-when-cross-origin",
         "Content-Type": "application/json; charset=utf-8",
         "Cache-Control": "no-cache",
-        "X-Request-Id": "ff1412be-a8e3-4b61-80b8-631993254d52",
-        "X-Runtime": "0.039971",
+        "X-Request-Id": "d63e39c7-78ea-4685-9d10-05d3003da5a0",
+        "X-Runtime": "0.028191",
         "Content-Length": "26"
       },
       "response_content_type": "application/json; charset=utf-8",
