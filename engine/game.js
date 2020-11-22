@@ -69,7 +69,7 @@ function create_object_marking(phaser_scene) {
     marking_y_start = 0;
     marking_x_stop = 0;
     marking_y_stop = 0;
-    marking_rect = phaser_scene.add.rectangle(1,1, 1, 1, 0x00ff00, 0.5);
+    marking_rect = phaser_scene.add.rectangle(1, 1, 1, 1, 0x00ff00, 0.5);
     graphics = phaser_scene.add.graphics();
     marking_key_m = phaser_scene.input.keyboard.addKey('M');
     marking_key_m.on('down', function (event) {
@@ -157,9 +157,10 @@ function style_message_box(message_box) {
 }
 
 function show_text(phaser_scene, message) {
-    document.getElementById('message').innerHTML = message;
-
     const message_box = phaser_scene.ui['message'];
+    document.getElementById('message').innerHTML = message;
+    message_box.node.style.display = 'block';
+    message_box.updateSize();
     message_box.setVisible(true);
 
     const outside_click_listener = event => {
@@ -194,10 +195,11 @@ function create_blocking_message_box(phaser_scene) {
 }
 
 function show_blocking_text(phaser_scene, message, next_actions) {
+    const message_box = phaser_scene.ui['blocking_message'];
     document.getElementById('blocking_message').innerHTML = message;
-
-    // TODO vertical centering, for normal text too
-    phaser_scene.ui['blocking_message'].setVisible(true);
+    message_box.node.style.display = 'block';
+    message_box.updateSize();
+    message_box.setVisible(true);
 
     hide_current_interactive_elements(phaser_scene);
 
