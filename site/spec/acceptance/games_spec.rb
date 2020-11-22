@@ -1,22 +1,26 @@
 require 'rails_helper'
 
 resource "Games" do
-  get "/api/v1/get_config" do
-    example "Get current game config" do
+  get "/api/v1/get_hint?puzzle=:puzzle&n=:n" do
+    parameter :puzzle, 'Puzzle ID', required: true
+    parameter :n, 'Hint number', required: true
+
+    let(:puzzle) { 'john_wall' }
+    let(:n) { 0 }
+
+    example "Get hint" do
       ENV['GAME_CONFIGS_PATH'] = 'spec_game_configs'
       AccessCode.create(token: 'testtoken')
       ApplicationController.any_instance.stub(:session).and_return({
         access_code: 'testtoken',
-        game_id: 'game1',
-        unlocked_stages: ['stage1','stage2']
+        game_id: 'overhan_john'
       })
 
       do_request
       
-      game = JSON.parse(response_body)
+      hint = JSON.parse(response_body)
       expect(status).to eq 200
-      expect(game['id']).to eq 'game1'
-      expect(game['stages'].size).to eq 2
+      expect(hint['hint']).to eq('Zähle die Dreiecke.')
     end
 
     example "Return Not Authorized for get_config" do
@@ -27,22 +31,22 @@ resource "Games" do
   end
 
   post "/api/v1/enter_code" do
-    parameter :code, 'Stage code', required: true
+    parameter :puzzle, 'Puzzle ID', required: true
+    parameter :code, 'Puzzle code', required: true
 
-    example "Enter stage code" do
+    example "Enter puzzle code" do
       ENV['GAME_CONFIGS_PATH'] = 'spec_game_configs'
       AccessCode.create(token: 'testtoken')
       ApplicationController.any_instance.stub(:session).and_return({
         access_code: 'testtoken',
-        game_id: 'game1',
-        unlocked_stages: ['stage1']
+        game_id: 'overhan_john'
       })
 
-      do_request({code: 'testcode'})
+      do_request({ puzzle: 'start', code: 'start' })
       
       stage = JSON.parse(response_body)
       expect(status).to eq 200
-      expect(stage['id']).to eq 'stage2'
+      expect(stage['id']).to eq('john_start')
     end
 
     example "Enter wrong stage code" do
@@ -50,11 +54,10 @@ resource "Games" do
       AccessCode.create(token: 'testtoken')
       ApplicationController.any_instance.stub(:session).and_return({
         access_code: 'testtoken',
-        game_id: 'game1',
-        unlocked_stages: ['stage1']
+        game_id: 'overhan_john'
       })
 
-      do_request({code: 'wrongtestcode'})
+      do_request({ puzzle: 'start', code: 'wrongtestcode' })
       
       expect(status).to eq 404
     end

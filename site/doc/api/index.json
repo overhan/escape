@@ -5,8 +5,8 @@
       "explanation": null,
       "examples": [
         {
-          "description": "Enter stage code",
-          "link": "games/enter_stage_code.json",
+          "description": "Enter puzzle code",
+          "link": "games/enter_puzzle_code.json",
           "groups": "all",
           "route": "/api/v1/enter_code",
           "method": "post"
@@ -19,10 +19,10 @@
           "method": "post"
         },
         {
-          "description": "Get current game config",
-          "link": "games/get_current_game_config.json",
+          "description": "Get hint",
+          "link": "games/get_hint.json",
           "groups": "all",
-          "route": "/api/v1/get_config",
+          "route": "/api/v1/get_hint?puzzle=:puzzle&n=:n",
           "method": "get"
         },
         {
@@ -36,7 +36,7 @@
           "description": "Return Not Authorized for get_config",
           "link": "games/return_not_authorized_for_get_config.json",
           "groups": "all",
-          "route": "/api/v1/get_config",
+          "route": "/api/v1/get_hint?puzzle=:puzzle&n=:n",
           "method": "get"
         }
       ]

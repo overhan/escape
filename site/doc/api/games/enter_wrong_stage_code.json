@@ -8,8 +8,13 @@
   "parameters": [
     {
       "required": true,
+      "name": "puzzle",
+      "description": "Puzzle ID"
+    },
+    {
+      "required": true,
       "name": "code",
-      "description": "Stage code"
+      "description": "Puzzle code"
     }
   ],
   "response_fields": [
@@ -19,7 +24,7 @@
     {
       "request_method": "POST",
       "request_path": "/api/v1/enter_code",
-      "request_body": "code=wrongtestcode",
+      "request_body": "puzzle=start&code=wrongtestcode",
       "request_headers": {
         "Host": "example.org",
         "Content-Type": "application/x-www-form-urlencoded",
@@ -40,8 +45,8 @@
         "Referrer-Policy": "strict-origin-when-cross-origin",
         "Content-Type": "application/json; charset=utf-8",
         "Cache-Control": "no-cache",
-        "X-Request-Id": "e94ca37f-e232-44a3-a072-2f87e3ea114f",
-        "X-Runtime": "0.040583",
+        "X-Request-Id": "b8e95668-0e14-478a-9892-6825248c4677",
+        "X-Runtime": "0.023927",
         "Content-Length": "27"
       },
       "response_content_type": "application/json; charset=utf-8",
