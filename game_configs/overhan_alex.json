@@ -22,10 +22,6 @@
                 "16 im Quadrat heißt 16 X 16. Das andere Zeichen meint die Quadratwurzel von 25.",
                 "16 X 16 = 256. Die Quadratwurzel von 25 = 5. Die Lösung ist also 256 - 5 = 251"
             ]
-        },
-        "CONTROL_FLOW_FLOOR_TO_OUTSIDE": {
-            "code": "CONTROL_FLOW_FLOOR_TO_OUTSIDE",
-            "stage": "outside"
         }
     },
     "includes": [
@@ -34,7 +30,6 @@
     "stages": [
         {
             "id": "alex_start",
-            "code": "start",
             "load_actions": [
                 {
                     "type": "go_to_scene",
@@ -53,7 +48,10 @@
                             "next": []
                         },
                         {
-                            "type": "background_fade_in"
+                            "type": "background_fade_in",
+                            "color": "0x000000",
+                            "delay": 2000,
+                            "duration": 6000
                         }
                     ],
                     "objects": [
@@ -142,7 +140,6 @@
                     "id": "alex_box_closed",
                     "background": "alex_box_closed.jpeg",
                     "puzzle": "alex_box",
-                    "code": true,
                     "objects": [
                         {
                             "id": "alex_box",
@@ -171,7 +168,6 @@
         },
         {
             "id": "alex_opened_cell_box",
-            "code": "1",
             "load_actions": [
                 {
                     "type": "go_to_scene",
@@ -347,9 +343,22 @@
                         ],
                         "floor_exit_door": [
                             {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "outside_cells",
+                                    "not": true
+                                },
                                 "type": "enter_code",
-                                "puzzle": "CONTROL_FLOW_FLOOR_TO_OUTSIDE",
-                                "code": "CONTROL_FLOW_FLOOR_TO_OUTSIDE"
+                                "puzzle": "SERVICE_FLOOR_TO_OUTSIDE",
+                                "code": "SERVICE_FLOOR_TO_OUTSIDE"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "outside_cells"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "way_to_steps"
                             }
                         ]
                     }

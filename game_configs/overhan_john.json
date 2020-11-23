@@ -22,10 +22,6 @@
                 "Multiplikation vor Additon!",
                 "9 X 7 = 63 + 6 = 69. Puh, könnte richtig hart werden, die anderen beiden einzuholen ;)"
             ]
-        },
-        "SERVICE_FLOOR_TO_OUTSIDE": {
-            "code": "SERVICE_FLOOR_TO_OUTSIDE",
-            "stage": "outside_cells"
         }
     },
     "includes": [
