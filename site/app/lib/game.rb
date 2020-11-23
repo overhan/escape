@@ -49,7 +49,8 @@ class Game
       raise "Include file #{inc} does not exist" unless File.exist?(inc_file_path)
 
       inc_config = JSON.parse(File.read(inc_file_path))
-      @game = @game.deep_merge(inc_config)
+      @game['puzzles'] = @game['puzzles'].merge(inc_config['puzzles'])
+      @game['stages'] << inc_config['stages']
     end
   end
 end
