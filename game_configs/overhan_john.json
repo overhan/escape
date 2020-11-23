@@ -23,19 +23,17 @@
                 "9 X 7 = 63 + 6 = 69. Puh, könnte richtig hart werden, die anderen beiden einzuholen ;)"
             ]
         },
-        "CONTROL_FLOW_FLOOR_TO_OUTSIDE": {
-            "code": "CONTROL_FLOW_FLOOR_TO_OUTSIDE",
-            "stage": "outside"
+        "SERVICE_FLOOR_TO_OUTSIDE": {
+            "code": "SERVICE_FLOOR_TO_OUTSIDE",
+            "stage": "outside_cells"
         }
     },
     "includes": [
-        "tutorial.json",
         "chapter2.json"
     ],
     "stages": [
         {
             "id": "john_start",
-            "code": "start",
             "load_actions": [
                 {
                     "type": "go_to_scene",
@@ -46,10 +44,7 @@
                 {
                     "id": "john_cell",
                     "background": "john_cell.jpeg",
-                    "code": true,
-                    "hint1": "Zähle die Dreiecke.",
-                    "hint2": "Zähle ALLE Dreiecke! Die Dreiecke in den Dreiecken und die Dreiecke um die Dreiecke und die Dreiecke um die Dreiecke herum.",
-                    "hint3": "Ok, zählen gehört wohl nicht zu deinen Stärken. Auch das Dreieck aus der Frage gehört dazu. Zusammen sind es 14.",
+                    "puzzle": "john_wall",
                     "first_entry": [
                         {
                             "type": "blocking_text",
@@ -57,7 +52,10 @@
                             "next": []
                         },
                         {
-                            "type": "background_fade_in"
+                            "type": "background_fade_in",
+                            "color": "0x000000",
+                            "delay": 2000,
+                            "duration": 6000
                         }
                     ],
                     "objects": [
@@ -145,10 +143,7 @@
                 {
                     "id": "john_box_closed",
                     "background": "john_box_closed.jpeg",
-                    "code": true,
-                    "hint1": "Die Lösung besteht aus zwei Ziffern.",
-                    "hint2": "Multiplikation vor Additon!",
-                    "hint3": "9 X 7 = 63 + 6 = 69",
+                    "puzzle": "john_box",
                     "objects": [
                         {
                             "id": "john_box",
@@ -177,7 +172,6 @@
         },
         {
             "id": "john_opened_cell_box",
-            "code": "69",
             "load_actions": [
                 {
                     "type": "go_to_scene",
@@ -204,6 +198,11 @@
                     "interactive": {
                         "john_shoes": [
                             {
+                                "type": "set_variable",
+                                "variable": "shoes_taken",
+                                "value": true
+                            },
+                            {
                                 "type": "go_to_scene",
                                 "scene": "john_box_empty"
                             },
@@ -229,10 +228,7 @@
                 {
                     "id": "john_cell_box_open",
                     "background": "john_cell_box_open.jpeg",
-                    "code": true,
-                    "hint1": "Zähle die Dreiecke.",
-                    "hint2": "Zähle ALLE Dreiecke! Die Dreiecke in den Dreiecken und die Dreiecke um die Dreiecke und die Dreiecke um die Dreiecke herum.",
-                    "hint3": "Ok, zählen gehört wohl nicht zu deinen Stärken. Auch das Dreieck aus der Frage gehört dazu. Zusammen sind es 14.",
+                    "puzzle": "john_wall",
                     "interactive": {
                         "john_cell_box": [
                             {
@@ -271,7 +267,6 @@
         },
         {
             "id": "john_opened_cell",
-            "code": "14",
             "load_actions": [
                 {
                     "type": "show_text",
@@ -352,9 +347,22 @@
                         ],
                         "floor_exit_door": [
                             {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "outside_cells",
+                                    "not": true
+                                },
                                 "type": "enter_code",
-                                "puzzle": "CONTROL_FLOW_FLOOR_TO_OUTSIDE",
-                                "code": "CONTROL_FLOW_FLOOR_TO_OUTSIDE"
+                                "puzzle": "SERVICE_FLOOR_TO_OUTSIDE",
+                                "code": "SERVICE_FLOOR_TO_OUTSIDE"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "outside_cells"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "way_to_steps"
                             }
                         ]
                     }

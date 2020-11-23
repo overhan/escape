@@ -1,0 +1,113 @@
+{
+    "puzzles": {},
+    "stages": [
+        {
+            "id": "outside_cells",
+            "load_actions": [
+                {
+                    "type": "blocking_text",
+                    "text": "Du warst jetzt lange eingesperrt. Hinter dieser Tür erwartet dich Tageslicht. Kneif die Augen zusammen und los geht’s!",
+                    "next": [
+                        {
+                            "type": "go_to_scene",
+                            "scene": "way_to_steps"
+                        }
+                    ]
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "way_to_steps",
+                    "background": "way_to_steps.jpeg",
+                    "first_entry": [
+                        {
+                            "type": "show_text",
+                            "text": "Auch wenn du noch nicht viel erkennen kannst, es gibt hier nur einen Weg. Und der führt dich zu einer Treppe."
+                        },
+                        {
+                            "type": "background_fade_in",
+                            "color": "0xffffff",
+                            "delay": 1000,
+                            "duration": 5000
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "steps_approach",
+                            "x": 0.794,
+                            "y": 0.540,
+                            "width": 0.131,
+                            "height": 0.416
+                        }
+                    ],
+                    "interactive": {
+                        "steps_approach": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "steps_outside"
+                            }
+                        ],
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "floor_cells"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "steps_outside",
+                    "background": "steps_outside.jpeg",
+                    "first_entry": [
+                        {
+                            "guard": {
+                                "type": "variable",
+                                "variable": "shoes_taken",
+                                "value": true
+                            },
+                            "type": "show_text",
+                            "text": "Du hast Glück, dass du die Schuhe anhast! Die Treppe ist elektronisch gesichert. Barfuß hätte es dir die Füße verkohlt. Unten geht’s weiter. Da geht der Spaß dann erst richtig los ..!"
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "steps",
+                            "x": 0.555,
+                            "y": 0.461,
+                            "width": 0.255,
+                            "height": 0.356
+                        }
+                    ],
+                    "interactive": {
+                        "steps": [
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "shoes_taken",
+                                    "value": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "door_with_bells"
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "shoes_taken",
+                                    "value": false
+                                },
+                                "type": "show_text",
+                                "text": "Hey! Schau mal an deinen Füßen runter! Fällt dir was auf? Du bist barfuß! Barfuß laufen ist ja grundsätzlich gesund, aber diese Treppe hier ist elektronisch gesichert. So kommst du niemals unten an. Du musst zurück!"
+                            }
+                        ],
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "way_to_steps"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}
