@@ -1,16 +1,35 @@
 {
     "id": "overhan_emma",
-    "codes": [
-        {
-            "scene": "start",
+    "puzzles": {
+        "start": {
             "code": "start",
-            "next_stage": "emma_start"
+            "stage": "emma_start"
+        },
+        "emma_wall": {
+            "code": "111",
+            "stage": "emma_opened_cell",
+            "hints": [
+                "Die Frage „Wie viele?“ bezieht sich nur auf das Kreidebild.",
+                "Was ist das für ein Fabelwesen? Und wie viele?",
+                "Man sieht genau einen Elf. Versuchs mal mit 111."
+            ]
+        },
+        "emma_box": {
+            "code": "3",
+            "stage": "emma_opened_cell_box",
+            "hints": [
+                "Es ist eine mathematische Formel. Der Wert für „a“ ist die Lösung.",
+                "Das Dreieck hat einen rechten Winkel. Der Satz des Pythagoras führt dich zur Lösung.",
+                "a^2 + b^2 = c^2 -> a^2 + 42 = 52 -> a^2 + 16 = 25 -> a^2 = 25-16 -> a2 = 9 -> a = 3"
+            ]
         }
+    },
+    "includes": [
+        "chapter2.json"
     ],
     "stages": [
         {
             "id": "emma_start",
-            "code": "start",
             "load_actions": [
                 {
                     "type": "go_to_scene",
@@ -21,10 +40,7 @@
                 {
                     "id": "emma_cell",
                     "background": "emma_cell.jpeg",
-                    "code": true,
-                    "hint1": "Die Frage „Wie viele?“ bezieht sich nur auf das Kreidebild.",
-                    "hint2": "Was ist das für ein Fabelwesen? Und wie viele?",
-                    "hint3": "Man sieht genau einen Elf. Versuchs mal mit 111.",
+                    "puzzle": "emma_wall",
                     "first_entry": [
                         {
                             "type": "blocking_text",
@@ -32,7 +48,10 @@
                             "next": []
                         },
                         {
-                            "type": "background_fade_in"
+                            "type": "background_fade_in",
+                            "color": "0x000000",
+                            "delay": 2000,
+                            "duration": 6000
                         }
                     ],
                     "objects": [
@@ -74,7 +93,332 @@
                                     "stage": "emma_opened_cell"
                                 },
                                 "type": "go_to_scene",
-                                "scene": "emma_floor_cells"
+                                "scene": "floor_cells"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_box_closed",
+                    "background": "emma_box_closed.jpeg",
+                    "puzzle": "emma_box",
+                    "objects": [
+                        {
+                            "id": "emma_box",
+                            "x": 0.5316,
+                            "y": 0.6782,
+                            "width": 0.1953,
+                            "height": 0.2387
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_cell"
+                            }
+                        ],
+                        "emma_box": [
+                            {
+                                "type": "show_text",
+                                "text": "Die Box ist verschlossen!"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "emma_opened_cell_box",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "emma_box_open"
+                },
+                {
+                    "type": "show_text",
+                    "text": "Schuhe! Die kann ich sicher gut gebrauchen."
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "emma_box_open",
+                    "background": "emma_box_open.jpeg",
+                    "objects": [
+                        {
+                            "id": "emma_shoes",
+                            "x": 0.4612,
+                            "y": 0.6896,
+                            "width": 0.2837,
+                            "height": 0.3187
+                        }
+                    ],
+                    "interactive": {
+                        "emma_shoes": [
+                            {
+                                "type": "set_variable",
+                                "variable": "shoes_taken",
+                                "value": true
+                            },
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_box_empty"
+                            },
+                            {
+                                "type": "show_text",
+                                "text": "Die passen mir perfekt."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_box_empty",
+                    "background": "emma_box_empty.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_cell_box_open"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_cell_box_open",
+                    "background": "emma_cell_box_open.jpeg",
+                    "puzzle": "emma_wall",
+                    "interactive": {
+                        "emma_cell_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_box_empty"
+                            }
+                        ],
+                        "emma_cell_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "emma_opened_cell",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "emma_opened_cell"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "floor_cells"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "emma_opened_cell",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Du hast es geschafft, die Tür ist offen! Aber zugegeben, das erste Rätsel war auch noch nicht besonders schwer. Nun kannst du losgehen."
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "floor_cells",
+                    "background": "floor_cells.jpeg",
+                    "first_entry": [
+                        {
+                            "type": "show_text",
+                            "text": "Hier geht es nach draußen! Die anderen sind bereits vor dir. Willst du hinterher oder willst du erst noch in die anderen Zellen schauen? Denk an die Zeit!"
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "floor_cells_emmas_door",
+                            "x": 0.315,
+                            "y": 0.444,
+                            "width": 0.026,
+                            "height": 0.766
+                        },
+                        {
+                            "id": "floor_cells_johns_door",
+                            "x": 0.521,
+                            "y": 0.498,
+                            "width": 0.098,
+                            "height": 0.980
+                        },
+                        {
+                            "id": "floor_cells_alexs_door",
+                            "x": 0.377,
+                            "y": 0.471,
+                            "width": 0.042,
+                            "height": 0.925
+                        },
+                        {
+                            "id": "floor_exit_door",
+                            "x": 0.171,
+                            "y": 0.381,
+                            "width": 0.170,
+                            "height": 0.518
+                        }
+                    ],
+                    "interactive": {
+                        "floor_cells_emmas_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "emma_opened_cell_box"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "emma_cell_box_open"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "emma_opened_cell_box",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "emma_cell"
+                            }
+                        ],
+                        "floor_cells_alexs_door": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_cell_revisited"
+                            }
+                        ],
+                        "floor_cells_johns_door": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_cell_revisited"
+                            }
+                        ],
+                        "floor_exit_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "outside_cells",
+                                    "not": true
+                                },
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_FLOOR_TO_OUTSIDE",
+                                "code": "SERVICE_FLOOR_TO_OUTSIDE"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "outside_cells"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "way_to_steps"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "john_cell_revisited",
+                    "background": "john_cell_box_open.jpeg",
+                    "objects": [
+                        {
+                            "id": "john_cell_box",
+                            "x": 0.87,
+                            "y": 0.85,
+                            "width": 0.15,
+                            "height": 0.15
+                        },
+                        {
+                            "id": "john_cell_door",
+                            "x": 0.735,
+                            "y": 0.45,
+                            "width": 0.2,
+                            "height": 0.7
+                        }
+                    ],
+                    "interactive": {
+                        "john_cell_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_box_revisited"
+                            }
+                        ],
+                        "john_cell_door": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "floor_cells"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "john_box_revisited",
+                    "background": "john_box_empty.jpeg",
+                    "first_entry": [
+                        {
+                            "type": "show_text",
+                            "text": "Hier gibt's nichts mehr zu holen."
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_cell_revisited"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_cell_revisited",
+                    "background": "alex_cell_box_open.jpeg",
+                    "objects": [
+                        {
+                            "id": "alex_cell_box",
+                            "x": 0.795,
+                            "y": 0.755,
+                            "width": 0.14,
+                            "height": 0.21
+                        },
+                        {
+                            "id": "alex_cell_door",
+                            "x": 0.552,
+                            "y": 0.37,
+                            "width": 0.15,
+                            "height": 0.65
+                        }
+                    ],
+                    "interactive": {
+                        "alex_cell_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_box_revisited"
+                            }
+                        ],
+                        "alex_cell_door": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "floor_cells"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_box_revisited",
+                    "background": "alex_box_empty.jpeg",
+                    "first_entry": [
+                        {
+                            "type": "show_text",
+                            "text": "Hier gibt's nichts mehr zu holen."
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_cell_revisited"
                             }
                         ]
                     }
