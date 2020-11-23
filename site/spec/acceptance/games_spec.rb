@@ -30,7 +30,7 @@ resource "Games" do
     end
   end
 
-  post "/api/v1/enter_code" do
+  get "/api/v1/enter_code?puzzle=:puzzle&code=:code" do
     parameter :puzzle, 'Puzzle ID', required: true
     parameter :code, 'Puzzle code', required: true
 

@@ -23,7 +23,7 @@ Rails.application.routes.draw do
   namespace :api do
     namespace :v1 do
       get '/get_hint', to: 'games#get_hint'
-      post '/enter_code', to: 'games#enter_code'
+      get '/enter_code', to: 'games#enter_code'
     end
   end
 end
