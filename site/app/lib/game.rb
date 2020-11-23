@@ -50,7 +50,7 @@ class Game
 
       inc_config = JSON.parse(File.read(inc_file_path))
       @game['puzzles'] = @game['puzzles'].merge(inc_config['puzzles'])
-      @game['stages'] << inc_config['stages']
+      @game['stages'] = @game['stages'] + inc_config['stages']
     end
   end
 end
