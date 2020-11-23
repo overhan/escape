@@ -70,7 +70,7 @@ function create_object_marking(phaser_scene) {
     marking_x_stop = 0;
     marking_y_stop = 0;
     marking_rect = phaser_scene.add.rectangle(1, 1, 1, 1, 0x00ff00, 0.5);
-    graphics = phaser_scene.add.graphics();
+    //graphics = phaser_scene.add.graphics();
     marking_key_m = phaser_scene.input.keyboard.addKey('M');
     marking_key_m.on('down', function (event) {
         var pointer = phaser_scene.input.activePointer;
@@ -85,7 +85,7 @@ function create_object_marking(phaser_scene) {
         const y = (marking_y_stop + marking_y_start) / 2 / Y;
         const w = Math.abs(marking_x_stop - marking_x_start) / X;
         const h = Math.abs(marking_y_stop - marking_y_start) / Y;
-        var text = '"x": ' + x.toFixed(3) + ',\n"y": ' + y.toFixed(3) + ',\n"width": ' + w.toFixed(3) + ',\n"height": ' + h.toFixed(3);
+        var text = '"x": ' + x.toFixed(4) + ',\n"y": ' + y.toFixed(4) + ',\n"width": ' + w.toFixed(4) + ',\n"height": ' + h.toFixed(4);
         alert(text);
     });
 }
@@ -109,7 +109,7 @@ function update()  // MARKING MODE
 }
 
 function load_initial_stage(phaser_scene) {
-    process_code(phaser_scene, 'start');
+    process_code(phaser_scene, 'start', 'start');
 }
 
 function create_general_ui(phaser_scene) {
@@ -121,6 +121,8 @@ function create_general_ui(phaser_scene) {
     create_code_input(phaser_scene);
     create_message_box(phaser_scene);
     create_blocking_message_box(phaser_scene);
+
+    create_fade_rectangle(phaser_scene);
 }
 
 function create_arrow(phaser_scene, x, y, name, image_id) {
@@ -128,23 +130,48 @@ function create_arrow(phaser_scene, x, y, name, image_id) {
     const arrow_size = 0.0833 * X;
     phaser_scene.objects[name].setDisplaySize(arrow_size, arrow_size);
     arrow_hover(phaser_scene.objects[name]);
-    phaser_scene.objects[name].on('pointerdown', object_clicked.bind(null, phaser_scene, name));
+    phaser_scene.objects[name].on('pointerdown', (pointer, localX, localY, event) => {
+        object_clicked(phaser_scene, name);
+        event.stopPropagation();
+    });
     phaser_scene.objects[name].setVisible(false);
 }
 
+function arrow_hover(arrow) {
+    arrow.setInteractive({ useHandCursor: true });
+    arrow.setAlpha(0.7);
+    arrow.on('pointerover', () => {
+        arrow.setAlpha(1)
+    });
+    arrow.on('pointerout', () => {
+        arrow.setAlpha(0.7)
+    });
+}
+
 function create_code_input(phaser_scene) {
-    phaser_scene.ui['input'] = phaser_scene.add.dom(0.5 * X, 0.9167 * Y).createFromCache('input');
+    phaser_scene.ui['input'] = phaser_scene.add.dom(0.5 * X, 0.9167 * Y).createFromCache('input').setDepth(100);
     document.getElementById('code_form').addEventListener('submit', submit_code.bind(phaser_scene));
     document.getElementById('hint1').addEventListener('click', show_hint.bind(null, phaser_scene, "hint1"));
     document.getElementById('hint2').addEventListener('click', show_hint.bind(null, phaser_scene, "hint2"));
     document.getElementById('hint3').addEventListener('click', show_hint.bind(null, phaser_scene, "hint3"));
     phaser_scene.ui['input'].setAlpha(0.6);
     phaser_scene.ui['input'].setVisible(false);
+
 }
 
 function create_message_box(phaser_scene) {
     phaser_scene.ui['message'] = phaser_scene.add.dom(0.5 * X, 0.5 * Y).createFromCache('message');
-    document.getElementById('message_box_close').addEventListener('pointerdown', hide_message.bind(null, phaser_scene));
+    const message_box = phaser_scene.ui['message'];
+
+    document.getElementById('message_box_close').addEventListener('pointerdown', () => {
+        hide_message(phaser_scene);
+    });
+
+    message_box.addListener('pointerdown');
+    message_box.on('pointerdown', (event) => {
+        event.stopPropagation();
+        event.preventDefault();
+    });
 
     style_message_box(phaser_scene.ui['message']);
 }
@@ -153,6 +180,7 @@ function style_message_box(message_box) {
     var message_box_style = message_box.node.style;
     message_box_style.width = (0.8 * X) + 'px';
     message_box.updateSize();
+    message_box.setDepth(100);
     message_box.setVisible(false);
 }
 
@@ -163,22 +191,20 @@ function show_text(phaser_scene, message) {
     message_box.updateSize();
     message_box.setVisible(true);
 
-    const outside_click_listener = event => {
-        if (!message_box.node.contains(event.target) && message_box.visible) {
-            hide_message(phaser_scene);
-            remove_click_listener();
-        }
-    }
-
-    const remove_click_listener = () => {
-        document.removeEventListener('pointerdown', outside_click_listener)
-    }
-
-    document.addEventListener('pointerdown', outside_click_listener);
+    phaser_scene.input.on('pointerdown', () => {
+        hide_message(phaser_scene);
+    });
 }
 
 function hide_message(phaser_scene) {
     phaser_scene.ui['message'].setVisible(false);
+    phaser_scene.input.removeListener('pointerdown');
+}
+
+function hide_message_if_open(phaser_scene) {
+    if (phaser_scene.ui['message'].visible) {
+        hide_message(phaser_scene);
+    }
 }
 
 function show_hint(phaser_scene, hint_field) {
@@ -191,7 +217,10 @@ function show_hint(phaser_scene, hint_field) {
 function create_blocking_message_box(phaser_scene) {
     phaser_scene.ui['blocking_message'] = phaser_scene.add.dom(0.5 * X, 0.5 * Y).createFromCache('blocking_message');
     style_message_box(phaser_scene.ui['blocking_message']);
-    document.getElementById('continue_button').addEventListener('pointerdown', continue_button_pressed.bind(null, phaser_scene));
+    document.getElementById('continue_button').addEventListener('pointerdown', (event) => {
+        continue_button_pressed(phaser_scene);
+        event.stopPropagation();
+    });
 }
 
 function show_blocking_text(phaser_scene, message, next_actions) {
@@ -214,29 +243,27 @@ function continue_button_pressed(phaser_scene) {
     process_actions(phaser_scene, next_actions);
 }
 
-
-function arrow_hover(arrow) {
-    arrow.setInteractive({ useHandCursor: true });
-    arrow.setAlpha(0.7);
-    arrow.on('pointerover', () => {
-        arrow.setAlpha(1)
-    });
-    arrow.on('pointerout', () => {
-        arrow.setAlpha(0.7)
-    });
+function create_fade_rectangle(phaser_scene) {
+    phaser_scene.ui['fade_rectangle'] = phaser_scene.add.rectangle(0, 0, X, Y, 0xffff00).setAlpha(0).setOrigin(0, 0).setDepth(10);
 }
 
 function submit_code(event) {
     event.preventDefault();
     code = document.getElementById('code_input').value;
     document.getElementById('code_input').value = '';
-    process_code(this, code);
+
+    const cur_scene_id = this.game_state.current_scene;
+    const current_puzzle = this.scenes[cur_scene_id].puzzle;
+
+    process_code(this, current_puzzle, code);
 }
 
-function process_code(phaser_scene, code) {
+function process_code(phaser_scene, puzzle, code) {
+    hide_message_if_open(phaser_scene)
     let xhttp = new XMLHttpRequest();
 
     xhttp.onreadystatechange = function () {
+        console.log(this);
         if (this.readyState === 4 && this.status === 200) {
             const new_stage = JSON.parse(this.responseText);
             if (new_stage.id in phaser_scene.game_state.loaded_stages) {
@@ -249,9 +276,11 @@ function process_code(phaser_scene, code) {
         }
     }
 
-    xhttp.open("POST", "/api/v1/enter_code", true);
+    xhttp.open("GET", "/api/v1/enter_code?puzzle=" + puzzle + "&code=" + code, true);
+    //xhttp.open("GET", "/api/v1/get_hint?puzzle=john_wall&n=0", true);
     xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-    xhttp.send("code=" + code);
+    xhttp.send();
+    //xhttp.send("puzzle=" + puzzle + "&code=" + code);
 }
 
 function load_stage(phaser_scene, stage) {
@@ -352,7 +381,10 @@ function create_object(phaser_scene, object) {
     phaser_scene.objects[object.id] = phaser_scene.add.image(object.x * X, object.y * Y, 'rect');
     phaser_scene.objects[object.id].setDisplaySize(object.width * X, object.height * Y);
     area_hover(phaser_scene.objects[object.id]);
-    phaser_scene.objects[object.id].on('pointerdown', object_clicked.bind(null, phaser_scene, object.id));
+    phaser_scene.objects[object.id].on('pointerdown', (pointer, localX, localY, event) => {
+        object_clicked(phaser_scene, object.id);
+        event.stopPropagation();
+    });
     phaser_scene.objects[object.id].setVisible(false);
 }
 
@@ -423,7 +455,7 @@ function process_action(phaser_scene, action) {
         show_blocking_text(phaser_scene, action.text, action.next);
     }
     else if (action.type === 'background_fade_in') {
-        background_fade_in(phaser_scene);
+        background_fade_in(phaser_scene, action);
     }
     else if (action.type === 'enter_code') {
         process_code(phaser_scene, action.code);
@@ -486,15 +518,16 @@ function enter_scene(phaser_scene, new_scene_id) {
     }
 }
 
-function background_fade_in(phaser_scene) {
-    const scene_bg = phaser_scene.backgrounds[phaser_scene.game_state.current_scene];
-    scene_bg.setAlpha(0);
+function background_fade_in(phaser_scene, fade_action) {
+    const fade_rect = phaser_scene.ui['fade_rectangle'];
+    fade_rect.setFillStyle(fade_action.color).setAlpha(1);
+
 
     phaser_scene.tweens.add({
-        targets: scene_bg,
-        alpha: 1,
-        delay: 2000,
-        duration: 6000
+        targets: fade_rect,
+        alpha: 0,
+        delay: fade_action.delay,
+        duration: fade_action.duration
     });
 }
 
@@ -512,6 +545,8 @@ function check_active_interaction(phaser_scene, interactions) {
 }
 
 function object_clicked(phaser_scene, object_name) {
+    hide_message_if_open(phaser_scene);
+
     const cur_scene_id = phaser_scene.game_state.current_scene;
     const interactions = phaser_scene.scenes[cur_scene_id].interactive[object_name];
     process_actions(phaser_scene, interactions);
