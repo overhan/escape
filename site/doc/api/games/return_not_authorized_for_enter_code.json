@@ -1,8 +1,8 @@
 {
   "resource": "Games",
   "resource_explanation": null,
-  "http_method": "POST",
-  "route": "/api/v1/enter_code",
+  "http_method": "GET",
+  "route": "/api/v1/enter_code?puzzle=:puzzle&code=:code",
   "description": "Return Not Authorized for enter_code",
   "explanation": null,
   "parameters": [
@@ -22,17 +22,18 @@
   ],
   "requests": [
     {
-      "request_method": "POST",
-      "request_path": "/api/v1/enter_code",
+      "request_method": "GET",
+      "request_path": "/api/v1/enter_code?puzzle=%3Apuzzle&code=%3Acode",
       "request_body": null,
       "request_headers": {
         "Host": "example.org",
-        "Content-Type": "application/x-www-form-urlencoded",
         "Cookie": ""
       },
       "request_query_parameters": {
+        "puzzle": ":puzzle",
+        "code": ":code"
       },
-      "request_content_type": "application/x-www-form-urlencoded",
+      "request_content_type": null,
       "response_status": 401,
       "response_status_text": "Unauthorized",
       "response_body": "{\n  \"error\": \"Not Authorized\"\n}",
@@ -45,8 +46,8 @@
         "Referrer-Policy": "strict-origin-when-cross-origin",
         "Content-Type": "application/json; charset=utf-8",
         "Cache-Control": "no-cache",
-        "X-Request-Id": "5c1bc5c0-d377-4bbd-85db-0c3fdb5aba74",
-        "X-Runtime": "0.016889",
+        "X-Request-Id": "372fe764-1bcd-4409-8045-34dda63b5729",
+        "X-Runtime": "0.024575",
         "Content-Length": "26"
       },
       "response_content_type": "application/json; charset=utf-8",

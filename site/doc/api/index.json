@@ -8,15 +8,15 @@
           "description": "Enter puzzle code",
           "link": "games/enter_puzzle_code.json",
           "groups": "all",
-          "route": "/api/v1/enter_code",
-          "method": "post"
+          "route": "/api/v1/enter_code?puzzle=:puzzle&code=:code",
+          "method": "get"
         },
         {
           "description": "Enter wrong stage code",
           "link": "games/enter_wrong_stage_code.json",
           "groups": "all",
-          "route": "/api/v1/enter_code",
-          "method": "post"
+          "route": "/api/v1/enter_code?puzzle=:puzzle&code=:code",
+          "method": "get"
         },
         {
           "description": "Get hint",
@@ -29,8 +29,8 @@
           "description": "Return Not Authorized for enter_code",
           "link": "games/return_not_authorized_for_enter_code.json",
           "groups": "all",
-          "route": "/api/v1/enter_code",
-          "method": "post"
+          "route": "/api/v1/enter_code?puzzle=:puzzle&code=:code",
+          "method": "get"
         },
         {
           "description": "Return Not Authorized for get_config",
