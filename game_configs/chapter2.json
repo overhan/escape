@@ -1,5 +1,10 @@
 {
-    "puzzles": {},
+    "puzzles": {
+        "SERVICE_FLOOR_TO_OUTSIDE": {
+            "code": "SERVICE_FLOOR_TO_OUTSIDE",
+            "stage": "outside_cells"
+        }
+    },
     "stages": [
         {
             "id": "outside_cells",
