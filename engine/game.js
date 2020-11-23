@@ -151,9 +151,9 @@ function arrow_hover(arrow) {
 function create_code_input(phaser_scene) {
     phaser_scene.ui['input'] = phaser_scene.add.dom(0.5 * X, 0.9167 * Y).createFromCache('input').setDepth(100);
     document.getElementById('code_form').addEventListener('submit', submit_code.bind(phaser_scene));
-    document.getElementById('hint1').addEventListener('click', show_hint.bind(null, phaser_scene, "hint1"));
-    document.getElementById('hint2').addEventListener('click', show_hint.bind(null, phaser_scene, "hint2"));
-    document.getElementById('hint3').addEventListener('click', show_hint.bind(null, phaser_scene, "hint3"));
+    document.getElementById('hint1').addEventListener('click', show_hint.bind(null, phaser_scene, 0));
+    document.getElementById('hint2').addEventListener('click', show_hint.bind(null, phaser_scene, 1));
+    document.getElementById('hint3').addEventListener('click', show_hint.bind(null, phaser_scene, 2));
     phaser_scene.ui['input'].setAlpha(0.6);
     phaser_scene.ui['input'].setVisible(false);
 
@@ -207,13 +207,6 @@ function hide_message_if_open(phaser_scene) {
     }
 }
 
-function show_hint(phaser_scene, hint_field) {
-    const cur_scene = phaser_scene.scenes[phaser_scene.game_state.current_scene];
-    if (hint_field in cur_scene) {
-        show_text(phaser_scene, cur_scene[hint_field]);
-    }
-}
-
 function create_blocking_message_box(phaser_scene) {
     phaser_scene.ui['blocking_message'] = phaser_scene.add.dom(0.5 * X, 0.5 * Y).createFromCache('blocking_message');
     style_message_box(phaser_scene.ui['blocking_message']);
@@ -263,7 +256,6 @@ function process_code(phaser_scene, puzzle, code) {
     let xhttp = new XMLHttpRequest();
 
     xhttp.onreadystatechange = function () {
-        console.log(this);
         if (this.readyState === 4 && this.status === 200) {
             const new_stage = JSON.parse(this.responseText);
             if (new_stage.id in phaser_scene.game_state.loaded_stages) {
@@ -277,10 +269,28 @@ function process_code(phaser_scene, puzzle, code) {
     }
 
     xhttp.open("GET", "/api/v1/enter_code?puzzle=" + puzzle + "&code=" + code, true);
-    //xhttp.open("GET", "/api/v1/get_hint?puzzle=john_wall&n=0", true);
     xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
     xhttp.send();
-    //xhttp.send("puzzle=" + puzzle + "&code=" + code);
+}
+
+function show_hint(phaser_scene, hint_number) {
+    hide_message_if_open(phaser_scene);
+    const current_puzzle = phaser_scene.scenes[phaser_scene.game_state.current_scene].puzzle;
+
+    let xhttp = new XMLHttpRequest();
+
+    xhttp.onreadystatechange = function () {
+        if (this.readyState === 4 && this.status === 200) {
+            const response = JSON.parse(this.responseText);
+            show_text(phaser_scene, response.hint);
+        } else {
+            console.debug(this);
+        }
+    }
+
+    xhttp.open("GET", "/api/v1/get_hint?puzzle=" + current_puzzle + "&n=" + hint_number, true);
+    xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xhttp.send();
 }
 
 function load_stage(phaser_scene, stage) {
@@ -458,7 +468,7 @@ function process_action(phaser_scene, action) {
         background_fade_in(phaser_scene, action);
     }
     else if (action.type === 'enter_code') {
-        process_code(phaser_scene, action.code);
+        process_code(phaser_scene, action.puzzle, action.code);
     }
 }
 
@@ -483,7 +493,7 @@ function hide_current_interactive_elements(phaser_scene) {
             phaser_scene.objects[obj].setVisible(false);
         }
     }
-    if (scene.code === true) {
+    if ('puzzle' in scene) {
         phaser_scene.ui['input'].setVisible(false);
     }
 }
@@ -498,10 +508,9 @@ function show_current_interactive_elements(phaser_scene) {
             }
         }
     }
-    if (scene.code === true) {
+    if ('puzzle' in scene) {
         phaser_scene.ui['input'].setVisible(true);
     }
-
 }
 
 function enter_scene(phaser_scene, new_scene_id) {
