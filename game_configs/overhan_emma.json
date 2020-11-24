@@ -20,7 +20,7 @@
             "hints": [
                 "Es ist eine mathematische Formel. Der Wert für „a“ ist die Lösung.",
                 "Das Dreieck hat einen rechten Winkel. Der Satz des Pythagoras führt dich zur Lösung.",
-                "a^2 + b^2 = c^2 -> a^2 + 42 = 52 -> a^2 + 16 = 25 -> a^2 = 25-16 -> a2 = 9 -> a = 3"
+                "a² + b² = c²<br>a² + 4² = 5²<br>a² + 16 = 25<br>a² = 25 - 16<br>a² = 9<br>a = 3"
             ]
         }
     },
