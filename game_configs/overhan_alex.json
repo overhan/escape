@@ -25,7 +25,7 @@
         }
     },
     "includes": [
-        "chapter2.json"
+        "common_stages.json"
     ],
     "stages": [
         {

@@ -216,7 +216,7 @@
                                     "stage": "bells_solved"
                                 },
                                 "type": "go_to_scene",
-                                "scene": "room_with_colours"
+                                "scene": "room_with_colors"
                             }
                         ]
                     }
@@ -280,6 +280,37 @@
                             }
                         ]
                     }
+                }
+            ]
+        },
+        {
+            "id": "bells_solved",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Richtiger Code. Die Tür ist offen."
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "room_with_colors",
+                    "background": "room_with_colors.jpeg",
+                    "objects": [
+                        {
+                            "id": "colored_wall",
+                            "x": 0.1,
+                            "y": 0.1,
+                            "width": 0.1,
+                            "height": 0.1
+                        },
+                        {
+                            "id": "room_with_colors_box_door",
+                            "x": 0.2,
+                            "y": 0.2,
+                            "width": 0.1,
+                            "height": 0.1
+                        }
+                    ]
                 }
             ]
         }
