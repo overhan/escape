@@ -283,8 +283,6 @@ function show_hint(phaser_scene, hint_number) {
         if (this.readyState === 4 && this.status === 200) {
             const response = JSON.parse(this.responseText);
             show_text(phaser_scene, response.hint);
-        } else {
-            console.debug(this);
         }
     }
 

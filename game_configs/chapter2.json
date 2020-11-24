@@ -3,6 +3,15 @@
         "SERVICE_FLOOR_TO_OUTSIDE": {
             "code": "SERVICE_FLOOR_TO_OUTSIDE",
             "stage": "outside_cells"
+        },
+        "bells": {
+            "code": "9241",
+            "stage": "bells_solved",
+            "hints": [
+                "Du brauchst vier Ziffern für den Türcode. Und es gibt vier Papierknöllchen. In jedem Knöllchen verstecken sich die Hinweise für eine der Ziffern. Und dann gibt es ja noch dieses Klingelschild...",
+                "Manche Nachnamen auf dem Klingelschild sind mit Worten aus dem Text identisch. Zufall? Wohl kaum. Schau dir an, wo genau sich die Namen auf dem Klingelschild befinden.",
+                "Die Worte/Namen, die du finden musstest, lauten:<br>Zettel 1: Schuster, Frische, Rot, Zeit, Güter<br>Zettel 2: Ehrlich, Höfe, Winkel, Muse, Glück, Klar<br>Zettel 3: Parat, Hauch, Kurz, Kühn, Großer<br>Zettel 4: Dreier, Richter, Henker<br>Verbindest du sie jeweils in der angegebenen Reihenfolge auf dem Klingelschild, dann ergeben sich folgende Zahlen: 9, 2, 4 und 1. Und damit hast du den Türcode! Und nun: hereinspaziert!"
+            ]
         }
     },
     "stages": [
@@ -108,6 +117,166 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "way_to_steps"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "door_with_bells",
+                    "background": "door_with_bells.jpeg",
+                    "puzzle": "bells",
+                    "objects": [
+                        {
+                            "id": "door_with_bells_letter1",
+                            "x": 0.1338,
+                            "y": 0.9218,
+                            "width": 0.0183,
+                            "height": 0.0261
+                        },
+                        {
+                            "id": "door_with_bells_letter2",
+                            "x": 0.3889,
+                            "y": 0.8520,
+                            "width": 0.0183,
+                            "height": 0.0274
+                        },
+                        {
+                            "id": "door_with_bells_letter3",
+                            "x": 0.5457,
+                            "y": 0.7829,
+                            "width": 0.0169,
+                            "height": 0.0248
+                        },
+                        {
+                            "id": "door_with_bells_letter4",
+                            "x": 0.7546,
+                            "y": 0.8937,
+                            "width": 0.0227,
+                            "height": 0.0274
+                        },
+                        {
+                            "id": "door_with_bells_door",
+                            "x": 0.3977,
+                            "y": 0.4087,
+                            "width": 0.1532,
+                            "height": 0.5619
+                        },
+                        {
+                            "id": "doorbells",
+                            "x": 0.5685,
+                            "y": 0.2953,
+                            "width": 0.1209,
+                            "height": 0.1473
+                        }
+                    ],
+                    "interactive": {
+                        "door_with_bells_letter1": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "letter1"
+                            }
+                        ],
+                        "door_with_bells_letter2": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "letter2"
+                            }
+                        ],
+                        "door_with_bells_letter3": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "letter3"
+                            }
+                        ],
+                        "door_with_bells_letter4": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "letter4"
+                            }
+                        ],
+                        "doorbells": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "ringing_bells"
+                            }
+                        ],
+                        "door_with_bells_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "bells_solved",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "bells_solved"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "room_with_colours"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "letter1",
+                    "background": "letter1.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "door_with_bells"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "letter2",
+                    "background": "letter2.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "door_with_bells"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "letter3",
+                    "background": "letter3.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "door_with_bells"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "letter4",
+                    "background": "letter4.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "door_with_bells"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "ringing_bells",
+                    "background": "ringing_bells.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "door_with_bells"
                             }
                         ]
                     }
