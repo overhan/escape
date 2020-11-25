@@ -12,6 +12,15 @@
                 "Manche Nachnamen auf dem Klingelschild sind mit Worten aus dem Text identisch. Zufall? Wohl kaum. Schau dir an, wo genau sich die Namen auf dem Klingelschild befinden.",
                 "Die Worte/Namen, die du finden musstest, lauten:<br>Zettel 1: Schuster, Frische, Rot, Zeit, Güter<br>Zettel 2: Ehrlich, Höfe, Winkel, Muse, Glück, Klar<br>Zettel 3: Parat, Hauch, Kurz, Kühn, Großer<br>Zettel 4: Dreier, Richter, Henker<br>Verbindest du sie jeweils in der angegebenen Reihenfolge auf dem Klingelschild, dann ergeben sich folgende Zahlen: 9, 2, 4 und 1. Und damit hast du den Türcode! Und nun: hereinspaziert!"
             ]
+        },
+        "colors": {
+            "code": "5423",
+            "stage": "colors_solved",
+            "hints": [
+                "Hast du schon die Klappe geöffnet?",
+                "Ist es nicht seltsam, dass manche Steine bunt angemalt sind? Und die Farben finden sich in dem Kasten wieder...",
+                "Es sind 5 rote Steine, 4 blaue, 2 gelbe und 3 grüne. Kombiniert mit der angezeigten Reihenfolge in dem Kasten ergibt sich der Code 5423."
+            ]
         }
     },
     "stages": [
@@ -298,19 +307,169 @@
                     "objects": [
                         {
                             "id": "colored_wall",
-                            "x": 0.1,
-                            "y": 0.1,
-                            "width": 0.1,
-                            "height": 0.1
+                            "x": 0.2149,
+                            "y": 0.4517,
+                            "width": 0.1019,
+                            "height": 0.6375
                         },
                         {
                             "id": "room_with_colors_box_door",
-                            "x": 0.2,
-                            "y": 0.2,
-                            "width": 0.1,
-                            "height": 0.1
+                            "x": 0.6013,
+                            "y": 0.3187,
+                            "width": 0.1631,
+                            "height": 0.2840
                         }
-                    ]
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors_left"
+                            }
+                        ],
+                        "colored_wall": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors_wall"
+                            }
+                        ],
+                        "room_with_colors_box_door": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors_open"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "room_with_colors_open",
+                    "background": "room_with_colors_open.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors_left"
+                            }
+                        ],
+                        "colored_wall": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors_wall"
+                            }
+                        ],
+                        "room_with_colors_box_door": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors_box"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "room_with_colors_wall",
+                    "background": "room_with_colors_wall.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "room_with_colors_open"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors_open"
+                            },
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "room_with_colors_open",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "room_with_colors_box",
+                    "background": "room_with_colors_box.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors_open"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "room_with_colors_left",
+                    "background": "room_with_colors_left.jpeg",
+                    "puzzle": "colors",
+                    "objects": [
+                        {
+                            "id": "room_with_colors_door",
+                            "x": 0.4306,
+                            "y": 0.5159,
+                            "width": 0.2174,
+                            "height": 0.7628
+                        }
+                    ],
+                    "interactive": {
+                        "right": [
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "room_with_colors_open"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors_open"
+                            },
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "room_with_colors_open",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors"
+                            }
+                        ],
+                        "room_with_colors_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "colors_solved",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "colors_solved"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "room_valentine"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "colors_solved",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Sehr gut! Aber dieses Rätsel war noch nicht besonders schwer. Und die anderen beiden sind noch vor dir. Du solltest also langsam mal einen Zahn zulegen!"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "room_valentine",
+                    "background": "room_valentine.jpeg"
                 }
             ]
         }

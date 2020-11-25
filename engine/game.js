@@ -412,7 +412,6 @@ function create_scenes(phaser_scene, stage) {
     for (let i = 0; i < stage.scenes.length; i++) {
         const scene = stage.scenes[i];
         phaser_scene.scenes[scene.id] = scene;
-        phaser_scene.game_state.visited_scenes[scene.id] = false;
         phaser_scene.backgrounds[scene.id] = phaser_scene.add.image(0, 0, bg_image(scene.id))
             .setOrigin(0, 0)
             .setDisplaySize(X, Y)
@@ -516,7 +515,7 @@ function enter_scene(phaser_scene, new_scene_id) {
     phaser_scene.backgrounds[new_scene_id].setVisible(true);
     show_current_interactive_elements(phaser_scene);
 
-    if (phaser_scene.game_state.visited_scenes[new_scene_id] === false) {
+    if (!(new_scene_id in phaser_scene.game_state.visited_scenes)) {
         phaser_scene.game_state.visited_scenes[new_scene_id] = true;
         const scene = phaser_scene.scenes[new_scene_id];
         if ('first_entry' in scene) {
