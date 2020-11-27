@@ -169,7 +169,6 @@ function create_message_box(phaser_scene) {
 
     message_box.addListener('pointerdown');
     message_box.on('pointerdown', (event) => {
-        event.stopPropagation();
         event.preventDefault();
     });
 
@@ -211,8 +210,8 @@ function create_blocking_message_box(phaser_scene) {
     phaser_scene.ui['blocking_message'] = phaser_scene.add.dom(0.5 * X, 0.5 * Y).createFromCache('blocking_message');
     style_message_box(phaser_scene.ui['blocking_message']);
     document.getElementById('continue_button').addEventListener('pointerdown', (event) => {
+        event.preventDefault();
         continue_button_pressed(phaser_scene);
-        event.stopPropagation();
     });
 }
 
