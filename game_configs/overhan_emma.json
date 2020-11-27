@@ -57,17 +57,17 @@
                     "objects": [
                         {
                             "id": "emma_cell_box",
-                            "x": 0.87,
-                            "y": 0.49,
-                            "width": 0.15,
-                            "height": 0.23
+                            "x": 0.2300,
+                            "y": 0.8376,
+                            "width": 0.1342,
+                            "height": 0.1677
                         },
                         {
                             "id": "emma_cell_door",
-                            "x": 0.495,
-                            "y": 0.33,
-                            "width": 0.32,
-                            "height": 0.65
+                            "x": 0.4620,
+                            "y": 0.4154,
+                            "width": 0.1868,
+                            "height": 0.7039
                         }
                     ],
                     "interactive": {
@@ -105,10 +105,10 @@
                     "objects": [
                         {
                             "id": "emma_box",
-                            "x": 0.5316,
-                            "y": 0.6782,
-                            "width": 0.1953,
-                            "height": 0.2387
+                            "x": 0.5104,
+                            "y": 0.6427,
+                            "width": 0.3261,
+                            "height": 0.4758
                         }
                     ],
                     "interactive": {
@@ -137,7 +137,7 @@
                 },
                 {
                     "type": "show_text",
-                    "text": "Schuhe! Die kann ich sicher gut gebrauchen."
+                    "text": "Schuhe! Die kannst du sicher gut gebrauchen."
                 }
             ],
             "scenes": [
@@ -147,10 +147,10 @@
                     "objects": [
                         {
                             "id": "emma_shoes",
-                            "x": 0.4612,
-                            "y": 0.6896,
-                            "width": 0.2837,
-                            "height": 0.3187
+                            "x": 0.4922,
+                            "y": 0.6563,
+                            "width": 0.1877,
+                            "height": 0.2100
                         }
                     ],
                     "interactive": {
@@ -166,7 +166,7 @@
                             },
                             {
                                 "type": "show_text",
-                                "text": "Die passen mir perfekt."
+                                "text": "Die passen perfekt."
                             }
                         ]
                     }
@@ -237,32 +237,32 @@
                     ],
                     "objects": [
                         {
-                            "id": "floor_cells_emmas_door",
-                            "x": 0.315,
-                            "y": 0.444,
-                            "width": 0.026,
-                            "height": 0.766
+                            "id": "floor_exit_door",
+                            "x": 0.2446,
+                            "y": 0.3799,
+                            "width": 0.1563,
+                            "height": 0.5121
                         },
                         {
-                            "id": "floor_cells_johns_door",
-                            "x": 0.521,
-                            "y": 0.498,
-                            "width": 0.098,
-                            "height": 0.980
+                            "id": "floor_cells_emmas_door",
+                            "x": 0.3762,
+                            "y": 0.4690,
+                            "width": 0.0306,
+                            "height": 0.7447
                         },
                         {
                             "id": "floor_cells_alexs_door",
-                            "x": 0.377,
-                            "y": 0.471,
-                            "width": 0.042,
-                            "height": 0.925
+                            "x": 0.4314,
+                            "y": 0.4872,
+                            "width": 0.0391,
+                            "height": 0.9683
                         },
                         {
-                            "id": "floor_exit_door",
-                            "x": 0.171,
-                            "y": 0.381,
-                            "width": 0.170,
-                            "height": 0.518
+                            "id": "floor_cells_johns_door",
+                            "x": 0.5631,
+                            "y": 0.4992,
+                            "width": 0.0883,
+                            "height": 0.9924
                         }
                     ],
                     "interactive": {
