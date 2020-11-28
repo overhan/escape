@@ -21,3 +21,8 @@ Site dynamically reads them.
 
 ## Payments
 - use `4242 4242 4242 4242` as a testing working credit card
+
+## Deploy
+- update or create `.env` file manually if needed
+- go to `/srv/escape`
+- run `./bin/deploy.sh`
