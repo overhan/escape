@@ -21,6 +21,15 @@
                 "Ist es nicht seltsam, dass manche Steine bunt angemalt sind? Und die Farben finden sich in dem Kasten wieder...",
                 "Es sind 5 rote Steine, 4 blaue, 2 gelbe und 3 grüne. Kombiniert mit der angezeigten Reihenfolge in dem Kasten ergibt sich der Code 5423."
             ]
+        },
+        "valentine": {
+            "code": "499",
+            "stage": "valentine_solved",
+            "hints": [
+                "Finde die versteckten Zahlen im Text.",
+                "Die Buchstaben des Periodensystems verraten dir die nächsten Zahlen.",
+                "Periodensystem: 23=V, 53=I, 68=ER, es ergibt sich die Zahl 4.<br><br>Graf: Y=N, Z=EU, Y=N, es ergibt sich die Zahl 9.<br><br>Maschine: 10=NE, 92=U, Y=N, es ergibt sich die Zahl 9.<br><br>Der Code lautet also: 499"
+            ]
         }
     },
     "stages": [
@@ -451,7 +460,7 @@
                                     "stage": "colors_solved"
                                 },
                                 "type": "go_to_scene",
-                                "scene": "room_valentine"
+                                "scene": "valentine_room"
                             }
                         ]
                     }
@@ -468,8 +477,180 @@
             ],
             "scenes": [
                 {
-                    "id": "room_valentine",
-                    "background": "room_valentine.jpeg"
+                    "id": "valentine_room",
+                    "background": "valentine_room.jpeg",
+                    "objects": [
+                        {
+                            "id": "valentine_room_clock",
+                            "x": 0.4968,
+                            "y": 0.5264,
+                            "width": 0.0510,
+                            "height": 0.0619
+                        },
+                        {
+                            "id": "valentine_room_table",
+                            "x": 0.4743,
+                            "y": 0.2145,
+                            "width": 0.0892,
+                            "height": 0.1178
+                        },
+                        {
+                            "id": "valentine_room_letter1",
+                            "x": 0.6225,
+                            "y": 0.5566,
+                            "width": 0.0544,
+                            "height": 0.0257
+                        },
+                        {
+                            "id": "valentine_room_letter2",
+                            "x": 0.3873,
+                            "y": 0.7787,
+                            "width": 0.0493,
+                            "height": 0.0347
+                        },
+                        {
+                            "id": "valentine_room_door",
+                            "x": 0.8455,
+                            "y": 0.4041,
+                            "width": 0.0382,
+                            "height": 0.7900
+                        }
+                    ],
+                    "interactive": {
+                        "valentine_room_clock": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "valentine_clock"
+                            }
+                        ],
+                        "valentine_room_table": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "valentine_table"
+                            }
+                        ],
+                        "valentine_room_letter1": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "valentine_letter1"
+                            }
+                        ],
+                        "valentine_room_letter2": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "valentine_letter2"
+                            }
+                        ],
+                        "valentine_room_door": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "valentine_door"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "valentine_clock",
+                    "background": "valentine_clock.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "valentine_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "valentine_table",
+                    "background": "valentine_table.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "valentine_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "valentine_letter1",
+                    "background": "valentine_letter1.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "valentine_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "valentine_letter2",
+                    "background": "valentine_letter2.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "valentine_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "valentine_door",
+                    "background": "valentine_door.jpeg",
+                    "puzzle": "valentine",
+                    "objects": [
+                        {
+                            "id": "valentine_door_door",
+                            "x": 0.5338,
+                            "y": 0.4502,
+                            "width": 0.2624,
+                            "height": 0.8489
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "valentine_room"
+                            }
+                        ],
+                        "valentine_door_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "valentine_solved",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "valentine_solved"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "map_room"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "valentine_solved",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Das war schon etwas anspruchsvoller. Aber du hast noch nicht einmal die Hälfte der Strecke zurückgelegt. Und die anderen sind immer noch vor dir. Beeil dich, wenn du nicht als Letztes am Fahrstuhl ankommen willst."
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "map_room"
                 }
             ]
         }
