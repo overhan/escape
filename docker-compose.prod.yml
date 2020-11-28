@@ -6,6 +6,7 @@ services:
     image: abiosoft/caddy:0.10.14
     volumes:
       - ./caddy/Caddyfile.prod:/etc/Caddyfile:cached
+      - ./.caddy:/root/.caddy
     ports:
       - 80:80
       - 443:443
