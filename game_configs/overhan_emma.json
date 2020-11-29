@@ -22,6 +22,10 @@
                 "Das Dreieck hat einen rechten Winkel. Der Satz des Pythagoras führt dich zur Lösung.",
                 "a² + b² = c²<br>a² + 4² = 5²<br>a² + 16 = 25<br>a² = 25 - 16<br>a² = 9<br>a = 3"
             ]
+        },
+        "SERVICE_TO_EMMA_DEATH_ROOM": {
+            "code": "SERVICE_TO_EMMA_DEATH_ROOM",
+            "stage": "emma_in_death_room"
         }
     },
     "includes": [
@@ -34,6 +38,11 @@
                 {
                     "type": "go_to_scene",
                     "scene": "emma_cell"
+                },
+                {
+                    "type": "set_variable",
+                    "variable": "character",
+                    "value": "emma"
                 }
             ],
             "scenes": [
@@ -422,6 +431,27 @@
                             }
                         ]
                     }
+                }
+            ]
+        },
+        {
+            "id": "emma_in_death_room",
+            "load_actions": [
+                {
+                    "type": "blocking_text",
+                    "text": "Dein Schlüssel passt. Dieser Raum ist nur für dich. Viel Erfolg!",
+                    "next": [
+                        {
+                            "type": "go_to_scene",
+                            "scene": "emma_death_room"
+                        }
+                    ]
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "emma_death_room",
+                    "background": "emma_death_room.jpeg"
                 }
             ]
         }

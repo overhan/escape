@@ -22,6 +22,10 @@
                 "16 im Quadrat heißt 16 X 16. Das andere Zeichen meint die Quadratwurzel von 25.",
                 "16 X 16 = 256. Die Quadratwurzel von 25 = 5. Die Lösung ist also 256 - 5 = 251"
             ]
+        },
+        "SERVICE_TO_ALEX_DEATH_ROOM": {
+            "code": "SERVICE_TO_ALEX_DEATH_ROOM",
+            "stage": "alex_in_death_room"
         }
     },
     "includes": [
@@ -34,6 +38,11 @@
                 {
                     "type": "go_to_scene",
                     "scene": "alex_cell"
+                },
+                {
+                    "type": "set_variable",
+                    "variable": "character",
+                    "value": "alex"
                 }
             ],
             "scenes": [
@@ -466,6 +475,27 @@
                             }
                         ]
                     }
+                }
+            ]
+        },
+        {
+            "id": "alex_in_death_room",
+            "load_actions": [
+                {
+                    "type": "blocking_text",
+                    "text": "Dein Schlüssel passt. Dieser Raum ist nur für dich. Viel Erfolg!",
+                    "next": [
+                        {
+                            "type": "go_to_scene",
+                            "scene": "alex_death_room"
+                        }
+                    ]
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "alex_death_room",
+                    "background": "alex_death_room.jpeg"
                 }
             ]
         }

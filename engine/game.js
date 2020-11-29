@@ -328,8 +328,8 @@ function create_variables(phaser_scene, stage) {
 }
 
 function gather_variable_names(stage) {
-    variables = [];
-    actions = [];
+    let variables = [];
+    let actions = [];
     if ('load_actions' in stage) {
         for (let i = 0; i < stage.load_actions.length; i++) {
             actions.push(stage.load_actions[i]);
@@ -357,8 +357,21 @@ function gather_variable_names(stage) {
         if ('variable' in action) {
             variables.push(action.variable);
         }
-        if ('guard' in action && 'variable' in action.guard) {
-            variables.push(action.guard.variable);
+        if ('guard' in action) {
+            variables.push.apply(variables, gather_guard_variable_names(action.guard));
+        }
+    }
+    return variables;
+}
+
+function gather_guard_variable_names(guard) {
+    let variables = [];
+    if ('variable' in guard) {
+        variables.push(guard.variable);
+    }
+    if ('and' in guard) {
+        for (let i = 0; i < guard.and.length; i++) {
+            variables.push.apply(variables, gather_guard_variable_names(guard.and[i]));
         }
     }
     return variables;
@@ -422,7 +435,15 @@ function create_scenes(phaser_scene, stage) {
 
 function check_guard(game_state, guard) {
     var result;
-    if (guard.type === 'variable') {
+    if ('and' in guard) {
+        for (let i = 0; i < guard.and.length; i++) {
+            result = check_guard(game_state, guard.and[i]);
+            if (result === false) {
+                break;
+            }
+        }
+    }
+    else if (guard.type === 'variable') {
         result = game_state.variables[guard.variable] === guard.value;
     }
     else if (guard.type === 'stage_loaded') {
