@@ -30,6 +30,10 @@
                 "Die Buchstaben des Periodensystems verraten dir die nächsten Zahlen.",
                 "Periodensystem: 23=V, 53=I, 68=ER, es ergibt sich die Zahl 4.<br><br>Graf: Y=N, Z=EU, Y=N, es ergibt sich die Zahl 9.<br><br>Maschine: 10=NE, 92=U, Y=N, es ergibt sich die Zahl 9.<br><br>Der Code lautet also: 499"
             ]
+        },
+        "map": {
+            "code": "Innenhof",
+            "stage": "looking_for_keys"
         }
     },
     "stages": [
@@ -650,7 +654,595 @@
             ],
             "scenes": [
                 {
-                    "id": "map_room"
+                    "id": "map_room",
+                    "first_entry": [
+                        {
+                            "type": "enter_code",
+                            "puzzle": "map",
+                            "code": "Innenhof"
+                        },
+                        {
+                            "type": "blocking_text",
+                            "text": "Here will be map room, but the dark photo and triangles (?) are not ready, continue to Innenhof",
+                            "next": [
+                                {
+                                    "type": "go_to_scene",
+                                    "scene": "courtyard"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "looking_for_keys",
+            "load_actions": [
+                {
+                    "type": "TODO_show_text",
+                    "text": "Gut, gut. Und jetzt schnell weiter! Der Plan zeigt dir, dass du als nächstes in den Innenhof musst. Vielleicht triffst du da ja schon auf die anderen..."
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "courtyard",
+                    "background": "courtyard.jpeg",
+                    "first_entry": [
+                        {
+                            "type": "show_text",
+                            "text": "Zeit etwas frische Luft zu schnappen. Hier gilt nun: Finde den Schlüssel zu deinem nächsten Raum!"
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "courtyard_up",
+                            "x": 0.6331,
+                            "y": 0.1941,
+                            "width": 0.0824,
+                            "height": 0.1435
+                        },
+                        {
+                            "id": "courtyard_down",
+                            "x": 0.8098,
+                            "y": 0.5937,
+                            "width": 0.1299,
+                            "height": 0.1631
+                        },
+                        {
+                            "id": "courtyard_stone",
+                            "x": 0.0820,
+                            "y": 0.6526,
+                            "width": 0.0705,
+                            "height": 0.1178
+                        }
+                    ],
+                    "interactive": {
+                        "courtyard_up": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "courtyard_stairs_up"
+                            }
+                        ],
+                        "courtyard_down": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "courtyard_stairs_down"
+                            }
+                        ],
+                        "courtyard_stone": [
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "courtyard_stone_empty",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "courtyard_stone_key"
+                            },
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "courtyard_stone_empty"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "courtyard_stone_empty"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "courtyard_stairs_up",
+                    "background": "courtyard_stairs_up.jpeg",
+                    "objects": [
+                        {
+                            "id": "courtyard_stairs_up_up",
+                            "x": 0.3291,
+                            "y": 0.1140,
+                            "width": 0.2607,
+                            "height": 0.2160
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "courtyard"
+                            }
+                        ],
+                        "courtyard_stairs_up_up": [
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "courtyard_upstairs_empty",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "courtyard_upstairs_key"
+                            },
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "courtyard_upstairs_empty"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "courtyard_upstairs_empty"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "courtyard_upstairs_key",
+                    "background": "courtyard_upstairs_key.jpeg",
+                    "objects": [
+                        {
+                            "id": "courtyard_upstairs_key",
+                            "x": 0.5631,
+                            "y": 0.5423,
+                            "width": 0.0340,
+                            "height": 0.0483
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "courtyard_stairs_up"
+                            }
+                        ],
+                        "courtyard_upstairs_key": [
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "alex",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Sorry, aber deine Finger sind zu dick. Das ist nicht dein Schlüssel ..!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "alex"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "courtyard_upstairs_empty"
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "alex"
+                                },
+                                "type": "set_variable",
+                                "variable": "death_room_key_taken",
+                                "value": true
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "alex"
+                                },
+                                "type": "show_text",
+                                "text": "Gut, Alex. Nur deine Finger sind dünn genug, um den Schlüssel zu erreichen. Und nun such die Tür, zu der dein Schlüssel passt!"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "courtyard_upstairs_empty",
+                    "background": "courtyard_upstairs_empty.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "courtyard_stairs_up"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "courtyard_stone_key",
+                    "background": "courtyard_stone_key.jpeg",
+                    "objects": [
+                        {
+                            "id": "courtyard_stone_key",
+                            "x": 0.5223,
+                            "y": 0.6390,
+                            "width": 0.1104,
+                            "height": 0.1360
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "courtyard"
+                            }
+                        ],
+                        "courtyard_stone_key": [
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "emma",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Sorry, aber du bist nicht stark genug, um den Stein anzuheben. Das ist nicht dein Schlüssel ..!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "emma"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "courtyard_stone_empty"
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "emma"
+                                },
+                                "type": "set_variable",
+                                "variable": "death_room_key_taken",
+                                "value": true
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "emma"
+                                },
+                                "type": "show_text",
+                                "text": "Gut, Emma. Nur du bist stark genug, um den Schlüssel unter dem Stein hervorzuholen. Und nun such die Tür, zu der dein Schlüssel passt!"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "courtyard_stone_empty",
+                    "background": "courtyard_stone_empty.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "courtyard"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "courtyard_stairs_down",
+                    "background": "courtyard_stairs_down.jpeg",
+                    "objects": [
+                        {
+                            "id": "courtyard_stairs_down_ceiling",
+                            "x": 0.5291,
+                            "y": 0.2002,
+                            "width": 0.3295,
+                            "height": 0.0831
+                        },
+                        {
+                            "id": "courtyard_stairs_down_door",
+                            "x": 0.5219,
+                            "y": 0.5196,
+                            "width": 0.1894,
+                            "height": 0.5529
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "courtyard"
+                            }
+                        ],
+                        "courtyard_stairs_down_ceiling": [
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "courtyard_downstairs_empty",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "courtyard_downstairs_key"
+                            },
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "courtyard_downstairs_empty"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "courtyard_downstairs_empty"
+                            }
+                        ],
+                        "courtyard_stairs_down_door": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "courtyard_downstairs_doors"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "courtyard_downstairs_key",
+                    "background": "courtyard_downstairs_key.jpeg",
+                    "objects": [
+                        {
+                            "id": "courtyard_downstairs_key",
+                            "x": 0.5283,
+                            "y": 0.4766,
+                            "width": 0.0866,
+                            "height": 0.0710
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "courtyard_stairs_down"
+                            }
+                        ],
+                        "courtyard_downstairs_key": [
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "john",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Sorry, aber du bist zu klein um da dranzukommen. Das ist nicht dein Schlüssel ..!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "john"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "courtyard_downstairs_empty"
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "john"
+                                },
+                                "type": "set_variable",
+                                "variable": "death_room_key_taken",
+                                "value": true
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "john"
+                                },
+                                "type": "show_text",
+                                "text": "Gut John, das ist dein Schlüssel. Nur du bist groß genug, um ihn erreichen zu können. Und nun such die Tür, zu der dein Schlüssel passt!"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "courtyard_downstairs_empty",
+                    "background": "courtyard_downstairs_empty.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "courtyard_stairs_down"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "courtyard_downstairs_doors",
+                    "background": "courtyard_downstairs_doors.jpeg",
+                    "objects": [
+                        {
+                            "id": "courtyard_downstairs_door_emma",
+                            "x": 0.8854,
+                            "y": 0.4162,
+                            "width": 0.0909,
+                            "height": 0.5816
+                        },
+                        {
+                            "id": "courtyard_downstairs_door_alex",
+                            "x": 0.4488,
+                            "y": 0.4992,
+                            "width": 0.1741,
+                            "height": 0.9864
+                        },
+                        {
+                            "id": "courtyard_downstairs_door_john",
+                            "x": 0.7100,
+                            "y": 0.3860,
+                            "width": 0.1325,
+                            "height": 0.5121
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "courtyard_stairs_down"
+                            }
+                        ],
+                        "courtyard_downstairs_door_emma": [
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "death_room_key_taken",
+                                    "value": false
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "and": [
+                                        {
+                                            "type": "variable",
+                                            "variable": "death_room_key_taken",
+                                            "value": true
+                                        },
+                                        {
+                                            "type": "variable",
+                                            "variable": "character",
+                                            "value": "emma",
+                                            "not": true
+                                        }
+                                    ]
+                                },
+                                "type": "show_text",
+                                "text": "Tut mir leid, aber hier passt dein Schlüssel nicht. Versuch es an einer anderen Tür!"
+                            },
+                            {
+                                "guard": {
+                                    "and": [
+                                        {
+                                            "type": "variable",
+                                            "variable": "death_room_key_taken",
+                                            "value": true
+                                        },
+                                        {
+                                            "type": "variable",
+                                            "variable": "character",
+                                            "value": "emma"
+                                        }
+                                    ]
+                                },
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_TO_EMMA_DEATH_ROOM",
+                                "code": "SERVICE_TO_EMMA_DEATH_ROOM"
+                            }
+                        ],
+                        "courtyard_downstairs_door_alex": [
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "death_room_key_taken",
+                                    "value": false
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "and": [
+                                        {
+                                            "type": "variable",
+                                            "variable": "death_room_key_taken",
+                                            "value": true
+                                        },
+                                        {
+                                            "type": "variable",
+                                            "variable": "character",
+                                            "value": "alex",
+                                            "not": true
+                                        }
+                                    ]
+                                },
+                                "type": "show_text",
+                                "text": "Tut mir leid, aber hier passt dein Schlüssel nicht. Versuch es an einer anderen Tür!"
+                            },
+                            {
+                                "guard": {
+                                    "and": [
+                                        {
+                                            "type": "variable",
+                                            "variable": "death_room_key_taken",
+                                            "value": true
+                                        },
+                                        {
+                                            "type": "variable",
+                                            "variable": "character",
+                                            "value": "alex"
+                                        }
+                                    ]
+                                },
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_TO_ALEX_DEATH_ROOM",
+                                "code": "SERVICE_TO_ALEX_DEATH_ROOM"
+                            }
+                        ],
+                        "courtyard_downstairs_door_john": [
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "death_room_key_taken",
+                                    "value": false
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "and": [
+                                        {
+                                            "type": "variable",
+                                            "variable": "death_room_key_taken",
+                                            "value": true
+                                        },
+                                        {
+                                            "type": "variable",
+                                            "variable": "character",
+                                            "value": "john",
+                                            "not": true
+                                        }
+                                    ]
+                                },
+                                "type": "show_text",
+                                "text": "Tut mir leid, aber hier passt dein Schlüssel nicht. Versuch es an einer anderen Tür!"
+                            },
+                            {
+                                "guard": {
+                                    "and": [
+                                        {
+                                            "type": "variable",
+                                            "variable": "death_room_key_taken",
+                                            "value": true
+                                        },
+                                        {
+                                            "type": "variable",
+                                            "variable": "character",
+                                            "value": "john"
+                                        }
+                                    ]
+                                },
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_TO_JOHN_DEATH_ROOM",
+                                "code": "SERVICE_TO_JOHN_DEATH_ROOM"
+                            }
+                        ]
+                    }
                 }
             ]
         }
