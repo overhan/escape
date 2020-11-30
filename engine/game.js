@@ -263,7 +263,12 @@ function process_code(phaser_scene, puzzle, code) {
                 load_stage(phaser_scene, new_stage);
             }
         } else if (this.readyState === 4 && this.status === 404) {
-            show_text(phaser_scene, "Falscher Code. Versuch's weiter!");
+            const scene = phaser_scene.scenes[phaser_scene.game_state.current_scene];
+            if ('wrong_code_actions' in scene) {
+                process_actions(phaser_scene, scene.wrong_code_actions);
+            } else {
+                show_text(phaser_scene, "Falscher Code. Versuch's weiter!");
+            }
         }
     }
 
@@ -292,9 +297,13 @@ function show_hint(phaser_scene, hint_number) {
 
 function load_stage(phaser_scene, stage) {
     phaser_scene.game_state.loaded_stages[stage.id] = true;
-    preload_stage(phaser_scene, stage);
-    phaser_scene.load.start();
-    phaser_scene.load.once('complete', create_stage.bind(null, phaser_scene, stage));
+    if (stage.scenes.length > 0) {
+        preload_stage(phaser_scene, stage);
+        phaser_scene.load.start();
+        phaser_scene.load.once('complete', create_stage.bind(null, phaser_scene, stage));
+    } else {
+        create_stage(phaser_scene, stage);
+    }
 }
 
 function preload_stage(phaser_scene, stage) {
@@ -348,6 +357,11 @@ function gather_variable_names(stage) {
         if ('first_entry' in scene) {
             for (let j = 0; j < scene.first_entry.length; j++) {
                 actions.push(scene.first_entry[j]);
+            }
+        }
+        if ('wrong_code_actions' in scene) {
+            for (let j = 0; j < scene.wrong_code_actions.length; j++) {
+                actions.push(scene.wrong_code_actions[j]);
             }
         }
     }
