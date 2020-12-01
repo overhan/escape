@@ -2,6 +2,9 @@ overhan-escape.de:443 {
   proxy /api site:3000 {
     transparent
   }
+  proxy /assets site:3000 {
+    transparent
+  }
   proxy /game engine:80 {
     transparent
   }
