@@ -476,7 +476,7 @@
             "load_actions": [
                 {
                     "type": "show_text",
-                    "text": "Sehr gut! Aber dieses Rätsel war noch nicht besonders schwer. Und die anderen beiden sind noch vor dir. Du solltest also langsam mal einen Zahn zulegen!"
+                    "text": "Sehr gut! Aber dieses Rätsel war auch noch nicht besonders schwer. Und die anderen beiden sind noch vor dir. Du solltest also langsam mal einen Zahn zulegen!"
                 }
             ],
             "scenes": [
