@@ -451,7 +451,20 @@
             "scenes": [
                 {
                     "id": "emma_death_room",
-                    "background": "emma_death_room.jpeg"
+                    "background": "emma_death_room.jpeg",
+                    "first_entry": [
+                        {
+                            "type": "blocking_text",
+                            "text": "Emma's death room not ready yet, continue to Pillars",
+                            "next": [
+                                {
+                                    "type": "enter_code",
+                                    "puzzle": "SERVICE_DEATH_ROOM_TO_PILLARS",
+                                    "code": "SERVICE_DEATH_ROOM_TO_PILLARS"
+                                }
+                            ]
+                        }
+                    ]
                 }
             ]
         }
