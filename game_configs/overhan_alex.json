@@ -682,8 +682,21 @@
                     "scene": "alex_death_window_open"
                 },
                 {
+                    "guard": {
+                        "type": "stage_loaded",
+                        "stage": "alex_solved_death_valves"
+                    },
                     "type": "show_text",
                     "text": "Die Luke ist auf! Schnell raus mit dir... Die anderen waren schon wieder einen Tick schneller als du. Es ist auch schon über die Hälfte des Weges geschafft, also leg nochmal einen Zahn zu!!"
+                },
+                {
+                    "guard": {
+                        "type": "stage_loaded",
+                        "stage": "alex_solved_death_valves",
+                        "not": true
+                    },
+                    "type": "show_text",
+                    "text": "Beeindruckend, du kannst jetzt rauskommen. Aber wäre es nicht sicherer, das Wasser noch zu stoppen?"
                 }
             ],
             "scenes": [
