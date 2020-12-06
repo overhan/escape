@@ -393,6 +393,8 @@ a:focus {
 #choose_char {
   .char-hint {
     display: none;
+    position: absolute;
+    font-size: 24px;
   }
   .characters {
     display: flex;
@@ -405,7 +407,7 @@ a:focus {
       }
     }
     img {
-      width: 100px;
+      width: 100%;
     }
   }
 }
