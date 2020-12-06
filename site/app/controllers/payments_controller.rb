@@ -5,7 +5,7 @@ class PaymentsController < ApplicationController
       payment_method_types: ['card', 'giropay', 'sofort'],
       line_items: [{
         price_data: {
-          unit_amount: Setting.code_price.to_f.round(2) * 100,
+          unit_amount: (Setting.code_price.to_f.round(2) * 100).to_i,
           currency: 'eur',
           product_data: {
             name: 'Overhan-Escape Code',
