@@ -50,7 +50,7 @@
                     "id": "emma_cell",
                     "background": "emma_cell.jpeg",
                     "puzzle": "emma_wall",
-                    "first_entry": [
+                    "first_entry_actions": [
                         {
                             "type": "blocking_text",
                             "text": "Guten Morgen, Emma! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als erstes erreicht, kann damit auch zurück in die Freiheit fahren...",
@@ -238,7 +238,7 @@
                 {
                     "id": "floor_cells",
                     "background": "floor_cells.jpeg",
-                    "first_entry": [
+                    "first_entry_actions": [
                         {
                             "type": "show_text",
                             "text": "Hier geht es nach draußen! Die anderen sind bereits vor dir. Willst du hinterher oder willst du erst noch in die anderen Zellen schauen? Denk an die Zeit!"
@@ -365,7 +365,7 @@
                 {
                     "id": "john_box_revisited",
                     "background": "john_box_empty.jpeg",
-                    "first_entry": [
+                    "first_entry_actions": [
                         {
                             "type": "show_text",
                             "text": "Hier gibt's nichts mehr zu holen."
@@ -417,7 +417,7 @@
                 {
                     "id": "alex_box_revisited",
                     "background": "alex_box_empty.jpeg",
-                    "first_entry": [
+                    "first_entry_actions": [
                         {
                             "type": "show_text",
                             "text": "Hier gibt's nichts mehr zu holen."
@@ -452,7 +452,7 @@
                 {
                     "id": "emma_death_room",
                     "background": "emma_death_room.jpeg",
-                    "first_entry": [
+                    "first_entry_actions": [
                         {
                             "type": "blocking_text",
                             "text": "Emma's death room not ready yet, continue to Pillars",
