@@ -5,12 +5,12 @@ class AccessCodesController < ApplicationController
   def enter
     access_code = AccessCode.where(token: params[:access_code].downcase).first
     if access_code.nil?
-      flash[:error] = "Sorry, your code was not found"
+      flash[:error] = "Entschuldigung, Ihr Code wurde leider nicht gefunden"
       redirect_to '/code'
       return
     end
     if !access_code.expired_at.nil?
-      flash[:error] = "Sorry, your code has expired"
+      flash[:error] = "Entschuldigung, Ihr Code ist abgelaufen"
       redirect_to '/code'
       return
     end
@@ -25,7 +25,7 @@ class AccessCodesController < ApplicationController
       return
     end
 
-    flash[:error] = "Something went wrong"
+    flash[:error] = "Etwas ist schief gelaufen"
     redirect_to '/code'
   end
 end

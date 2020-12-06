@@ -138,7 +138,7 @@ p { line-height: 1.9; }
   padding-right: 20px;
 }
 
-.tm-about { max-width: 525px; }
+.tm-about { max-width: none; }
 
 ::-webkit-scrollbar {
   -webkit-appearance: none;
@@ -352,4 +352,19 @@ textarea {
 
 .cookies-eu {
   color: black;
+}
+
+section {
+  .link {
+    color: white;
+    opacity: 0.6;
+    text-decoration: none;
+    &:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+  }
+  .media-icon {
+    width: 80px;
+  }
 }

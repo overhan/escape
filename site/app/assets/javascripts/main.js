@@ -1,5 +1,6 @@
 const initBg = (autoplay = true) => {
-  const bgImgsNames = ['bg-1.jpg', 'bg-2.jpg', 'bg-3.jpg'];
+  //const bgImgsNames = ['bg-1.jpg', 'bg-2.jpg', 'bg-3.jpg'];
+  const bgImgsNames = ['bg-1.jpg'];
   const bgImgs = bgImgsNames.map(img => "images/" + img);
 
   $.backstretch(bgImgs, {duration: 4000, fade: 500});

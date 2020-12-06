@@ -11,7 +11,7 @@ class GamesController < ApplicationController
     game_id = @access_code.game_id if @access_code.game_id.present?
     game = @games.find { |g| g["id"] == game_id }
     if game.nil?
-      flash[:error] = "Sorry, the game was not found"
+      flash[:error] = "Entschuldigung, das Spiel wurde nicht gefunden"
       redirect_to '/choose_game'
       return
     end

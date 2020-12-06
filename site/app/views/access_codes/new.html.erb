@@ -1,15 +1,14 @@
 <section class="tm-content">
-  <h2 class="mb-5 tm-content-title">Escape</h2>
-  <p class="mb-5">Escape is a virtual quest room. Buy your code and experience the magnificent puzzles.</p>
-  <!--<hr class="mb-5">-->
-  <p class="mb-5">You can share the code with your friends, but when any of you input the last key - the code becomes unavailable.</p>
+  <h2 class="mb-5 tm-content-title">Code</h2>
 
   <%= form_with(url: "/enter_code", method: "post") do %>
     <div class="form-group mb-4">
-      <input type="text" name="access_code" class="form-control" value="<%= session[:access_code] %>" placeholder="Access Code" required="required" />
+      <input type="text" name="access_code" class="form-control" value="<%= session[:access_code] %>" placeholder="Code" required="required" />
+      <input type="submit" class="btn btn-primary mt-4" value="Spielen">
     </div>
-    <input type="submit" class="btn btn-primary" value="Enter">
   <% end %>
-  <p class="mb-5 mt-5">You can also buy a new code for <%= Setting.code_price%> €</p>
-  <a href="<%= checkout_path %>" class="btn btn-primary">Buy</a>
+  <p class="mb-5">
+    Als erstes musst du einen Zugangscode für das Spiel kaufen. Der Code kostet 10 € pro Spiel und du kannst ihn an beliebig viele Freunde verschicken, damit ihr zusammen spielen könnt. Wir empfehlen eine Teilnahme ab 12 Jahren. Der Code berechtigt zum einmaligen Spielen und seine Gültigkeit erlischt eine Stunde nach Beendigung des Spiels.
+  </p>
+  <a href="<%= checkout_path %>" class="btn btn-primary">Kaufen</a>
 </section>
