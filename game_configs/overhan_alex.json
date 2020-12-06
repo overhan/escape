@@ -52,6 +52,11 @@
     "stages": [
         {
             "id": "alex_start",
+            "audio": {
+                "indoor_music": [
+                    "inside.mp3"
+                ]
+            },
             "load_actions": [
                 {
                     "type": "go_to_scene",
@@ -79,6 +84,10 @@
                             "color": "0x000000",
                             "delay": 2000,
                             "duration": 6000
+                        },
+                        {
+                            "type": "set_background_music",
+                            "audio": "indoor_music"
                         }
                     ],
                     "objects": [
@@ -304,6 +313,12 @@
                         {
                             "type": "show_text",
                             "text": "Hier geht es nach draußen! Die anderen sind bereits vor dir. Willst du hinterher oder willst du erst noch in die anderen Zellen schauen? Denk an die Zeit!"
+                        }
+                    ],
+                    "entry_actions": [
+                        {
+                            "type": "set_background_music",
+                            "audio": "indoor_music"
                         }
                     ],
                     "objects": [
