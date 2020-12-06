@@ -68,7 +68,7 @@
                     "id": "alex_cell",
                     "background": "alex_cell.jpeg",
                     "puzzle": "alex_wall",
-                    "first_entry": [
+                    "first_entry_actions": [
                         {
                             "type": "blocking_text",
                             "text": "Guten Morgen, Alex! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als erstes erreicht, kann damit auch zurück in die Freiheit fahren...",
@@ -300,7 +300,7 @@
                 {
                     "id": "floor_cells",
                     "background": "floor_cells.jpeg",
-                    "first_entry": [
+                    "first_entry_actions": [
                         {
                             "type": "show_text",
                             "text": "Hier geht es nach draußen! Die anderen sind bereits vor dir. Willst du hinterher oder willst du erst noch in die anderen Zellen schauen? Denk an die Zeit!"
@@ -427,7 +427,7 @@
                 {
                     "id": "emma_box_revisited",
                     "background": "emma_box_empty.jpeg",
-                    "first_entry": [
+                    "first_entry_actions": [
                         {
                             "type": "show_text",
                             "text": "Hier gibt's nichts mehr zu holen."
@@ -479,7 +479,7 @@
                 {
                     "id": "john_box_revisited",
                     "background": "john_box_empty.jpeg",
-                    "first_entry": [
+                    "first_entry_actions": [
                         {
                             "type": "show_text",
                             "text": "Hier gibt's nichts mehr zu holen."
@@ -514,7 +514,7 @@
                 {
                     "id": "alex_death_room_closed",
                     "background": "alex_death_room_closed.jpeg",
-                    "first_entry": [
+                    "first_entry_actions": [
                         {
                             "type": "show_text",
                             "text": "Hey Alex! Da hast du den Schlüssel elegant aus dem Gitter gefischt, nur um in deinem persönlichen Todesraum zu landen! Von unten füllt sich der Raum langsam mit Wasser. Wenn du das Rätsel nicht schnell genug löst, wirst du jämmerlich ertrinken. Die Zeit läuft! Ich lehne mich mal zurück und schaue auf meinen Monitoren zu. Auch, wie die anderen beiden sich in ihren Räumen schlagen..."

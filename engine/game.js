@@ -352,9 +352,9 @@ function gather_variable_names(stage) {
                 }
             }
         }
-        if ('first_entry' in scene) {
-            for (let j = 0; j < scene.first_entry.length; j++) {
-                actions.push(scene.first_entry[j]);
+        if ('first_entry_actions' in scene) {
+            for (let j = 0; j < scene.first_entry_actions.length; j++) {
+                actions.push(scene.first_entry_actions[j]);
             }
         }
         if ('wrong_code_actions' in scene) {
@@ -562,8 +562,8 @@ function enter_scene(phaser_scene, new_scene_id) {
     if (!(new_scene_id in phaser_scene.game_state.visited_scenes)) {
         phaser_scene.game_state.visited_scenes[new_scene_id] = true;
         const scene = phaser_scene.scenes[new_scene_id];
-        if ('first_entry' in scene) {
-            process_actions(phaser_scene, scene.first_entry);
+        if ('first_entry_actions' in scene) {
+            process_actions(phaser_scene, scene.first_entry_actions);
         }
     }
 }
