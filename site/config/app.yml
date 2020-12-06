@@ -1,6 +1,6 @@
 # config/app.yml for rails-settings-cached
 defaults: &defaults
-  code_price: 10
+  code_price: 9.99
 
 development:
   <<: *defaults

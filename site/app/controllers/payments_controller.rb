@@ -8,7 +8,7 @@ class PaymentsController < ApplicationController
           unit_amount: Setting.code_price.to_i * 100,
           currency: 'eur',
           product_data: {
-            name: 'Escape Room Code',
+            name: 'Overhan-Escape Code',
             #images: ['https://i.imgur.com/EHyR2nP.png'],
           },
         },
@@ -35,7 +35,7 @@ class PaymentsController < ApplicationController
       session[:stripe_session_id] = nil
       session[:access_code] = @access_code.token
     else
-      flash[:error] = "You payment was not successfull! Please contact administration"
+      flash[:error] = "Ihre Zahlung war nicht erfolgreich! Bitte wenden Sie sich an die Verwaltung"
       redirect_to root_path
     end
   end

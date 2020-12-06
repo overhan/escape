@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Escape</title>
+    <title>Overhan-Escape</title>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -16,8 +16,8 @@
                     <div class="tm-site-header media">
                         <i class="fas fa-running fa-3x mt-1 tm-logo"></i>
                         <div class="media-body">
-                            <h1 class="tm-sitename text-uppercase">escape</h1>
-                            <p class="tm-slogon">virtual quest</p>
+                            <h1 class="tm-sitename text-uppercase">Overhan-Escape</h1>
+                            <!--<p class="tm-slogon">virtual quest</p>-->
                         </div>        
                     </div>
                 </div>
@@ -30,11 +30,11 @@
                         </button>
                         <div class="collapse navbar-collapse tm-nav" id="navbar-nav">
                             <ul class="navbar-nav text-uppercase">
-                                <li class="nav-item <%= params[:action] == 'home' ? 'active' : '' %>">
+                                <!--<li class="nav-item <%= params[:action] == 'home' ? 'active' : '' %>">
                                     <a class="nav-link tm-nav-link" href="/">Home</a>
-                                </li>
+                                </li>-->
                                 <li class="nav-item <%= params[:action] == 'about' ? 'active' : '' %>">
-                                    <a class="nav-link tm-nav-link" href="/about">About</a>
+                                    <a class="nav-link tm-nav-link" href="/">Spielregeln</a>
                                 </li>
                                 <li class="nav-item <%= params[:controller] == 'access_codes' ? 'active' : '' %>">
                                     <a class="nav-link tm-nav-link" href="/code">Code</a>
@@ -74,11 +74,11 @@
 
         <div class="tm-row">
             <div class="tm-col-left text-center">            
-                <ul class="tm-bg-controls-wrapper">
+                <!--<ul class="tm-bg-controls-wrapper">
                     <li class="tm-bg-control active" data-id="0"></li>
                     <li class="tm-bg-control" data-id="1"></li>
                     <li class="tm-bg-control" data-id="2"></li>
-                </ul>            
+                </ul>-->
             </div>        
             <div class="tm-col-right tm-col-footer">
                 <footer class="tm-site-footer text-right">
@@ -96,7 +96,7 @@
                         <i class="fas fa-envelope"></i>
                       </a>
                     </p>
-                    <p class="mb-0">Copyright <%= Time.new.year == 2020 ? '2020' : "2020-#{Time.new.year}" %> Escape</p>
+                    <p class="mb-0">Copyright <%= Time.new.year == 2020 ? '2020' : "2020-#{Time.new.year}" %> Overhan-Escape</p>
                 </footer>
             </div>  
         </div>
