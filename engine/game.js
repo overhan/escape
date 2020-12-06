@@ -297,6 +297,7 @@ function show_hint(phaser_scene, hint_number) {
 }
 
 function load_stage(phaser_scene, stage) {
+    document.documentElement.style.cursor = "wait";
     phaser_scene.game_state.loaded_stages[stage.id] = true;
     if (stage.scenes.length > 0 || 'audio' in stage) {
         preload_stage(phaser_scene, stage);
@@ -334,6 +335,9 @@ function create_stage(phaser_scene, stage) {
     create_objects(phaser_scene, stage);
     create_scenes(phaser_scene, stage);
     create_audio(phaser_scene, stage);
+
+    document.documentElement.style.cursor = "";
+
     if ('load_actions' in stage) {
         process_actions(phaser_scene, stage.load_actions);
     }

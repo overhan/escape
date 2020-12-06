@@ -55,6 +55,9 @@
             "audio": {
                 "indoor_music": [
                     "inside.mp3"
+                ],
+                "outdoor_music": [
+                    "outside.mp3"
                 ]
             },
             "load_actions": [
