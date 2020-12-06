@@ -85,11 +85,6 @@
                     ]
                 }
             ],
-            "audio": {
-                "outdoor_music": [
-                    "outside.mp3"
-                ]
-            },
             "scenes": [
                 {
                     "id": "way_to_steps",
