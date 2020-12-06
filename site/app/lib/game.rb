@@ -8,7 +8,9 @@ class Game
 
   def enter_code(puzzle, code)
     puzzle = get_puzzle(puzzle)
-    return if puzzle.nil? || puzzle['code'].downcase != code.downcase
+    return if puzzle.nil?
+    return if puzzle['code'].downcase != code.downcase && puzzle['alternative_codes'].nil?
+    return if puzzle['code'].downcase != code.downcase && !puzzle['alternative_codes'].include?(code.downcase)
 
     get_stage(puzzle['stage'])
   end

@@ -1,0 +1,725 @@
+{
+    "id": "overhan_alex",
+    "puzzles": {
+        "start": {
+            "code": "start",
+            "stage": "alex_start"
+        },
+        "alex_wall": {
+            "code": "729",
+            "stage": "alex_opened_cell",
+            "hints": [
+                "Ein Strich kommt dazu. Ein Strich verschwindet.",
+                "Der Strich wandert von einer Seite zur anderen.",
+                "Aus der 1 wird eine 7 (Strich bei der 1 hinzufügen) und aus der 8 wird eine 9 (Strich von der 8 entfernen). Das Ergebnis lautet also 9! Code: 729."
+            ]
+        },
+        "alex_box": {
+            "code": "251",
+            "stage": "alex_opened_cell_box",
+            "hints": [
+                "Die Lösung besteht aus drei Ziffern.",
+                "16 im Quadrat heißt 16 X 16. Das andere Zeichen meint die Quadratwurzel von 25.",
+                "16 X 16 = 256. Die Quadratwurzel von 25 = 5. Die Lösung ist also 256 - 5 = 251"
+            ]
+        },
+        "SERVICE_TO_ALEX_DEATH_ROOM": {
+            "code": "SERVICE_TO_ALEX_DEATH_ROOM",
+            "stage": "alex_in_death_room"
+        },
+        "alex_death_valves": {
+            "code": "23679",
+            "stage": "alex_solved_death_valves",
+            "hints": [
+                "Jede Farbe erhält eine Zahl zwischen 1-9 nach den Vorgaben auf dem grauen Kasten.",
+                "Die 5 weißen Striche werden immer größer. Vielleicht musst du die Zahlen der Reihenfolge nach ordnen?",
+                "Lila = 6, Grün = 9, Grau = 7, Rot = 2, Gelb = 3; in aufsteigender Reihenfolge ergibt das dann die Lösung 23679."
+            ]
+        },
+        "alex_death_window": {
+            "code": "RGLGG",
+            "stage": "alex_opened_death_window",
+            "hints": [
+                "Du brauchst die Lösung des anderen Rätsels für diese Lösung.",
+                "Alle Wörter beginnen mit Großbuchstaben. Musst du vielleicht die ersten Buchstaben von bestimmten Wörtern eingeben? Und warum sind die Buchstaben bunt?",
+                "Die gesuchten Wörter sind die Farben aus dem ersten Rätsel. Von den Farben ist jeweils der ERSTE Buchstabe wichtig. Die Reihenfolge entspricht derjenigen aus dem ersten Rätsel: Rot - Gelb - Lila - Grau - Grün. Die Lösung ist also: RGLGG"
+            ]
+        }
+    },
+    "includes": [
+        "common_stages.json"
+    ],
+    "stages": [
+        {
+            "id": "alex_start",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "alex_cell"
+                },
+                {
+                    "type": "set_variable",
+                    "variable": "character",
+                    "value": "alex"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "alex_cell",
+                    "background": "alex_cell.jpeg",
+                    "puzzle": "alex_wall",
+                    "first_entry": [
+                        {
+                            "type": "blocking_text",
+                            "text": "Guten Morgen, Alex! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als erstes erreicht, kann damit auch zurück in die Freiheit fahren...",
+                            "next": []
+                        },
+                        {
+                            "type": "background_fade_in",
+                            "color": "0x000000",
+                            "delay": 2000,
+                            "duration": 6000
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "alex_cell_box",
+                            "x": 0.795,
+                            "y": 0.755,
+                            "width": 0.14,
+                            "height": 0.21
+                        },
+                        {
+                            "id": "alex_cell_door",
+                            "x": 0.552,
+                            "y": 0.37,
+                            "width": 0.15,
+                            "height": 0.65
+                        },
+                        {
+                            "id": "alex_cell_drawing",
+                            "x": 0.28,
+                            "y": 0.28,
+                            "width": 0.25,
+                            "height": 0.35
+                        }
+                    ],
+                    "interactive": {
+                        "alex_cell_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_box_closed"
+                            }
+                        ],
+                        "alex_cell_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "alex_opened_cell",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "alex_opened_cell"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "floor_cells"
+                            }
+                        ],
+                        "alex_cell_drawing": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_wall_drawing"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_wall_drawing",
+                    "background": "alex_wall_drawing.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "alex_opened_cell_box"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "alex_cell_box_open"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "alex_opened_cell_box",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "alex_cell"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_box_closed",
+                    "background": "alex_box_closed.jpeg",
+                    "puzzle": "alex_box",
+                    "objects": [
+                        {
+                            "id": "alex_box",
+                            "x": 0.477,
+                            "y": 0.578,
+                            "width": 0.479,
+                            "height": 0.555
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_cell"
+                            }
+                        ],
+                        "alex_box": [
+                            {
+                                "type": "show_text",
+                                "text": "Die Box ist verschlossen!"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "alex_opened_cell_box",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "alex_box_open"
+                },
+                {
+                    "type": "show_text",
+                    "text": "Schuhe! Die kannst du sicher gut gebrauchen, du bist ja barfuß."
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "alex_box_open",
+                    "background": "alex_box_open.jpeg",
+                    "objects": [
+                        {
+                            "id": "alex_shoes",
+                            "x": 0.587,
+                            "y": 0.660,
+                            "width": 0.214,
+                            "height": 0.352
+                        }
+                    ],
+                    "interactive": {
+                        "alex_shoes": [
+                            {
+                                "type": "set_variable",
+                                "variable": "shoes_taken",
+                                "value": true
+                            },
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_box_empty"
+                            },
+                            {
+                                "type": "show_text",
+                                "text": "Die passen perfekt."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_box_empty",
+                    "background": "alex_box_empty.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_cell_box_open"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_cell_box_open",
+                    "background": "alex_cell_box_open.jpeg",
+                    "puzzle": "alex_wall",
+                    "interactive": {
+                        "alex_cell_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_box_empty"
+                            }
+                        ],
+                        "alex_cell_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "alex_opened_cell",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "alex_opened_cell"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "floor_cells"
+                            }
+                        ],
+                        "alex_cell_drawing": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_wall_drawing"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "alex_opened_cell",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Du hast es geschafft, die Tür ist offen! Aber zugegeben, das erste Rätsel war auch noch nicht besonders schwer. Nun kannst du losgehen."
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "floor_cells",
+                    "background": "floor_cells.jpeg",
+                    "first_entry": [
+                        {
+                            "type": "show_text",
+                            "text": "Hier geht es nach draußen! Die anderen sind bereits vor dir. Willst du hinterher oder willst du erst noch in die anderen Zellen schauen? Denk an die Zeit!"
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "floor_exit_door",
+                            "x": 0.2446,
+                            "y": 0.3799,
+                            "width": 0.1563,
+                            "height": 0.5121
+                        },
+                        {
+                            "id": "floor_cells_emmas_door",
+                            "x": 0.3762,
+                            "y": 0.4690,
+                            "width": 0.0306,
+                            "height": 0.7447
+                        },
+                        {
+                            "id": "floor_cells_alexs_door",
+                            "x": 0.4314,
+                            "y": 0.4872,
+                            "width": 0.0391,
+                            "height": 0.9683
+                        },
+                        {
+                            "id": "floor_cells_johns_door",
+                            "x": 0.5631,
+                            "y": 0.4992,
+                            "width": 0.0883,
+                            "height": 0.9924
+                        }
+                    ],
+                    "interactive": {
+                        "floor_cells_alexs_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "alex_opened_cell_box"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "alex_cell_box_open"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "alex_opened_cell_box",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "alex_cell"
+                            }
+                        ],
+                        "floor_cells_emmas_door": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_cell_revisited"
+                            }
+                        ],
+                        "floor_cells_johns_door": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_cell_revisited"
+                            }
+                        ],
+                        "floor_exit_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "outside_cells",
+                                    "not": true
+                                },
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_FLOOR_TO_OUTSIDE",
+                                "code": "SERVICE_FLOOR_TO_OUTSIDE"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "outside_cells"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "way_to_steps"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_cell_revisited",
+                    "background": "emma_cell_box_open.jpeg",
+                    "objects": [
+                        {
+                            "id": "emma_cell_box",
+                            "x": 0.2300,
+                            "y": 0.8376,
+                            "width": 0.1342,
+                            "height": 0.1677
+                        },
+                        {
+                            "id": "emma_cell_door",
+                            "x": 0.4620,
+                            "y": 0.4154,
+                            "width": 0.1868,
+                            "height": 0.7039
+                        }
+                    ],
+                    "interactive": {
+                        "emma_cell_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_box_revisited"
+                            }
+                        ],
+                        "emma_cell_door": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "floor_cells"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_box_revisited",
+                    "background": "emma_box_empty.jpeg",
+                    "first_entry": [
+                        {
+                            "type": "show_text",
+                            "text": "Hier gibt's nichts mehr zu holen."
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_cell_revisited"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "john_cell_revisited",
+                    "background": "john_cell_box_open.jpeg",
+                    "objects": [
+                        {
+                            "id": "john_cell_box",
+                            "x": 0.87,
+                            "y": 0.85,
+                            "width": 0.15,
+                            "height": 0.15
+                        },
+                        {
+                            "id": "john_cell_door",
+                            "x": 0.735,
+                            "y": 0.45,
+                            "width": 0.2,
+                            "height": 0.7
+                        }
+                    ],
+                    "interactive": {
+                        "john_cell_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_box_revisited"
+                            }
+                        ],
+                        "john_cell_door": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "floor_cells"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "john_box_revisited",
+                    "background": "john_box_empty.jpeg",
+                    "first_entry": [
+                        {
+                            "type": "show_text",
+                            "text": "Hier gibt's nichts mehr zu holen."
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_cell_revisited"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "alex_in_death_room",
+            "load_actions": [
+                {
+                    "type": "blocking_text",
+                    "text": "Dein Schlüssel passt. Dieser Raum ist nur für dich. Viel Erfolg!",
+                    "next": [
+                        {
+                            "type": "go_to_scene",
+                            "scene": "alex_death_room_closed"
+                        }
+                    ]
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "alex_death_room_closed",
+                    "background": "alex_death_room_closed.jpeg",
+                    "first_entry": [
+                        {
+                            "type": "show_text",
+                            "text": "Hey Alex! Da hast du den Schlüssel elegant aus dem Gitter gefischt, nur um in deinem persönlichen Todesraum zu landen! Von unten füllt sich der Raum langsam mit Wasser. Wenn du das Rätsel nicht schnell genug löst, wirst du jämmerlich ertrinken. Die Zeit läuft! Ich lehne mich mal zurück und schaue auf meinen Monitoren zu. Auch, wie die anderen beiden sich in ihren Räumen schlagen..."
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "alex_death_room_window",
+                            "x": 0.7564,
+                            "y": 0.3840,
+                            "width": 0.2564,
+                            "height": 0.3947
+                        },
+                        {
+                            "id": "alex_death_room_valves",
+                            "x": 0.2909,
+                            "y": 0.4467,
+                            "width": 0.5247,
+                            "height": 0.8613
+                        }
+                    ],
+                    "interactive": {
+                        "alex_death_room_window": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_death_window_closed"
+                            }
+                        ],
+                        "alex_death_room_valves": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_death_valves"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_death_room_open",
+                    "background": "alex_death_room_open.jpeg",
+                    "interactive": {
+                        "alex_death_room_window": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_death_window_open"
+                            }
+                        ],
+                        "alex_death_room_valves": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_death_valves"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_death_valves",
+                    "background": "alex_death_valves.jpeg",
+                    "puzzle": "alex_death_valves",
+                    "wrong_code_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Falsche Reihenfolge! Das Wasser fließt jetzt nur noch schneller!"
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "alex_death_valves_box",
+                            "x": 0.0637,
+                            "y": 0.1320,
+                            "width": 0.1124,
+                            "height": 0.2533
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "alex_opened_death_window",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "alex_death_room_closed"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "alex_opened_death_window"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "alex_death_room_open"
+                            }
+                        ],
+                        "alex_death_valves_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_death_box"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_death_box",
+                    "background": "alex_death_box.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_death_valves"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_death_window_closed",
+                    "background": "alex_death_window_closed.jpeg",
+                    "puzzle": "alex_death_window",
+                    "wrong_code_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Falscher Code! Die Luke bleibt verschlossen!"
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "alex_death_window_window",
+                            "x": 0.5037,
+                            "y": 0.2693,
+                            "width": 0.3598,
+                            "height": 0.4107
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_death_room_closed"
+                            }
+                        ],
+                        "alex_death_window_window": [
+                            {
+                                "type": "show_text",
+                                "text": "Die Luke ist verschlossen!"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "alex_solved_death_valves",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Glück gehabt. Das Wasser ist erstmal gestoppt. Für den Moment bleibst du noch am Leben. Jetzt musst du nur noch schnell hier rausfinden..."
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": "alex_opened_death_window",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "alex_death_window_open"
+                },
+                {
+                    "guard": {
+                        "type": "stage_loaded",
+                        "stage": "alex_solved_death_valves"
+                    },
+                    "type": "show_text",
+                    "text": "Die Luke ist auf! Schnell raus mit dir... Die anderen waren schon wieder einen Tick schneller als du. Es ist auch schon über die Hälfte des Weges geschafft, also leg nochmal einen Zahn zu!!"
+                },
+                {
+                    "guard": {
+                        "type": "stage_loaded",
+                        "stage": "alex_solved_death_valves",
+                        "not": true
+                    },
+                    "type": "show_text",
+                    "text": "Beeindruckend, du kannst jetzt rauskommen. Aber wäre es nicht sicherer, das Wasser noch zu stoppen?"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "alex_death_window_open",
+                    "background": "alex_death_window_open.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_death_room_open"
+                            }
+                        ],
+                        "alex_death_window_window": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_DEATH_ROOM_TO_PILLARS",
+                                "code": "SERVICE_DEATH_ROOM_TO_PILLARS"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

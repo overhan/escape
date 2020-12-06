@@ -1,0 +1,472 @@
+{
+    "id": "overhan_emma",
+    "puzzles": {
+        "start": {
+            "code": "start",
+            "stage": "emma_start"
+        },
+        "emma_wall": {
+            "code": "111",
+            "stage": "emma_opened_cell",
+            "hints": [
+                "Die Frage „Wie viele?“ bezieht sich nur auf das Kreidebild.",
+                "Was ist das für ein Fabelwesen? Und wie viele?",
+                "Man sieht genau einen Elf. Versuchs mal mit 111."
+            ]
+        },
+        "emma_box": {
+            "code": "3",
+            "stage": "emma_opened_cell_box",
+            "hints": [
+                "Es ist eine mathematische Formel. Der Wert für „a“ ist die Lösung.",
+                "Das Dreieck hat einen rechten Winkel. Der Satz des Pythagoras führt dich zur Lösung.",
+                "a² + b² = c²<br>a² + 4² = 5²<br>a² + 16 = 25<br>a² = 25 - 16<br>a² = 9<br>a = 3"
+            ]
+        },
+        "SERVICE_TO_EMMA_DEATH_ROOM": {
+            "code": "SERVICE_TO_EMMA_DEATH_ROOM",
+            "stage": "emma_in_death_room"
+        }
+    },
+    "includes": [
+        "common_stages.json"
+    ],
+    "stages": [
+        {
+            "id": "emma_start",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "emma_cell"
+                },
+                {
+                    "type": "set_variable",
+                    "variable": "character",
+                    "value": "emma"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "emma_cell",
+                    "background": "emma_cell.jpeg",
+                    "puzzle": "emma_wall",
+                    "first_entry": [
+                        {
+                            "type": "blocking_text",
+                            "text": "Guten Morgen, Emma! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als erstes erreicht, kann damit auch zurück in die Freiheit fahren...",
+                            "next": []
+                        },
+                        {
+                            "type": "background_fade_in",
+                            "color": "0x000000",
+                            "delay": 2000,
+                            "duration": 6000
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "emma_cell_box",
+                            "x": 0.2300,
+                            "y": 0.8376,
+                            "width": 0.1342,
+                            "height": 0.1677
+                        },
+                        {
+                            "id": "emma_cell_door",
+                            "x": 0.4620,
+                            "y": 0.4154,
+                            "width": 0.1868,
+                            "height": 0.7039
+                        }
+                    ],
+                    "interactive": {
+                        "emma_cell_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_box_closed"
+                            }
+                        ],
+                        "emma_cell_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "emma_opened_cell",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "emma_opened_cell"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "floor_cells"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_box_closed",
+                    "background": "emma_box_closed.jpeg",
+                    "puzzle": "emma_box",
+                    "objects": [
+                        {
+                            "id": "emma_box",
+                            "x": 0.5104,
+                            "y": 0.6427,
+                            "width": 0.3261,
+                            "height": 0.4758
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_cell"
+                            }
+                        ],
+                        "emma_box": [
+                            {
+                                "type": "show_text",
+                                "text": "Die Box ist verschlossen!"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "emma_opened_cell_box",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "emma_box_open"
+                },
+                {
+                    "type": "show_text",
+                    "text": "Schuhe! Die kannst du sicher gut gebrauchen, du bist ja barfuß."
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "emma_box_open",
+                    "background": "emma_box_open.jpeg",
+                    "objects": [
+                        {
+                            "id": "emma_shoes",
+                            "x": 0.4922,
+                            "y": 0.6563,
+                            "width": 0.1877,
+                            "height": 0.2100
+                        }
+                    ],
+                    "interactive": {
+                        "emma_shoes": [
+                            {
+                                "type": "set_variable",
+                                "variable": "shoes_taken",
+                                "value": true
+                            },
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_box_empty"
+                            },
+                            {
+                                "type": "show_text",
+                                "text": "Die passen perfekt."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_box_empty",
+                    "background": "emma_box_empty.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_cell_box_open"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_cell_box_open",
+                    "background": "emma_cell_box_open.jpeg",
+                    "puzzle": "emma_wall",
+                    "interactive": {
+                        "emma_cell_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_box_empty"
+                            }
+                        ],
+                        "emma_cell_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "emma_opened_cell",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "emma_opened_cell"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "floor_cells"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "emma_opened_cell",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Du hast es geschafft, die Tür ist offen! Aber zugegeben, das erste Rätsel war auch noch nicht besonders schwer. Nun kannst du losgehen."
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "floor_cells",
+                    "background": "floor_cells.jpeg",
+                    "first_entry": [
+                        {
+                            "type": "show_text",
+                            "text": "Hier geht es nach draußen! Die anderen sind bereits vor dir. Willst du hinterher oder willst du erst noch in die anderen Zellen schauen? Denk an die Zeit!"
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "floor_exit_door",
+                            "x": 0.2446,
+                            "y": 0.3799,
+                            "width": 0.1563,
+                            "height": 0.5121
+                        },
+                        {
+                            "id": "floor_cells_emmas_door",
+                            "x": 0.3762,
+                            "y": 0.4690,
+                            "width": 0.0306,
+                            "height": 0.7447
+                        },
+                        {
+                            "id": "floor_cells_alexs_door",
+                            "x": 0.4314,
+                            "y": 0.4872,
+                            "width": 0.0391,
+                            "height": 0.9683
+                        },
+                        {
+                            "id": "floor_cells_johns_door",
+                            "x": 0.5631,
+                            "y": 0.4992,
+                            "width": 0.0883,
+                            "height": 0.9924
+                        }
+                    ],
+                    "interactive": {
+                        "floor_cells_emmas_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "emma_opened_cell_box"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "emma_cell_box_open"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "emma_opened_cell_box",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "emma_cell"
+                            }
+                        ],
+                        "floor_cells_alexs_door": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_cell_revisited"
+                            }
+                        ],
+                        "floor_cells_johns_door": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_cell_revisited"
+                            }
+                        ],
+                        "floor_exit_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "outside_cells",
+                                    "not": true
+                                },
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_FLOOR_TO_OUTSIDE",
+                                "code": "SERVICE_FLOOR_TO_OUTSIDE"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "outside_cells"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "way_to_steps"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "john_cell_revisited",
+                    "background": "john_cell_box_open.jpeg",
+                    "objects": [
+                        {
+                            "id": "john_cell_box",
+                            "x": 0.87,
+                            "y": 0.85,
+                            "width": 0.15,
+                            "height": 0.15
+                        },
+                        {
+                            "id": "john_cell_door",
+                            "x": 0.735,
+                            "y": 0.45,
+                            "width": 0.2,
+                            "height": 0.7
+                        }
+                    ],
+                    "interactive": {
+                        "john_cell_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_box_revisited"
+                            }
+                        ],
+                        "john_cell_door": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "floor_cells"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "john_box_revisited",
+                    "background": "john_box_empty.jpeg",
+                    "first_entry": [
+                        {
+                            "type": "show_text",
+                            "text": "Hier gibt's nichts mehr zu holen."
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_cell_revisited"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_cell_revisited",
+                    "background": "alex_cell_box_open.jpeg",
+                    "objects": [
+                        {
+                            "id": "alex_cell_box",
+                            "x": 0.795,
+                            "y": 0.755,
+                            "width": 0.14,
+                            "height": 0.21
+                        },
+                        {
+                            "id": "alex_cell_door",
+                            "x": 0.552,
+                            "y": 0.37,
+                            "width": 0.15,
+                            "height": 0.65
+                        }
+                    ],
+                    "interactive": {
+                        "alex_cell_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_box_revisited"
+                            }
+                        ],
+                        "alex_cell_door": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "floor_cells"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_box_revisited",
+                    "background": "alex_box_empty.jpeg",
+                    "first_entry": [
+                        {
+                            "type": "show_text",
+                            "text": "Hier gibt's nichts mehr zu holen."
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_cell_revisited"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "emma_in_death_room",
+            "load_actions": [
+                {
+                    "type": "blocking_text",
+                    "text": "Dein Schlüssel passt. Dieser Raum ist nur für dich. Viel Erfolg!",
+                    "next": [
+                        {
+                            "type": "go_to_scene",
+                            "scene": "emma_death_room"
+                        }
+                    ]
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "emma_death_room",
+                    "background": "emma_death_room.jpeg",
+                    "first_entry": [
+                        {
+                            "type": "blocking_text",
+                            "text": "Emma's death room not ready yet, continue to Pillars",
+                            "next": [
+                                {
+                                    "type": "enter_code",
+                                    "puzzle": "SERVICE_DEATH_ROOM_TO_PILLARS",
+                                    "code": "SERVICE_DEATH_ROOM_TO_PILLARS"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
