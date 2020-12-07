@@ -59,7 +59,9 @@
         },
         "open_room": {
             "code": "",
-            "alternative_codes": ["ja"],
+            "alternative_codes": [
+                "ja"
+            ],
             "stage": "open_room_solved",
             "hints": [
                 "Wie du ja weißt (und auch sehen kannst) waren die anderen beiden schon vor dir da.",
@@ -97,6 +99,12 @@
                             "color": "0xffffff",
                             "delay": 1000,
                             "duration": 5000
+                        }
+                    ],
+                    "entry_actions": [
+                        {
+                            "type": "set_background_music",
+                            "audio": "outdoor_music"
                         }
                     ],
                     "objects": [
@@ -349,6 +357,12 @@
                 {
                     "id": "room_with_colors",
                     "background": "room_with_colors.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "set_background_music",
+                            "audio": "indoor_music"
+                        }
+                    ],
                     "objects": [
                         {
                             "id": "colored_wall",
@@ -723,6 +737,10 @@
                         {
                             "type": "show_text",
                             "text": "Zeit etwas frische Luft zu schnappen. Hier gilt nun: Finde den Schlüssel zu deinem nächsten Raum!"
+                        },
+                        {
+                            "type": "set_background_music",
+                            "audio": "outdoor_music"
                         }
                     ],
                     "objects": [
@@ -971,6 +989,12 @@
                 {
                     "id": "courtyard_stairs_down",
                     "background": "courtyard_stairs_down.jpeg",
+                    "entry_actions": [
+                        {
+                            "type": "set_background_music",
+                            "audio": "outdoor_music"
+                        }
+                    ],
                     "objects": [
                         {
                             "id": "courtyard_stairs_down_ceiling",
@@ -1097,6 +1121,12 @@
                 {
                     "id": "courtyard_downstairs_doors",
                     "background": "courtyard_downstairs_doors.jpeg",
+                    "entry_actions": [
+                        {
+                            "type": "set_background_music",
+                            "audio": "indoor_music"
+                        }
+                    ],
                     "objects": [
                         {
                             "id": "courtyard_downstairs_door_emma",

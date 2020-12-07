@@ -1,7 +1,8 @@
-let X = 1366;
-let Y = 768;
+const X = 1366;
+const Y = 768;
 
-let BACKGROUNDS_PATH = '/game/assets/background/';
+const BACKGROUNDS_PATH = '/game/assets/background/';
+const AUDIO_PATH = '/game/assets/audio/';
 
 function bg_image(scene_id) {
     return scene_id + '_bg';
@@ -37,8 +38,10 @@ function preload() {
     this.ui = {};
     this.backgrounds = {};
     this.scenes = {};
+    this.audio = {};
     this.game_state = {};
     this.game_state.current_scene = null;
+    this.game_state.background_music = null;
     this.game_state.variables = {};
     this.game_state.loaded_stages = {};
     this.game_state.visited_scenes = {};
@@ -294,8 +297,9 @@ function show_hint(phaser_scene, hint_number) {
 }
 
 function load_stage(phaser_scene, stage) {
+    document.documentElement.style.cursor = "wait";
     phaser_scene.game_state.loaded_stages[stage.id] = true;
-    if (stage.scenes.length > 0) {
+    if (stage.scenes.length > 0 || 'audio' in stage) {
         preload_stage(phaser_scene, stage);
         phaser_scene.load.start();
         phaser_scene.load.once('complete', create_stage.bind(null, phaser_scene, stage));
@@ -306,12 +310,23 @@ function load_stage(phaser_scene, stage) {
 
 function preload_stage(phaser_scene, stage) {
     preload_scene_backgrounds(phaser_scene, stage);
+    preload_audio(phaser_scene, stage);
 }
 
 function preload_scene_backgrounds(phaser_scene, stage) {
-    for (let i = 0; i < stage.scenes.length; i++) {
-        const scene = stage.scenes[i];
-        phaser_scene.load.image(bg_image(scene.id), bg_url(scene));
+    if ('scenes' in stage) {
+        for (let i = 0; i < stage.scenes.length; i++) {
+            const scene = stage.scenes[i];
+            phaser_scene.load.image(bg_image(scene.id), bg_url(scene));
+        }
+    }
+}
+
+function preload_audio(phaser_scene, stage) {
+    if ('audio' in stage) {
+        for (audio_key in stage.audio) {
+            phaser_scene.load.audio(audio_key, stage.audio[audio_key].map(file_name => AUDIO_PATH + file_name));
+        }
     }
 }
 
@@ -319,6 +334,10 @@ function create_stage(phaser_scene, stage) {
     create_variables(phaser_scene, stage);
     create_objects(phaser_scene, stage);
     create_scenes(phaser_scene, stage);
+    create_audio(phaser_scene, stage);
+
+    document.documentElement.style.cursor = "";
+
     if ('load_actions' in stage) {
         process_actions(phaser_scene, stage.load_actions);
     }
@@ -355,6 +374,11 @@ function gather_variable_names(stage) {
         if ('first_entry_actions' in scene) {
             for (let j = 0; j < scene.first_entry_actions.length; j++) {
                 actions.push(scene.first_entry_actions[j]);
+            }
+        }
+        if ('entry_actions' in scene) {
+            for (let j = 0; j < scene.entry_actions.length; j++) {
+                actions.push(scene.entry_actions[j]);
             }
         }
         if ('wrong_code_actions' in scene) {
@@ -444,6 +468,16 @@ function create_scenes(phaser_scene, stage) {
     }
 }
 
+function create_audio(phaser_scene, stage) {
+    if ('audio' in stage) {
+        for (audio_key in stage.audio) {
+            if (!(audio_key in phaser_scene.audio)) {
+                phaser_scene.audio[audio_key] = phaser_scene.sound.add(audio_key);
+            }
+        }
+    }
+}
+
 
 function check_guard(game_state, guard) {
     var result;
@@ -498,6 +532,9 @@ function process_action(phaser_scene, action) {
     }
     else if (action.type === 'enter_code') {
         process_code(phaser_scene, action.puzzle, action.code);
+    }
+    else if (action.type === 'set_background_music') {
+        set_background_music(phaser_scene, action.audio);
     }
 }
 
@@ -559,12 +596,15 @@ function enter_scene(phaser_scene, new_scene_id) {
     phaser_scene.backgrounds[new_scene_id].setVisible(true);
     show_current_interactive_elements(phaser_scene);
 
+    const scene = phaser_scene.scenes[new_scene_id];
     if (!(new_scene_id in phaser_scene.game_state.visited_scenes)) {
         phaser_scene.game_state.visited_scenes[new_scene_id] = true;
-        const scene = phaser_scene.scenes[new_scene_id];
         if ('first_entry_actions' in scene) {
             process_actions(phaser_scene, scene.first_entry_actions);
         }
+    }
+    if ('entry_actions' in scene) {
+        process_actions(phaser_scene, scene.entry_actions);
     }
 }
 
@@ -579,6 +619,17 @@ function background_fade_in(phaser_scene, fade_action) {
         delay: fade_action.delay,
         duration: fade_action.duration
     });
+}
+
+function set_background_music(phaser_scene, audio_key) {
+    const current_music = phaser_scene.game_state.background_music;
+    if (current_music !== audio_key) {
+        if (current_music !== null) {
+            phaser_scene.audio[phaser_scene.game_state.background_music].stop();
+        }
+        phaser_scene.game_state.background_music = audio_key;
+        phaser_scene.audio[audio_key].play({loop: true});
+    }
 }
 
 function check_active_interaction(phaser_scene, interactions) {
