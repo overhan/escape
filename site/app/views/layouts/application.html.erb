@@ -30,17 +30,17 @@
                         </button>
                         <div class="collapse navbar-collapse tm-nav" id="navbar-nav">
                             <ul class="navbar-nav text-uppercase">
-                                <!--<li class="nav-item <%= params[:action] == 'home' ? 'active' : '' %>">
-                                    <a class="nav-link tm-nav-link" href="/">Home</a>
-                                </li>-->
-                                <li class="nav-item <%= params[:action] == 'about' ? 'active' : '' %>">
+                                <li class="nav-item <%= params[:action] == 'home' ? 'active' : '' %>">
                                     <a class="nav-link tm-nav-link" href="/">Spielregeln</a>
+                                </li>
+                                <li class="nav-item <%= params[:action] == 'about' ? 'active' : '' %>">
+                                    <a class="nav-link tm-nav-link" href="/about">Über Uns</a>
                                 </li>
                                 <li class="nav-item <%= params[:controller] == 'access_codes' ? 'active' : '' %>">
                                     <a class="nav-link tm-nav-link" href="/code">Code</a>
                                 </li>                            
                                 <li class="nav-item <%= params[:action] == 'contact' ? 'active' : '' %>">
-                                    <a class="nav-link tm-nav-link" href="/contact">Contact</a>
+                                    <a class="nav-link tm-nav-link" href="/contact">Kontakt</a>
                                 </li>
                             </ul>                            
                         </div>                        
