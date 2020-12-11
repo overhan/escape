@@ -137,10 +137,10 @@
                         },
                         {
                             "id": "john_cell_drawing",
-                            "x": 0.3,
-                            "y": 0.3,
-                            "width": 0.3,
-                            "height": 0.3
+                            "x": 0.2786,
+                            "y": 0.2968,
+                            "width": 0.1648,
+                            "height": 0.3248
                         }
                     ],
                     "interactive": {

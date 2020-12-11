@@ -434,26 +434,18 @@ function gather_objects(stage) {
 }
 
 function create_object(phaser_scene, object) {
-    phaser_scene.objects[object.id] = phaser_scene.add.image(object.x * X, object.y * Y, 'rect');
-    phaser_scene.objects[object.id].setDisplaySize(object.width * X, object.height * Y);
-    area_hover(phaser_scene.objects[object.id]);
+    var phaser_object = phaser_scene.add.image(object.x * X, object.y * Y, 'rect');
+    phaser_scene.objects[object.id] = phaser_object;
+    phaser_object.setDisplaySize(object.width * X, object.height * Y);
+
+    phaser_object.setInteractive({ useHandCursor: true });
+    phaser_object.setAlpha(0.000001);
+
     phaser_scene.objects[object.id].on('pointerdown', (pointer, localX, localY, event) => {
         object_clicked(phaser_scene, object.id);
         event.stopPropagation();
     });
     phaser_scene.objects[object.id].setVisible(false);
-}
-
-function area_hover(area) {
-    area.setInteractive({ useHandCursor: true });
-    area.setAlpha(0.000001);
-    //area.setAlpha(0.5);
-    area.on('pointerover', () => {
-        area.setAlpha(0.3)
-    });
-    area.on('pointerout', () => {
-        area.setAlpha(0.000001)
-    });
 }
 
 function create_scenes(phaser_scene, stage) {

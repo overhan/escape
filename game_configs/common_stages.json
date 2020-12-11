@@ -98,7 +98,7 @@
                             "type": "background_fade_in",
                             "color": "0xffffff",
                             "delay": 1000,
-                            "duration": 5000
+                            "duration": 10000
                         }
                     ],
                     "entry_actions": [
@@ -998,17 +998,17 @@
                     "objects": [
                         {
                             "id": "courtyard_stairs_down_ceiling",
-                            "x": 0.5291,
-                            "y": 0.2002,
-                            "width": 0.3295,
-                            "height": 0.0831
+                            "x": 0.5308,
+                            "y": 0.1896,
+                            "width": 0.3159,
+                            "height": 0.1012
                         },
                         {
                             "id": "courtyard_stairs_down_door",
-                            "x": 0.5219,
-                            "y": 0.5196,
-                            "width": 0.1894,
-                            "height": 0.5529
+                            "x": 0.5189,
+                            "y": 0.5279,
+                            "width": 0.1580,
+                            "height": 0.5242
                         }
                     ],
                     "interactive": {
