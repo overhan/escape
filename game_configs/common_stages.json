@@ -44,7 +44,7 @@
             "stage": "pillars_solved",
             "hints": [
                 "Erkennst du die Zahlen auf den Säulen? Von links nach rechts zusammen ergeben sie eine lange Zahlenreihe.",
-                "Von den Zahlen scheinen nicht alle wichtig zu sein. Die roten Kreuze deuten darauf hin, welche du streichen kannst. Aber die schwarzen Elemente kannst du getrost übersehen. Neben den Zahlen stehen ein Alpha und ein Beta. Kann man daraus nicht ein Wort formen?",
+                "Von den Zahlen scheinen nicht alle wichtig zu sein. Die roten Kreuze deuten darauf hin, welche du streichen kannst. Neben den Zahlen stehen ein Alpha und ein Beta. Kann man daraus nicht ein Wort formen?",
                 "Die Zahlenreihe lautet: 8510812612810410712. Streichen kann man: 0, 1, 8 und 2. Es bleiben nur vier Zahlen übrig: 5647. Übersetzt man diese in die entsprechende Position im Alphabet, wird daraus die Lösung: EFDG."
             ]
         },
@@ -190,45 +190,45 @@
                     "objects": [
                         {
                             "id": "door_with_bells_letter1",
-                            "x": 0.1338,
-                            "y": 0.9218,
-                            "width": 0.0183,
-                            "height": 0.0261
+                            "x": 0.1400,
+                            "y": 0.8611,
+                            "width": 0.0161,
+                            "height": 0.0248
                         },
                         {
                             "id": "door_with_bells_letter2",
-                            "x": 0.3889,
-                            "y": 0.8520,
-                            "width": 0.0183,
+                            "x": 0.3790,
+                            "y": 0.7947,
+                            "width": 0.0161,
                             "height": 0.0274
                         },
                         {
                             "id": "door_with_bells_letter3",
-                            "x": 0.5457,
-                            "y": 0.7829,
-                            "width": 0.0169,
-                            "height": 0.0248
+                            "x": 0.5256,
+                            "y": 0.7295,
+                            "width": 0.0161,
+                            "height": 0.0196
                         },
                         {
                             "id": "door_with_bells_letter4",
-                            "x": 0.7546,
-                            "y": 0.8937,
-                            "width": 0.0227,
-                            "height": 0.0274
+                            "x": 0.7213,
+                            "y": 0.8344,
+                            "width": 0.0191,
+                            "height": 0.0235
                         },
                         {
                             "id": "door_with_bells_door",
-                            "x": 0.3977,
-                            "y": 0.4087,
-                            "width": 0.1532,
-                            "height": 0.5619
+                            "x": 0.3874,
+                            "y": 0.3801,
+                            "width": 0.1444,
+                            "height": 0.5280
                         },
                         {
                             "id": "doorbells",
-                            "x": 0.5685,
-                            "y": 0.2953,
-                            "width": 0.1209,
-                            "height": 0.1473
+                            "x": 0.5479,
+                            "y": 0.2764,
+                            "width": 0.1166,
+                            "height": 0.1356
                         }
                     ],
                     "interactive": {
@@ -1323,17 +1323,17 @@
                     "objects": [
                         {
                             "id": "pillars_pillar",
-                            "x": 0.7274,
-                            "y": 0.5053,
-                            "width": 0.4119,
-                            "height": 0.8776
+                            "x": 0.7488,
+                            "y": 0.1923,
+                            "width": 0.2060,
+                            "height": 0.1160
                         },
                         {
                             "id": "pillars_to_door",
-                            "x": 0.2811,
-                            "y": 0.5000,
-                            "width": 0.4094,
-                            "height": 0.8792
+                            "x": 0.4607,
+                            "y": 0.3331,
+                            "width": 0.0462,
+                            "height": 0.0535
                         }
                     ],
                     "interactive": {
