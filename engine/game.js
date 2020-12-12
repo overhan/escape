@@ -55,6 +55,7 @@ function load_general_ui(phaser_scene) {
     phaser_scene.load.svg('left_arrow', '/game/assets/svg/left_arrow.svg');
     phaser_scene.load.svg('right_arrow', '/game/assets/svg/right_arrow.svg');
     phaser_scene.load.svg('rect', '/game/assets/svg/rect.svg');
+    phaser_scene.load.svg('loading', '/game/assets/svg/gear.svg');
     phaser_scene.load.html('message', '/game/assets/html/message.html');
     phaser_scene.load.html('blocking_message', '/game/assets/html/blocking_message.html');
 }
@@ -124,6 +125,7 @@ function create_general_ui(phaser_scene) {
     create_blocking_message_box(phaser_scene);
 
     create_fade_rectangle(phaser_scene);
+    create_loading_indicator(phaser_scene);
 }
 
 function create_arrow(phaser_scene, x, y, name, image_id) {
@@ -240,6 +242,22 @@ function create_fade_rectangle(phaser_scene) {
     phaser_scene.ui['fade_rectangle'] = phaser_scene.add.rectangle(0, 0, X, Y, 0xffff00).setAlpha(0).setOrigin(0, 0).setDepth(10);
 }
 
+function create_loading_indicator(phaser_scene) {
+    const loading_size = 0.0833 * X;
+    phaser_scene.ui['loading'] = phaser_scene.add.image(X / 2, Y / 2, 'loading')
+        .setDepth(1000)
+        .setDisplaySize(loading_size, loading_size)
+        .setAlpha(0.7)
+        .setVisible(false);
+
+    phaser_scene.tweens.add({
+        targets: phaser_scene.ui['loading'],
+        angle: 360,
+        duration: 5000,
+        loop: -1
+    });
+}
+
 function submit_code(event) {
     event.preventDefault();
     code = document.getElementById('code_input').value;
@@ -297,7 +315,7 @@ function show_hint(phaser_scene, hint_number) {
 }
 
 function load_stage(phaser_scene, stage) {
-    document.documentElement.style.cursor = "wait";
+    phaser_scene.ui.loading.setVisible(true);
     phaser_scene.game_state.loaded_stages[stage.id] = true;
     if (stage.scenes.length > 0 || 'audio' in stage) {
         preload_stage(phaser_scene, stage);
@@ -336,7 +354,7 @@ function create_stage(phaser_scene, stage) {
     create_scenes(phaser_scene, stage);
     create_audio(phaser_scene, stage);
 
-    document.documentElement.style.cursor = "";
+    phaser_scene.ui.loading.setVisible(false);
 
     if ('load_actions' in stage) {
         process_actions(phaser_scene, stage.load_actions);
@@ -620,7 +638,7 @@ function set_background_music(phaser_scene, audio_key) {
             phaser_scene.audio[phaser_scene.game_state.background_music].stop();
         }
         phaser_scene.game_state.background_music = audio_key;
-        phaser_scene.audio[audio_key].play({loop: true});
+        phaser_scene.audio[audio_key].play({ loop: true });
     }
 }
 
