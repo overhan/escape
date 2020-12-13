@@ -44,6 +44,11 @@ services:
     ports:
       - 5432
 
+  mailcatcher:
+    image: schickling/mailcatcher
+    ports:
+      - 1080:1080
+
 volumes:
   db-data: null
   bundle-cache: null

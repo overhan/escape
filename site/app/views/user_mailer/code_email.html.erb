@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  </head>
+  <body>
+    <p>Hallo<%= @name.present? ? " #{@name}" : '' %>,</p>
+    <p>vielen Dank, dass du dich für das Escape-Room-Abenteuer „Escape Overhan-Factory“ entschieden hast.</p>
+    <p>Du kannst das Spiel direkt in deinem Browser starten und brauchst nichts weiter runterzuladen. 
+    Klick einfach auf folgenden Link: <a href="https://overhan-escape.de/code">https://overhan-escape.de/code</a>
+    und gebe dort deinen persönlichen Zugangscode ein: <%= @code.upcase %></p>
+    <p>Wir empfehlen das Spiel wegen der Bildauflösung auf einem PC, Laptop oder Tablet zu spielen – optimalerweise im Vollbildmodus (F11-Taste).</p>
+    <p>Link und Code kannst du mit deinen Rätselfreunden teilen, das Spiel braucht ihr nur einmal zu kaufen. Beachtet aber, dass der Zugangscode eine Stunde nach dem erfolgreichen Lösen des letzten Rätsels seine Gültigkeit verliert.</p>
+    <p>Ihr könnt die Rätsel alleine, gemeinsam oder zeitlich gegeneinander lösen. Als kleine Gruppe könnt ihr an einem Gerät mit großem Bildschirm und gutem Sound gemeinsam spielen. Mit dem Link habt ihr aber auch von verschiedenen Standorten Zugriff auf das Spiel. Für die gemeinsame Kommunikation und Interaktion nutzt ihr dann am besten private (Video-)Chats über Skype, WhatsApp, FaceTime etc.</p>
+    <p>Alles Weitere erfahrt Ihr beim Start des Spiels.</p>
+    <p>Und nun viel Spaß in Overhan-City!</p>
+    <p>Dein Overhan-Escape Team</p>
+    <p>Email: <%= Setting.info_email %></p>
+  </body>
+</html>
