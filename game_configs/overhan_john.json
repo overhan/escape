@@ -71,6 +71,15 @@
                 "Für den Türcode musst du die Lösungen aus Rätsel 1, 2 und 3 aneinander hängen und die Lösungen von Rätsel 1 und 3 noch in der Legende übersetzen.",
                 "Lösung 1 war 414. Die 4 steht laut Legende für „N“ und die 1 für „U“. Daraus ergibt sich das Wort „nun“. Wort zwei hast du aus dem Schnabel generiert, das war „aber“. Und aus den Zahlen 5296 aus Rätsel 3 wird nach der Legende das Wort „raus“. Der Türcode lautet also: „Nun aber raus“"
             ]
+        },
+        "john_private_room": {
+            "code": "PBKNH",
+            "stage": "john_solved_private_room",
+            "hints": [
+                "Hast du die Tonspur schon entdeckt?",
+                "Es wiederholen sich immer dieselben fünf Worte. Lausche ihnen gut.",
+                "Für den Code musst du die jeweiligen Anfangsbuchstaben des Satzes aneinanderreihen. Daraus ergibt sich das Codewort PBKNH."
+            ]
         }
     },
     "includes": [
@@ -831,6 +840,215 @@
                 {
                     "type": "show_text",
                     "text": "Da bist du gerade noch mal mit heiler Haut davongekommen. Aber die anderen auch – und sie waren schon wieder einen Tick schneller als du. Es ist auch schon über die Hälfte des Weges geschafft, also leg nochmal einen Zahn zu!"
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": "private_room",
+            "load_actions": [
+                {
+                    "type": "blocking_text",
+                    "text": "Glückwunsch! Du kommst an den Türgriff und kannst die Tür öffnen. Dann mal rein in den Raum!",
+                    "next": [
+                        {
+                            "type": "go_to_scene",
+                            "scene": "john_private_room"
+                        }
+                    ]
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "john_private_room",
+                    "background": "john_private_room.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Hallo John! Willkommen in deinem Zimmer! Nimm dir was zu Essen und was zu Trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Siehst du die Fotos von deinen Lieben? Und deine berufliche Auszeichnung? Ist all das nicht Grund genug als erstes beim Fahrstuhl anzukommen? Aber so leicht lässt sich die Tür nicht öffnen..."
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "john_private_room_wall",
+                            "x": 0.6866,
+                            "y": 0.2387,
+                            "width": 0.1452,
+                            "height": 0.2024
+                        },
+                        {
+                            "id": "john_private_room_wine",
+                            "x": 0.2242,
+                            "y": 0.7636,
+                            "width": 0.0968,
+                            "height": 0.1405
+                        },
+                        {
+                            "id": "john_private_room_fruit",
+                            "x": 0.8607,
+                            "y": 0.4441,
+                            "width": 0.0603,
+                            "height": 0.0665
+                        }
+                    ],
+                    "interactive": {
+                        "right": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_private_door"
+                            }
+                        ],
+                        "john_private_room_wall": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_private_wall"
+                            }
+                        ],
+                        "john_private_room_wine": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_private_wine"
+                            }
+                        ],
+                        "john_private_room_fruit": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_private_fruit"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "john_private_wall",
+                    "background": "john_private_wall.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Wie oft denkst du an deine Familie? Auch auf der Arbeit vermissen sie dich..."
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "john_private_wall_certificate",
+                            "x": 0.2777,
+                            "y": 0.4033,
+                            "width": 0.2327,
+                            "height": 0.5680
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_private_room"
+                            }
+                        ],
+                        "john_private_wall_certificate": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_private_certificate"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "john_private_certificate",
+                    "background": "john_private_certificate.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_private_wall"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "john_private_wine",
+                    "background": "john_private_wine.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Gönn dir!"
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_private_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "john_private_fruit",
+                    "background": "john_private_fruit.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Lecker Obst! So eine Erfrischung tut gut."
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_private_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "john_private_door",
+                    "background": "john_private_door.jpeg",
+                    "puzzle": "john_private_room",
+                    "objects": [
+                        {
+                            "id": "john_private_door_door",
+                            "x": 0.5,
+                            "y": 0.5,
+                            "width": 0.8,
+                            "height": 0.8
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_private_room"
+                            }
+                        ],
+                        "john_private_door_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "john_solved_private_room",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "john_solved_private_room"
+                                },
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_PRIVATE_ROOM_TO_ELEVATOR",
+                                "code": "SERVICE_PRIVATE_ROOM_TO_ELEVATOR"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "john_solved_private_room",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Das ging überraschend schnell! Da konntest du dich aber früh losreißen von deinen Lieben. Die anderen beiden sind nicht so schnell. Jetzt bist du also vorne! Nutze deinen Vorsprung weise! Du kennst den Lageplan – weit ist der Weg nicht mehr..."
                 }
             ],
             "scenes": []

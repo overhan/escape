@@ -68,6 +68,14 @@
                 "<i>Das</i> Türschloss ist offen! „Das“ hat übrigens auch 3 Buchstaben“...",
                 "Das Rätsel kann man ganz einfach mit leerem Code oder „Ja“ beantworten, denn „was“ hat 3 Buchstaben, „manchmal“ 8 und „niemals“ 7. Genau, wie es an den Türen steht. Zähle ruhig nach. Aber hast du gesehen, dass deine Mitbewerber die Tür offengelassen haben? Du kannst also auch ganz einfach „Enter“ klicken und hindurchgehen."
             ]
+        },
+        "SERVICE_TO_PRIVATE_ROOM": {
+            "code": "SERVICE_TO_PRIVATE_ROOM",
+            "stage": "private_room"
+        },
+        "SERVICE_PRIVATE_ROOM_TO_ELEVATOR": {
+            "code": "SERVICE_PRIVATE_ROOM_TO_ELEVATOR",
+            "stage": "elevator"
         }
     },
     "stages": [
@@ -1626,19 +1634,119 @@
             "load_actions": [
                 {
                     "type": "go_to_scene",
-                    "scene": "way_to_private_rooms"
+                    "scene": "private_doors"
                 }
             ],
             "scenes": [
                 {
-                    "id": "way_to_private_rooms",
-                    "first_entry_actions": [
+                    "id": "private_doors",
+                    "background": "private_doors.jpeg",
+                    "objects": [
                         {
-                            "type": "blocking_text",
-                            "text": "To be continued",
-                            "next": []
+                            "id": "private_doors_john",
+                            "x": 0.1860,
+                            "y": 0.5536,
+                            "width": 0.2225,
+                            "height": 0.7900
+                        },
+                        {
+                            "id": "private_doors_emma",
+                            "x": 0.6548,
+                            "y": 0.4796,
+                            "width": 0.0747,
+                            "height": 0.4789
+                        },
+                        {
+                            "id": "private_doors_alex",
+                            "x": 0.8578,
+                            "y": 0.4894,
+                            "width": 0.1750,
+                            "height": 0.4018
                         }
-                    ]
+                    ],
+                    "interactive": {
+                        "private_doors_john": [
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "john",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Sorry, aber du bist einfach nicht groß genug, um den Türgriff zu erreichen. Versuch es an einer anderen Tür!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "john"
+                                },
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_TO_PRIVATE_ROOM",
+                                "code": "SERVICE_TO_PRIVATE_ROOM"
+                            }
+                        ],
+                        "private_doors_emma": [
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "emma",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Sorry, aber du bist nicht stark genug, um die Tür aufzudrücken. Versuch es woanders."
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "emma"
+                                },
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_TO_PRIVATE_ROOM",
+                                "code": "SERVICE_TO_PRIVATE_ROOM"
+                            }
+                        ],
+                        "private_doors_alex": [
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "alex",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Sorry, aber du bist einfach zu massiv. Hier kommst du nicht durch. Versuch es an einer anderen Tür."
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "alex"
+                                },
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_TO_PRIVATE_ROOM",
+                                "code": "SERVICE_TO_PRIVATE_ROOM"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "elevator",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "elevators"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "elevators",
+                    "background": "elevators.jpeg"
                 }
             ]
         }
