@@ -1,7 +1,7 @@
 # config/app.yml for rails-settings-cached
 defaults: &defaults
   code_price: 9.99
-  info_email: info@overhan-escape.de
+  info_email: info.overhan.escape@gmail.com
 
 development:
   <<: *defaults

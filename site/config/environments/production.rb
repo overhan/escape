@@ -61,6 +61,14 @@ Rails.application.configure do
   # config.active_job.queue_name_prefix = "site_production"
 
   config.action_mailer.perform_caching = false
+  config.action_mailer.default_url_options = { host: 'overhan-escape.de', protocol: 'https' }
+  config.action_mailer.smtp_settings = {
+    address: ENV['SMTP_HOST'],
+    port: ENV['SMTP_PORT'],
+    user_name: ENV['SMTP_USER'],
+    password: ENV['SMTP_PASSWORD'],
+    authentication: 'plain'
+  }
 
   # Ignore bad email addresses and do not raise email delivery errors.
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.

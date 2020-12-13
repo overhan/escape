@@ -31,6 +31,7 @@ class PaymentsController < ApplicationController
         status: 'success',
         sum: Setting.code_price.to_f
       )
+      send_code_email
       session[:payment_token] = nil
       session[:stripe_session_id] = nil
       session[:access_code] = @access_code.token
@@ -54,6 +55,14 @@ class PaymentsController < ApplicationController
   end
 
   private
+
+  def send_code_email
+    ses = Stripe::Checkout::Session.retrieve(session[:stripe_session_id])
+    customer = Stripe::Customer.retrieve(ses['customer'])
+    email = customer['email']
+    name = customer['name']
+    UserMailer.code_email(email, name, @access_code.token).deliver_now
+  end
 
   def random_token
     random_code = UserFriendlySecureRandom.friendly_urlsafe_base64(6)

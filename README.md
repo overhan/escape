@@ -14,6 +14,7 @@
 - [http://localhost](http://localhost) site
 - [http://localhost/admin/](http://localhost/admin/) Admin panel `admin@escape.de:password`. Use it to create access_codes
 - [http://localhost/api/docs](http://localhost/api/docs) API Documentation
+- [http://localhost:1080](http://localhost:1080) Mailcatcher
 
 ## Game configs
 Game configs are stored in json format in `game_configs` folder.
