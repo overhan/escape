@@ -53,6 +53,15 @@
                 "Übrig sind also noch die Räder mit den Zahlen 2,4,5,6,7 und 8.",
                 "9013 - (2+4+5+6+7+8) = 8981"
             ]
+        },
+        "emma_private_room": {
+            "code": "ESMDF",
+            "stage": "emma_solved_private_room",
+            "hints": [
+                "Hast du die Tonspur schon entdeckt?",
+                "Der Satz ist gleich. Aber die Betonung ändert sich. Der Satz besteht aus 5 Worten, das Lösungswort aus 5 Buchstaben.",
+                "Beim ersten Mal wird das 1. Wort betont. Beim zweiten Mal das 5. Wort. Beim dritten Mal das 4. Wort, beim vierten Mal das 2. Wort und beim fünften Mal das 3. Wort. Gezählt wird immer der Anfangsbuchstabe der betonten Worte. Der Code lautet also: ESMDF."
+            ]
         }
     },
     "includes": [
@@ -693,6 +702,157 @@
                 {
                     "type": "show_text",
                     "text": "Da bist du gerade noch mal mit heiler Haut davongekommen. Aber die anderen auch – und sie waren schon wieder einen Tick schneller als du. Es ist auch schon über die Hälfte des Weges geschafft, also leg nochmal einen Zahn zu!"
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": "private_room",
+            "load_actions": [
+                {
+                    "type": "blocking_text",
+                    "text": "Respekt! Soviel Kraft sieht man dir gar nicht an. Dann mal hereinspaziert!",
+                    "next": [
+                        {
+                            "type": "go_to_scene",
+                            "scene": "emma_private_room"
+                        }
+                    ]
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "emma_private_room",
+                    "background": "emma_private_room.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Hallo Emma! Willkommen in deinem Zimmer! Nimm dir was zu Essen und was zu Trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Vermisst du deinen Hund? Und was ist eigentlich mit deinem Lover? Da ist man gerade frisch verliebt und wird gleich auf unbestimmte Zeit voneinander getrennt. Es gibt so viele Gründe, um als erstes beim Fahrstuhl anzukommen. Aber so leicht lässt sich die Tür nicht öffnen..."
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "emma_private_room_table1",
+                            "x": 0.2255,
+                            "y": 0.5566,
+                            "width": 0.1333,
+                            "height": 0.2009
+                        },
+                        {
+                            "id": "emma_private_room_table2",
+                            "x": 0.5656,
+                            "y": 0.3875,
+                            "width": 0.0561,
+                            "height": 0.1103
+                        }
+                    ],
+                    "interactive": {
+                        "right": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_private_door"
+                            }
+                        ],
+                        "emma_private_room_table1": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_private_table1"
+                            }
+                        ],
+                        "emma_private_room_table2": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_private_table2"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_private_table1",
+                    "background": "emma_private_table1.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Du kannst dir sicher sein, dass dein Lover dich vermisst."
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_private_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_private_table2",
+                    "background": "emma_private_table2.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Lecker! Eine kleine Stärkung tut jetzt wirklich gut."
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_private_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_private_door",
+                    "background": "emma_private_door.jpeg",
+                    "puzzle": "emma_private_room",
+                    "objects": [
+                        {
+                            "id": "emma_private_door_door",
+                            "x": 0.5,
+                            "y": 0.5,
+                            "width": 0.8,
+                            "height": 0.8
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_private_room"
+                            }
+                        ],
+                        "emma_private_door_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "emma_solved_private_room",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "emma_solved_private_room"
+                                },
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_PRIVATE_ROOM_TO_ELEVATORS",
+                                "code": "SERVICE_PRIVATE_ROOM_TO_ELEVATORS"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "emma_solved_private_room",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Das ging überraschend schnell! Da konntest du dich aber früh losreißen von deinen Lieben. Die anderen beiden sind nicht so schnell. Jetzt bist du also vorne! Nutze deinen Vorsprung weise! Du kennst den Lageplan – weit ist der Weg nicht mehr..."
                 }
             ],
             "scenes": []
