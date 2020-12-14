@@ -74,8 +74,7 @@ function create_object_marking(phaser_scene) {
     marking_x_stop = 0;
     marking_y_stop = 0;
     marking_rect = phaser_scene.add.rectangle(1, 1, 1, 1, 0x00ff00, 0.5);
-    //graphics = phaser_scene.add.graphics();
-    marking_key_m = phaser_scene.input.keyboard.addKey('M');
+    marking_key_m = phaser_scene.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.CTRL);
     marking_key_m.on('down', function (event) {
         var pointer = phaser_scene.input.activePointer;
         marking_x_start = pointer.worldX;

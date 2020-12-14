@@ -73,9 +73,37 @@
             "code": "SERVICE_TO_PRIVATE_ROOM",
             "stage": "private_room"
         },
-        "SERVICE_PRIVATE_ROOM_TO_ELEVATOR": {
-            "code": "SERVICE_PRIVATE_ROOM_TO_ELEVATOR",
+        "SERVICE_PRIVATE_ROOM_TO_ELEVATORS": {
+            "code": "SERVICE_PRIVATE_ROOM_TO_ELEVATORS",
+            "stage": "elevators"
+        },
+        "SERVICE_TO_ELEVATOR1": {
+            "code": "SERVICE_TO_ELEVATOR1",
             "stage": "elevator"
+        },
+        "SERVICE_TO_ELEVATOR2": {
+            "code": "SERVICE_TO_ELEVATOR2",
+            "stage": "game_over"
+        },
+        "SERVICE_TO_ELEVATOR3": {
+            "code": "SERVICE_TO_ELEVATOR3",
+            "stage": "game_over"
+        },
+        "SERVICE_WRONG_FLOOR": {
+            "code": "SERVICE_WRONG_FLOOR",
+            "stage": "game_over"
+        },
+        "elevator": {
+            "code": "7",
+            "alternative_codes": [
+                "sieben"
+            ],
+            "stage": "elevator_solved",
+            "hints": [
+                "Hast du den Zettel genau angeguckt? Und auch schon den Knopf mit der Glocke gedrückt?",
+                "Du musst den Hinweis, den der Tyrann dir gibt mit dem Zettel kombinieren. Die Sätze sind nicht ohne Grund so angeordnet. Bei der Schriftgröße geht es dabei nicht um Wichtigkeit.",
+                "Der Tyrann hat es ganz klar betont: Von unten nach oben! Guck dir doch mal die Anfangsbuchstaben der Sätze an. Von unten nach oben. Na? Die ergeben das Wort „sieben“. In Etage 7 geht es also in die Freiheit!"
+            ]
         }
     },
     "stages": [
@@ -1736,7 +1764,7 @@
             ]
         },
         {
-            "id": "elevator",
+            "id": "elevators",
             "load_actions": [
                 {
                     "type": "go_to_scene",
@@ -1746,7 +1774,132 @@
             "scenes": [
                 {
                     "id": "elevators",
-                    "background": "elevators.jpeg"
+                    "background": "elevators.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "blocking_text",
+                            "text": "ACHTUNG: Nur ein Fahrstuhl bringt dich in die Freiheit, die beiden anderen direkt wieder zurück in eine Gefängniszelle. Du hast nur <u>einen Versuch</u>!!!<br><br>Ein Fahrstuhl von drei sagt die Wahrheit.",
+                            "next": []
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "elevator1",
+                            "x": 0.1864,
+                            "y": 0.4909,
+                            "width": 0.2081,
+                            "height": 0.6405
+                        },
+                        {
+                            "id": "elevator2",
+                            "x": 0.5040,
+                            "y": 0.4932,
+                            "width": 0.2098,
+                            "height": 0.6420
+                        },
+                        {
+                            "id": "elevator3",
+                            "x": 0.8128,
+                            "y": 0.4909,
+                            "width": 0.2106,
+                            "height": 0.6405
+                        }
+                    ],
+                    "interactive": {
+                        "elevator1": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_TO_ELEVATOR1",
+                                "code": "SERVICE_TO_ELEVATOR1"
+                            }
+                        ],
+                        "elevator2": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_TO_ELEVATOR2",
+                                "code": "SERVICE_TO_ELEVATOR2"
+                            }
+                        ],
+                        "elevator3": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_TO_ELEVATOR3",
+                                "code": "SERVICE_TO_ELEVATOR3"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "elevator",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "elevator"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "elevator",
+                    "background": "elevator.jpeg",
+                    "puzzle": "elevator",
+                    "wrong_code_actions": [
+                        {
+                            "type": "enter_code",
+                            "puzzle": "SERVICE_WRONG_FLOOR",
+                            "code": "SERVICE_WRONG_FLOOR"
+                        }
+                    ],
+                    "first_entry_actions": [
+                        {
+                            "type": "blocking_text",
+                            "text": "Text: “Soso. Da hast du es also tatsächlich vor allen anderen in den Fahrstuhl geschafft. Aber natürlich wäre es zu leicht, wenn du einfach damit losfahren könntest. Du weißt ja auch noch gar nicht in welche Etage du musst. Aber schau dich um: Auch das lässt sich herausfinden.<br><br>ACHTUNG: Nur eine Nummer bringt dich in die Freiheit, die anderen direkt wieder zurück in eine Gefängniszelle. Du hast nur <u>einen Versuch</u>, den richtigen Code einzugeben!!!",
+                            "next": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "elevator_solved",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "win"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "win",
+                    "background": "",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "TODO Winning scenes"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "game_over",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "lose"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "lose",
+                    "background": "",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "TODO Losing scenes"
+                        }
+                    ]
                 }
             ]
         }

@@ -44,6 +44,15 @@
                 "Alle Wörter beginnen mit Großbuchstaben. Musst du vielleicht die ersten Buchstaben von bestimmten Wörtern eingeben? Und warum sind die Buchstaben bunt?",
                 "Die gesuchten Wörter sind die Farben aus dem ersten Rätsel. Von den Farben ist jeweils der ERSTE Buchstabe wichtig. Die Reihenfolge entspricht derjenigen aus dem ersten Rätsel: Rot - Gelb - Lila - Grau - Grün. Die Lösung ist also: RGLGG"
             ]
+        },
+        "alex_private_room": {
+            "code": "ADEDG",
+            "stage": "alex_solved_private_room",
+            "hints": [
+                "Hast du die Tonspur schon entdeckt?",
+                "Hör dir die Akkorde genau an. Erkennst du sie? Sonst steht da ja noch die Gitarre...",
+                "Es sind fünf Akkorde, die sich immer wieder wiederholen: ADEDG. Du kannst sie mit den Saiten der Gitarre abgleichen. Der Code lautet also: ADEDG."
+            ]
         }
     },
     "includes": [
@@ -738,6 +747,182 @@
                     }
                 }
             ]
+        },
+        {
+            "id": "private_room",
+            "load_actions": [
+                {
+                    "type": "blocking_text",
+                    "text": "Nicht schlecht! Du passt durch den Spalt gerade so durch, Alex. Dann mal weiter.",
+                    "next": [
+                        {
+                            "type": "go_to_scene",
+                            "scene": "alex_private_room"
+                        }
+                    ]
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "alex_private_room",
+                    "background": "alex_private_room.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Hallo Alex! Willkommen in deinem Zimmer! Nimm dir was zu Essen und was zu Trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Sind das nicht schöne Erinnerungen an dein Leben? Dein Studium? Du hattest so viele Pläne... Und dann die Musik. Deine Leidenschaft. Was ist ein Leben ohne Musik? Ein guter Grund, um als erstes beim Fahrstuhl anzukommen. Aber so leicht lässt sich die Tür nicht öffnen..."
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "alex_private_room_table",
+                            "x": 0.4449,
+                            "y": 0.3624,
+                            "width": 0.1238,
+                            "height": 0.1333
+                        },
+                        {
+                            "id": "alex_private_room_guitar",
+                            "x": 0.6149,
+                            "y": 0.5876,
+                            "width": 0.1274,
+                            "height": 0.2538
+                        },
+                        {
+                            "id": "alex_private_room_tiger",
+                            "x": 0.2871,
+                            "y": 0.3489,
+                            "width": 0.0527,
+                            "height": 0.0755
+                        }
+                    ],
+                    "interactive": {
+                        "right": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_private_door"
+                            }
+                        ],
+                        "alex_private_room_table": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_private_table"
+                            }
+                        ],
+                        "alex_private_room_tiger": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_private_tiger"
+                            }
+                        ],
+                        "alex_private_room_guitar": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_private_guitar"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_private_table",
+                    "background": "alex_private_table.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Mjam, mjam. Lecker Nervennahrung. Eine kleine Stärkung tut gut!"
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_private_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_private_tiger",
+                    "background": "alex_private_tiger.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Roarrrr. Wenn du noch länger wegbleibst, hat dein Tiger bald mehr Ahnung von Sprachwissenschaft als du!"
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_private_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_private_guitar",
+                    "background": "alex_private_guitar.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_private_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_private_door",
+                    "background": "alex_private_door.jpeg",
+                    "puzzle": "alex_private_room",
+                    "objects": [
+                        {
+                            "id": "alex_private_door_door",
+                            "x": 0.5,
+                            "y": 0.5,
+                            "width": 0.8,
+                            "height": 0.8
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_private_room"
+                            }
+                        ],
+                        "alex_private_door_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "alex_solved_private_room",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "alex_solved_private_room"
+                                },
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_PRIVATE_ROOM_TO_ELEVATORS",
+                                "code": "SERVICE_PRIVATE_ROOM_TO_ELEVATORS"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "alex_solved_private_room",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Das ging überraschend schnell! Da konntest du dich aber früh losreißen von deiner musikalischen Leidenschaft. Die anderen beiden sind nicht so schnell. Jetzt bist du also vorne! Nutze deinen Vorsprung weise! Du kennst den Lageplan – weit ist der Weg nicht mehr..."
+                }
+            ],
+            "scenes": []
         }
     ]
 }

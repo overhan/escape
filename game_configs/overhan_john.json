@@ -1035,8 +1035,8 @@
                                     "stage": "john_solved_private_room"
                                 },
                                 "type": "enter_code",
-                                "puzzle": "SERVICE_PRIVATE_ROOM_TO_ELEVATOR",
-                                "code": "SERVICE_PRIVATE_ROOM_TO_ELEVATOR"
+                                "puzzle": "SERVICE_PRIVATE_ROOM_TO_ELEVATORS",
+                                "code": "SERVICE_PRIVATE_ROOM_TO_ELEVATORS"
                             }
                         ]
                     }
