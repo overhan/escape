@@ -31,9 +31,23 @@
                 "Periodensystem: 23=V, 53=I, 68=ER, es ergibt sich die Zahl 4.<br><br>Graf: Y=N, Z=EU, Y=N, es ergibt sich die Zahl 9.<br><br>Maschine: 10=NE, 92=U, Y=N, es ergibt sich die Zahl 9.<br><br>Der Code lautet also: 499"
             ]
         },
+        "map_box": {
+            "code": "591362",
+            "stage": "map_box_solved",
+            "hints": [
+                "Die Kreise mit den merkwürdig angeordneten Strichen haben jeweils einen kleinen Kreis mit Himmelsrichtungsangaben als Äquivalent.",
+                "Bei jedem Kreis musst du den Punkt als Ausgangspunkt für die jeweiligen Himmelsrichtungen nehmen und dir die entsprechenden Linien dazu denken - oder aufmalen.",
+                "In den sechs Kreisen stehen dann folgende Zahlen: 591362"
+            ]
+        },
         "map": {
             "code": "Innenhof",
-            "stage": "looking_for_keys"
+            "stage": "looking_for_keys",
+            "hints": [
+                "Tja, wozu hast du wohl die Zahlen aus der Box herausgefunden?",
+                "Die Zahlen lassen sich in der Legende wiederum in Himmelsrichtungen übersetzen, die du für den Lageplan brauchst.",
+                "Die Zahlen ergeben die Richtungen: 5=N, 9=W, 1=W, 3=W, 6=S, 2=E. Folgst du diesen Richtungsanweisungen auf dem Lageplan, ausgehend von dem angegebenen Standpunkt, landest du im Innenhof. Das Lösungswort lautet also „Innenhof“."
+            ]
         },
         "SERVICE_DEATH_ROOM_TO_PILLARS": {
             "code": "SERVICE_DEATH_ROOM_TO_PILLARS",
@@ -719,7 +733,7 @@
                                     "stage": "valentine_solved"
                                 },
                                 "type": "go_to_scene",
-                                "scene": "map_room"
+                                "scene": "map_room_door_dark"
                             }
                         ]
                     }
@@ -736,24 +750,250 @@
             ],
             "scenes": [
                 {
-                    "id": "map_room",
-                    "first_entry_actions": [
+                    "id": "map_room_door_dark",
+                    "background": "map_room_door_dark.jpeg",
+                    "objects": [
                         {
-                            "type": "enter_code",
-                            "puzzle": "map",
-                            "code": "Innenhof"
+                            "id": "map_room_door_light_switch",
+                            "x": 0.0285,
+                            "y": 0.5272,
+                            "width": 0.0229,
+                            "height": 0.0423
+                        }
+                    ],
+                    "interactive": {
+                        "map_room_door_light_switch": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "map_room_door"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "map_room_door",
+                    "background": "map_room_door.jpeg",
+                    "objects": [
+                        {
+                            "id": "map_room_door_door",
+                            "x": 0.2633,
+                            "y": 0.5053,
+                            "width": 0.3975,
+                            "height": 0.5997
+                        }
+                    ],
+                    "interactive": {
+                        "right": [
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "map_room_open",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "map_room_closed"
+                            },
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "map_room_open"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "map_room_open"
+                            }
+                        ],
+                        "map_room_door_light_switch": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "map_room_door_dark"
+                            }
+                        ],
+                        "map_room_door_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "looking_for_keys",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "looking_for_keys"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "courtyard"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "map_room_closed",
+                    "background": "map_room_closed.jpeg",
+                    "objects": [
+                        {
+                            "id": "map_room_box",
+                            "x": 0.7019,
+                            "y": 0.3542,
+                            "width": 0.1945,
+                            "height": 0.3550
                         },
                         {
-                            "type": "blocking_text",
-                            "text": "Here will be map room, but the dark photo and triangles (?) are not ready, continue to Innenhof",
-                            "next": [
-                                {
-                                    "type": "go_to_scene",
-                                    "scene": "courtyard"
-                                }
-                            ]
+                            "id": "map_room_paper",
+                            "x": 0.4561,
+                            "y": 0.4456,
+                            "width": 0.0679,
+                            "height": 0.0514
+                        },
+                        {
+                            "id": "map_room_map",
+                            "x": 0.3393,
+                            "y": 0.3331,
+                            "width": 0.1028,
+                            "height": 0.1224
                         }
-                    ]
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "map_room_door"
+                            }
+                        ],
+                        "map_room_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "map_room_open"
+                            }
+                        ],
+                        "map_room_paper": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "map_room_paper"
+                            }
+                        ],
+                        "map_room_map": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "map_box_solved"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "map_room_map"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "map_room_open",
+                    "background": "map_room_open.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "map_room_door"
+                            }
+                        ],
+                        "map_room_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "map_room_box"
+                            }
+                        ],
+                        "map_room_paper": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "map_room_paper"
+                            }
+                        ],
+                        "map_room_map": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "map_box_solved"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "map_room_map"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "map_room_paper",
+                    "background": "map_room_paper.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "map_room_open",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "map_room_closed"
+                            },
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "map_room_open"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "map_room_open"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "map_room_box",
+                    "background": "map_room_box.jpeg",
+                    "puzzle": "map_box",
+                    "interactive": {
+                        "left": [
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "map_room_open",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "map_room_closed"
+                            },
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "map_room_open"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "map_room_open"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "map_box_solved",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Und jetzt wirf einen Blick auf den Lageplan."
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "map_room_map",
+                    "background": "map_room_map.jpeg",
+                    "puzzle": "map",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "map_room_open"
+                            }
+                        ]
+                    }
                 }
             ]
         },
@@ -761,7 +1001,7 @@
             "id": "looking_for_keys",
             "load_actions": [
                 {
-                    "type": "TODO_show_text",
+                    "type": "show_text",
                     "text": "Gut, gut. Und jetzt schnell weiter! Der Plan zeigt dir, dass du als nächstes in den Innenhof musst. Vielleicht triffst du da ja schon auf die anderen..."
                 }
             ],
