@@ -11,6 +11,9 @@
         },
         "alex_wall": {
             "code": "729",
+            "alternative_codes": [
+                "7+2=9"
+            ],
             "stage": "alex_opened_cell",
             "hints": [
                 "Ein Strich kommt dazu. Ein Strich verschwindet.",
