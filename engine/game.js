@@ -545,6 +545,9 @@ function process_action(phaser_scene, action) {
     else if (action.type === 'set_background_music') {
         set_background_music(phaser_scene, action.audio);
     }
+    else if (action.type === 'play_audio') {
+        play_audio(phaser_scene, action.audio);
+    }
 }
 
 function change_scene(phaser_scene, new_scene_id) {
@@ -639,6 +642,10 @@ function set_background_music(phaser_scene, audio_key) {
         phaser_scene.game_state.background_music = audio_key;
         phaser_scene.audio[audio_key].play({ loop: true });
     }
+}
+
+function play_audio(phaser_scene, audio_key) {
+    phaser_scene.audio[audio_key].play();
 }
 
 function check_active_interaction(phaser_scene, interactions) {

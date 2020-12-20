@@ -3,6 +3,10 @@
     "puzzles": {
         "start": {
             "code": "start",
+            "stage": "initial"
+        },
+        "SERVICE_START": {
+            "code": "SERVICE_START",
             "stage": "emma_start"
         },
         "emma_wall": {
@@ -70,14 +74,6 @@
     "stages": [
         {
             "id": "emma_start",
-            "audio": {
-                "indoor_music": [
-                    "inside.mp3"
-                ],
-                "outdoor_music": [
-                    "outside.mp3"
-                ]
-            },
             "load_actions": [
                 {
                     "type": "go_to_scene",
@@ -108,7 +104,11 @@
                         },
                         {
                             "type": "set_background_music",
-                            "audio": "indoor_music"
+                            "audio": "background_indoor"
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "gong"
                         }
                     ],
                     "objects": [
@@ -295,7 +295,7 @@
                     "entry_actions": [
                         {
                             "type": "set_background_music",
-                            "audio": "indoor_music"
+                            "audio": "background_indoor"
                         }
                     ],
                     "objects": [
