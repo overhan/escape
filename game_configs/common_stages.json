@@ -80,7 +80,7 @@
             "hints": [
                 "Wie du ja weißt (und auch sehen kannst) waren die anderen beiden schon vor dir da.",
                 "<i>Das</i> Türschloss ist offen! „Das“ hat übrigens auch 3 Buchstaben“...",
-                "Das Rätsel kann man ganz einfach mit leerem Code oder „Ja“ beantworten, denn „was“ hat 3 Buchstaben, „manchmal“ 8 und „niemals“ 7. Genau, wie es an den Türen steht. Zähle ruhig nach. Aber hast du gesehen, dass deine Mitbewerber die Tür offengelassen haben? Du kannst also auch ganz einfach „Enter“ klicken und hindurchgehen."
+                "Das Rätsel kann man ganz einfach mit „Ja“ beantworten, denn „was“ hat 3 Buchstaben, „manchmal“ 8 und „niemals“ 7. Genau, wie es an den Türen steht. Zähle ruhig nach. Aber hast du gesehen, dass deine Mitbewerber die Tür offengelassen haben? Du kannst also auch ganz einfach „Enter“ klicken und hindurchgehen."
             ]
         },
         "SERVICE_TO_PRIVATE_ROOM": {
@@ -122,6 +122,31 @@
     },
     "stages": [
         {
+            "id": "initial",
+            "audio": {
+                "background_indoor": [
+                    "background_indoor.mp3",
+                    "background_indoor.ogg"
+                ],
+                "background_outdoor": [
+                    "background_outdoor.mp3",
+                    "background_outdoor.ogg"
+                ],
+                "gong": [
+                    "gong.mp3",
+                    "gong.ogg"
+                ]
+            },
+            "load_actions": [
+                {
+                    "type": "enter_code",
+                    "puzzle": "SERVICE_START",
+                    "code": "SERVICE_START"
+                }
+            ],
+            "scenes": []
+        },
+        {
             "id": "outside_cells",
             "load_actions": [
                 {
@@ -154,7 +179,7 @@
                     "entry_actions": [
                         {
                             "type": "set_background_music",
-                            "audio": "outdoor_music"
+                            "audio": "background_outdoor"
                         }
                     ],
                     "objects": [
@@ -410,7 +435,7 @@
                     "first_entry_actions": [
                         {
                             "type": "set_background_music",
-                            "audio": "indoor_music"
+                            "audio": "background_indoor"
                         }
                     ],
                     "objects": [
@@ -1016,7 +1041,7 @@
                         },
                         {
                             "type": "set_background_music",
-                            "audio": "outdoor_music"
+                            "audio": "background_outdoor"
                         }
                     ],
                     "objects": [
@@ -1268,7 +1293,7 @@
                     "entry_actions": [
                         {
                             "type": "set_background_music",
-                            "audio": "outdoor_music"
+                            "audio": "background_outdoor"
                         }
                     ],
                     "objects": [
@@ -1400,7 +1425,7 @@
                     "entry_actions": [
                         {
                             "type": "set_background_music",
-                            "audio": "indoor_music"
+                            "audio": "background_indoor"
                         }
                     ],
                     "objects": [
