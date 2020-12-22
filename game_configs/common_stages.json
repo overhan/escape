@@ -8,7 +8,7 @@
             "code": "9241",
             "stage": "bells_solved",
             "hints": [
-                "Du brauchst vier Ziffern für den Türcode. Und es gibt vier Papierknöllchen. In jedem Knöllchen verstecken sich die Hinweise für eine der Ziffern. Und dann gibt es ja noch dieses Klingelschild...",
+                "Du brauchst vier Ziffern für den Türcode. Und es gibt vier Papierknöllchen. In jedem Knöllchen verstecken sich die Hinweise für eine der Ziffern. Und dann gibt es ja noch dieses Klingelschild ...",
                 "Manche Nachnamen auf dem Klingelschild sind mit Worten aus dem Text identisch. Zufall? Wohl kaum. Schau dir an, wo genau sich die Namen auf dem Klingelschild befinden.",
                 "Die Worte/Namen, die du finden musstest, lauten:<br>Zettel 1: Schuster, Frische, Rot, Zeit, Güter<br>Zettel 2: Ehrlich, Höfe, Winkel, Muse, Glück, Klar<br>Zettel 3: Parat, Hauch, Kurz, Kühn, Großer<br>Zettel 4: Dreier, Richter, Henker<br>Verbindest du sie jeweils in der angegebenen Reihenfolge auf dem Klingelschild, dann ergeben sich folgende Zahlen: 9, 2, 4 und 1. Und damit hast du den Türcode! Und nun: hereinspaziert!"
             ]
@@ -18,7 +18,7 @@
             "stage": "colors_solved",
             "hints": [
                 "Hast du schon die Klappe geöffnet?",
-                "Ist es nicht seltsam, dass manche Steine bunt angemalt sind? Und die Farben finden sich in dem Kasten wieder...",
+                "Ist es nicht seltsam, dass manche Steine bunt angemalt sind? Und die Farben finden sich in dem Kasten wieder ...",
                 "Es sind 5 rote Steine, 4 blaue, 2 gelbe und 3 grüne. Kombiniert mit der angezeigten Reihenfolge in dem Kasten ergibt sich der Code 5423."
             ]
         },
@@ -79,7 +79,7 @@
             "stage": "open_room_solved",
             "hints": [
                 "Wie du ja weißt (und auch sehen kannst) waren die anderen beiden schon vor dir da.",
-                "<i>Das</i> Türschloss ist offen! „Das“ hat übrigens auch 3 Buchstaben“...",
+                "<i>Das</i> Türschloss ist offen! „Das“ hat übrigens auch 3 Buchstaben ...",
                 "Das Rätsel kann man ganz einfach mit „Ja“ beantworten, denn „was“ hat 3 Buchstaben, „manchmal“ 8 und „niemals“ 7. Genau, wie es an den Türen steht. Zähle ruhig nach. Aber hast du gesehen, dass deine Mitbewerber die Tür offengelassen haben? Du kannst also auch ganz einfach „Enter“ klicken und hindurchgehen."
             ]
         },
@@ -217,7 +217,7 @@
                                 "value": true
                             },
                             "type": "show_text",
-                            "text": "Du hast Glück, dass du die Schuhe anhast! Die Treppe ist elektronisch gesichert. Barfuß hätte es dir die Füße verkohlt. Unten geht’s weiter. Da geht der Spaß dann erst richtig los ..!"
+                            "text": "Du hast Glück, dass du die Schuhe anhast! Die Treppe ist elektronisch gesichert. Barfuß hätte es dir die Füße verkohlt. Unten geht’s weiter. Da geht der Spaß dann erst richtig los!"
                         }
                     ],
                     "objects": [
@@ -1027,7 +1027,7 @@
             "load_actions": [
                 {
                     "type": "show_text",
-                    "text": "Gut, gut. Und jetzt schnell weiter! Der Plan zeigt dir, dass du als nächstes in den Innenhof musst. Vielleicht triffst du da ja schon auf die anderen..."
+                    "text": "Gut, gut. Und jetzt schnell weiter! Der Plan zeigt dir, dass du als nächstes in den Innenhof musst. Vielleicht triffst du da ja schon auf die anderen ..."
                 }
             ],
             "scenes": [
@@ -1169,7 +1169,7 @@
                                     "not": true
                                 },
                                 "type": "show_text",
-                                "text": "Sorry, aber deine Finger sind zu dick. Das ist nicht dein Schlüssel ..!"
+                                "text": "Sorry, aber deine Finger sind zu dick. Das ist nicht dein Schlüssel ..."
                             },
                             {
                                 "guard": {
@@ -1242,7 +1242,7 @@
                                     "not": true
                                 },
                                 "type": "show_text",
-                                "text": "Sorry, aber du bist nicht stark genug, um den Stein anzuheben. Das ist nicht dein Schlüssel ..!"
+                                "text": "Sorry, aber du bist nicht stark genug, um den Stein anzuheben. Das ist nicht dein Schlüssel ..."
                             },
                             {
                                 "guard": {
@@ -1374,7 +1374,7 @@
                                     "not": true
                                 },
                                 "type": "show_text",
-                                "text": "Sorry, aber du bist zu klein um da dranzukommen. Das ist nicht dein Schlüssel ..!"
+                                "text": "Sorry, aber du bist zu klein um da dranzukommen. Das ist nicht dein Schlüssel ..."
                             },
                             {
                                 "guard": {
@@ -1712,7 +1712,7 @@
             "load_actions": [
                 {
                     "type": "show_text",
-                    "text": "Respekt! Das war gar nicht so einfach. Jetzt schnell weiter, wenn du die anderen noch erwischen willst..."
+                    "text": "Respekt! Das war gar nicht so einfach. Jetzt schnell weiter, wenn du die anderen noch erwischen willst ..."
                 }
             ],
             "scenes": [
