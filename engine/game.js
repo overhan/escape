@@ -294,7 +294,7 @@ function process_code(phaser_scene, puzzle, code) {
         }
     }
 
-    xhttp.open("GET", "/api/v1/enter_code?puzzle=" + puzzle + "&code=" + code, true);
+    xhttp.open("GET", "/api/v1/enter_code?puzzle=" + puzzle + "&code=" + encodeURIComponent(code), true);
     xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
     xhttp.send();
 }
