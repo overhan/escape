@@ -777,6 +777,12 @@
                 {
                     "id": "map_room_door_dark",
                     "background": "map_room_door_dark.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Ganz schön dunkel hier."
+                        }
+                    ],
                     "objects": [
                         {
                             "id": "map_room_door_light_switch",

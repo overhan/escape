@@ -560,10 +560,10 @@
                         },
                         {
                             "id": "alex_death_room_valves",
-                            "x": 0.2909,
-                            "y": 0.4467,
-                            "width": 0.5247,
-                            "height": 0.8613
+                            "x": 0.2357,
+                            "y": 0.3852,
+                            "width": 0.4204,
+                            "height": 0.6918
                         }
                     ],
                     "interactive": {
@@ -612,10 +612,10 @@
                     "objects": [
                         {
                             "id": "alex_death_valves_box",
-                            "x": 0.0637,
-                            "y": 0.1320,
-                            "width": 0.1124,
-                            "height": 0.2533
+                            "x": 0.0960,
+                            "y": 0.2666,
+                            "width": 0.1019,
+                            "height": 0.1677
                         }
                     ],
                     "interactive": {
