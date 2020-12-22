@@ -63,8 +63,8 @@
             "stage": "emma_solved_private_room",
             "hints": [
                 "Hast du die Tonspur schon entdeckt?",
-                "Der Satz ist gleich. Aber die Betonung ändert sich. Der Satz besteht aus 5 Worten, das Lösungswort aus 5 Buchstaben.",
-                "Beim ersten Mal wird das 1. Wort betont. Beim zweiten Mal das 5. Wort. Beim dritten Mal das 4. Wort, beim vierten Mal das 2. Wort und beim fünften Mal das 3. Wort. Gezählt wird immer der Anfangsbuchstabe der betonten Worte. Der Code lautet also: ESMDF."
+                "Der Satz ist gleich. Aber die Betonung ändert sich. Der Satz besteht aus 5 Wörtern, das Lösungswort aus 5 Buchstaben.",
+                "Beim ersten Mal wird das 1. Wort betont. Beim zweiten Mal das 5. Wort. Beim dritten Mal das 4. Wort, beim vierten Mal das 2. Wort und beim fünften Mal das 3. Wort. Gezählt wird immer der Anfangsbuchstabe der betonten Wörter. Der Code lautet also: ESMDF."
             ]
         }
     },
