@@ -9,8 +9,8 @@
             "stage": "bells_solved",
             "hints": [
                 "Du brauchst vier Ziffern für den Türcode. Und es gibt vier Papierknöllchen. In jedem Knöllchen verstecken sich die Hinweise für eine der Ziffern. Und dann gibt es ja noch dieses Klingelschild ...",
-                "Manche Nachnamen auf dem Klingelschild sind mit Worten aus dem Text identisch. Zufall? Wohl kaum. Schau dir an, wo genau sich die Namen auf dem Klingelschild befinden.",
-                "Die Worte/Namen, die du finden musstest, lauten:<br>Zettel 1: Schuster, Frische, Rot, Zeit, Güter<br>Zettel 2: Ehrlich, Höfe, Winkel, Muse, Glück, Klar<br>Zettel 3: Parat, Hauch, Kurz, Kühn, Großer<br>Zettel 4: Dreier, Richter, Henker<br>Verbindest du sie jeweils in der angegebenen Reihenfolge auf dem Klingelschild, dann ergeben sich folgende Zahlen: 9, 2, 4 und 1. Und damit hast du den Türcode! Und nun: hereinspaziert!"
+                "Manche Nachnamen auf dem Klingelschild sind mit Wörtern aus dem Text identisch. Zufall? Wohl kaum. Schau dir an, wo genau sich die Namen auf dem Klingelschild befinden.",
+                "Die Wörter/Namen, die du finden musstest, lauten:<br>Zettel 1: Schuster, Frische, Rot, Zeit, Güter<br>Zettel 2: Ehrlich, Höfe, Winkel, Muse, Glück, Klar<br>Zettel 3: Parat, Hauch, Kurz, Kühn, Großer<br>Zettel 4: Dreier, Richter, Henker<br>Verbindest du sie jeweils in der angegebenen Reihenfolge auf dem Klingelschild, dann ergeben sich folgende Zahlen: 9, 2, 4 und 1. Und damit hast du den Türcode! Und nun: Hereinspaziert!"
             ]
         },
         "colors": {
@@ -115,7 +115,7 @@
             "stage": "elevator_solved",
             "hints": [
                 "Hast du den Zettel genau angeguckt? Und auch schon den Knopf mit der Glocke gedrückt?",
-                "Du musst den Hinweis, den der Tyrann dir gibt mit dem Zettel kombinieren. Die Sätze sind nicht ohne Grund so angeordnet. Bei der Schriftgröße geht es dabei nicht um Wichtigkeit.",
+                "Du musst den Hinweis, den der Tyrann dir gibt, mit dem Zettel kombinieren. Die Sätze sind nicht ohne Grund so angeordnet.",
                 "Der Tyrann hat es ganz klar betont: Von unten nach oben! Guck dir doch mal die Anfangsbuchstaben der Sätze an. Von unten nach oben. Na? Die ergeben das Wort „sieben“. In Etage 7 geht es also in die Freiheit!"
             ]
         }
@@ -2119,7 +2119,7 @@
                     "first_entry_actions": [
                         {
                             "type": "blocking_text",
-                            "text": "Text: “Soso. Da hast du es also tatsächlich vor allen anderen in den Fahrstuhl geschafft. Aber natürlich wäre es zu leicht, wenn du einfach damit losfahren könntest. Du weißt ja auch noch gar nicht in welche Etage du musst. Aber schau dich um: Auch das lässt sich herausfinden.<br><br>ACHTUNG: Nur eine Nummer bringt dich in die Freiheit, die anderen direkt wieder zurück in eine Gefängniszelle. Du hast nur <u>einen Versuch</u>, den richtigen Code einzugeben!!!",
+                            "text": "Text: “Soso. Da hast du es also tatsächlich vor allen anderen in den Fahrstuhl geschafft. Aber natürlich wäre es zu leicht, wenn du einfach damit losfahren könntest. Du weißt ja auch noch gar nicht, in welche Etage du musst. Aber schau dich um: Auch das lässt sich herausfinden.<br><br>ACHTUNG: Nur eine Nummer bringt dich in die Freiheit, die anderen direkt wieder zurück in eine Gefängniszelle. Du hast nur <u>einen Versuch</u>, den richtigen Code einzugeben!!!",
                             "next": []
                         }
                     ]
