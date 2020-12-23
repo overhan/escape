@@ -68,6 +68,12 @@
     "stages": [
         {
             "id": "alex_start",
+            "audio": {
+                "alex_start": [
+                    "alex_start.mp3",
+                    "alex_start.ogg"
+                ]
+            },
             "load_actions": [
                 {
                     "type": "go_to_scene",
@@ -103,7 +109,12 @@
                         {
                             "type": "play_audio",
                             "audio": "gong"
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "alex_start"
                         }
+
                     ],
                     "objects": [
                         {

@@ -92,6 +92,12 @@
     "stages": [
         {
             "id": "john_start",
+            "audio": {
+                "john_start": [
+                    "john_start.mp3",
+                    "john_start.ogg"
+                ]
+            },
             "load_actions": [
                 {
                     "type": "go_to_scene",
@@ -127,6 +133,10 @@
                         {
                             "type": "play_audio",
                             "audio": "gong"
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "john_start"
                         }
                     ],
                     "objects": [
