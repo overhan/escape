@@ -105,8 +105,8 @@
                         {
                             "type": "background_fade_in",
                             "color": "0x000000",
-                            "delay": 2000,
-                            "duration": 6000
+                            "delay": 0,
+                            "duration": 20000
                         },
                         {
                             "type": "set_background_music",
@@ -500,6 +500,12 @@
         },
         {
             "id": "emma_in_death_room",
+            "audio": {
+                "emma_death": [
+                    "emma_death.mp3",
+                    "emma_death.ogg"
+                ]
+            },
             "load_actions": [
                 {
                     "type": "blocking_text",
@@ -520,6 +526,10 @@
                         {
                             "type": "show_text",
                             "text": "Hallo Emma. Du konntest den Schlüssel leicht unter dem Stein hervorholen, aber dies ist dein persönlicher Todesraum! Dieser Raum wird mit Wasserdampf geheizt und die Temperatur erhöht sich stetig. Wenn du die Rohre nicht schnell genug in der richtigen Reihenfolge zudrehst, wirst du also dampfgegart. Die Zeit läuft! Ich lehne mich mal zurück und schaue auf meinen Monitoren zu. Auch, wie die anderen beiden sich in ihren Räumen schlagen ..."
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "emma_death"
                         }
                     ],
                     "objects": [
@@ -774,6 +784,12 @@
         },
         {
             "id": "private_room",
+            "audio": {
+                "emma_private": [
+                    "emma_private.mp3",
+                    "emma_private.ogg"
+                ]
+            },
             "load_actions": [
                 {
                     "type": "blocking_text",
@@ -794,6 +810,10 @@
                         {
                             "type": "show_text",
                             "text": "Hallo Emma! Willkommen in deinem Zimmer! Nimm dir was zu Essen und was zu Trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Vermisst du deinen Hund? Und was ist eigentlich mit deinem Lover? Da ist man gerade frisch verliebt und wird gleich auf unbestimmte Zeit voneinander getrennt. Es gibt so viele Gründe, um als erstes beim Fahrstuhl anzukommen. Aber so leicht lässt sich die Tür nicht öffnen ..."
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "emma_private"
                         }
                     ],
                     "objects": [
