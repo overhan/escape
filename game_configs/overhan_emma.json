@@ -74,6 +74,12 @@
     "stages": [
         {
             "id": "emma_start",
+            "audio": {
+                "emma_start": [
+                    "emma_start.mp3",
+                    "emma_start.ogg"
+                ]
+            },
             "load_actions": [
                 {
                     "type": "go_to_scene",
@@ -109,6 +115,10 @@
                         {
                             "type": "play_audio",
                             "audio": "gong"
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "emma_start"
                         }
                     ],
                     "objects": [
