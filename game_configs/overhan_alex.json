@@ -99,8 +99,8 @@
                         {
                             "type": "background_fade_in",
                             "color": "0x000000",
-                            "delay": 2000,
-                            "duration": 6000
+                            "delay": 0,
+                            "duration": 20000
                         },
                         {
                             "type": "set_background_music",
@@ -539,6 +539,12 @@
         },
         {
             "id": "alex_in_death_room",
+            "audio": {
+                "alex_death": [
+                    "alex_death.mp3",
+                    "alex_death.ogg"
+                ]
+            },
             "load_actions": [
                 {
                     "type": "blocking_text",
@@ -559,6 +565,10 @@
                         {
                             "type": "show_text",
                             "text": "Hey Alex! Da hast du den Schlüssel elegant aus dem Gitter gefischt, nur um in deinem persönlichen Todesraum zu landen! Von unten füllt sich der Raum langsam mit Wasser. Wenn du das Rätsel nicht schnell genug löst, wirst du jämmerlich ertrinken. Die Zeit läuft! Ich lehne mich mal zurück und schaue auf meinen Monitoren zu. Auch, wie die anderen beiden sich in ihren Räumen schlagen ..."
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "alex_death"
                         }
                     ],
                     "objects": [
@@ -764,6 +774,12 @@
         },
         {
             "id": "private_room",
+            "audio": {
+                "alex_private": [
+                    "alex_private.mp3",
+                    "alex_private.ogg"
+                ]
+            },
             "load_actions": [
                 {
                     "type": "blocking_text",
@@ -784,6 +800,10 @@
                         {
                             "type": "show_text",
                             "text": "Hallo Alex! Willkommen in deinem Zimmer! Nimm dir was zu Essen und was zu Trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Sind das nicht schöne Erinnerungen an dein Leben? Dein Studium? Du hattest so viele Pläne ... Und dann die Musik. Deine Leidenschaft. Was ist ein Leben ohne Musik? Ein guter Grund, um als erstes beim Fahrstuhl anzukommen. Aber so leicht lässt sich die Tür nicht öffnen ..."
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "alex_private"
                         }
                     ],
                     "objects": [
