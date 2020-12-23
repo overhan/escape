@@ -46,6 +46,7 @@ function preload() {
     this.game_state.loaded_stages = {};
     this.game_state.visited_scenes = {};
     this.game_state.actions_after_continue = null;  // Temporary storage of the actions after a blocking message
+    this.game_state.correct_codes = {};
 
     load_general_ui(this);
 }
@@ -261,8 +262,7 @@ function create_loading_indicator(phaser_scene) {
 
 function submit_code(event) {
     event.preventDefault();
-    code = document.getElementById('code_input').value;
-    document.getElementById('code_input').value = '';
+    const code = document.getElementById('code_input').value;
 
     const cur_scene_id = this.game_state.current_scene;
     const current_puzzle = this.scenes[cur_scene_id].puzzle;
@@ -281,10 +281,15 @@ function process_code(phaser_scene, puzzle, code) {
                 show_text(phaser_scene, "Nichts passiert.");
             } else {
                 phaser_scene.sound.play('correct_code');
+                phaser_scene.game_state.correct_codes[puzzle] = code;
+                if (phaser_scene.game_state.current_scene !== null) {
+                    show_code_input(phaser_scene);
+                }
                 load_stage(phaser_scene, new_stage);
             }
         } else if (this.readyState === 4 && this.status === 404) {
             const scene = phaser_scene.scenes[phaser_scene.game_state.current_scene];
+            document.getElementById('code_input').value = '';
             if ('wrong_code_actions' in scene) {
                 process_actions(phaser_scene, scene.wrong_code_actions);
             } else {
@@ -603,7 +608,21 @@ function show_current_interactive_elements(phaser_scene) {
         }
     }
     if ('puzzle' in scene) {
-        phaser_scene.ui['input'].setVisible(true);
+        show_code_input(phaser_scene);
+    }
+}
+
+function show_code_input(phaser_scene) {
+    const scene = phaser_scene.scenes[phaser_scene.game_state.current_scene];
+    const puzzle = scene.puzzle;
+    phaser_scene.ui['input'].setVisible(true);
+    let code_input = document.getElementById('code_input');
+    if (puzzle in phaser_scene.game_state.correct_codes) {
+        code_input.value = phaser_scene.game_state.correct_codes[puzzle];
+        code_input.disabled = true;
+    } else {
+        code_input.value = '';
+        code_input.disabled = false;
     }
 }
 
