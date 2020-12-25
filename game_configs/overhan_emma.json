@@ -788,6 +788,10 @@
                 "emma_private": [
                     "emma_private.mp3",
                     "emma_private.ogg"
+                ],
+                "emma_private_puzzle": [
+                    "emma_private_puzzle.mp3",
+                    "emma_private_puzzle.ogg"
                 ]
             },
             "load_actions": [
@@ -862,6 +866,12 @@
                             "text": "Du kannst dir sicher sein, dass dein Lover dich vermisst."
                         }
                     ],
+                    "entry_actions": [
+                        {
+                            "type": "play_audio",
+                            "audio": "emma_private_puzzle"
+                        }
+                    ],
                     "interactive": {
                         "left": [
                             {
@@ -896,10 +906,10 @@
                     "objects": [
                         {
                             "id": "emma_private_door_door",
-                            "x": 0.5,
-                            "y": 0.5,
-                            "width": 0.8,
-                            "height": 0.8
+                            "x": 0.2149,
+                            "y": 0.5340,
+                            "width": 0.1223,
+                            "height": 0.3912
                         }
                     ],
                     "interactive": {

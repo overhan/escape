@@ -59,7 +59,6 @@ function load_general_ui(phaser_scene) {
     phaser_scene.load.svg('loading', '/game/assets/svg/gear.svg');
     phaser_scene.load.html('message', '/game/assets/html/message.html');
     phaser_scene.load.html('blocking_message', '/game/assets/html/blocking_message.html');
-    phaser_scene.load.audio('correct_code', ['/game/assets/audio/correct_code.mp3', '/game/assets/audio/correct_code.ogg']);
     phaser_scene.load.audio('wrong_code', ['/game/assets/audio/wrong_code.mp3', '/game/assets/audio/wrong_code.ogg']);
 }
 
@@ -280,9 +279,9 @@ function process_code(phaser_scene, puzzle, code) {
             if (new_stage.id in phaser_scene.game_state.loaded_stages) {
                 show_text(phaser_scene, "Nichts passiert.");
             } else {
-                phaser_scene.sound.play('correct_code');
                 phaser_scene.game_state.correct_codes[puzzle] = code;
-                if (phaser_scene.game_state.current_scene !== null) {
+                if (phaser_scene.game_state.current_scene !== null &&
+                    'puzzle' in phaser_scene.scenes[phaser_scene.game_state.current_scene]) {
                     show_code_input(phaser_scene);
                 }
                 load_stage(phaser_scene, new_stage);

@@ -808,25 +808,32 @@
                     ],
                     "objects": [
                         {
-                            "id": "alex_private_room_table",
-                            "x": 0.4449,
-                            "y": 0.3624,
-                            "width": 0.1238,
-                            "height": 0.1333
+                            "id": "alex_private_room_chips",
+                            "x": 0.3142,
+                            "y": 0.6798,
+                            "width": 0.0357,
+                            "height": 0.0604
                         },
                         {
                             "id": "alex_private_room_guitar",
-                            "x": 0.6149,
-                            "y": 0.5876,
-                            "width": 0.1274,
-                            "height": 0.2538
+                            "x": 0.7232,
+                            "y": 0.7017,
+                            "width": 0.1333,
+                            "height": 0.2946
                         },
                         {
                             "id": "alex_private_room_tiger",
-                            "x": 0.2871,
-                            "y": 0.3489,
-                            "width": 0.0527,
-                            "height": 0.0755
+                            "x": 0.6590,
+                            "y": 0.4373,
+                            "width": 0.0357,
+                            "height": 0.0801
+                        },
+                        {
+                            "id": "alex_private_room_poster",
+                            "x": 0.4680,
+                            "y": 0.2085,
+                            "width": 0.0832,
+                            "height": 0.2145
                         }
                     ],
                     "interactive": {
@@ -836,16 +843,22 @@
                                 "scene": "alex_private_door"
                             }
                         ],
-                        "alex_private_room_table": [
+                        "alex_private_room_chips": [
                             {
                                 "type": "go_to_scene",
-                                "scene": "alex_private_table"
+                                "scene": "alex_private_chips"
                             }
                         ],
                         "alex_private_room_tiger": [
                             {
                                 "type": "go_to_scene",
                                 "scene": "alex_private_tiger"
+                            }
+                        ],
+                        "alex_private_room_poster": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_private_poster"
                             }
                         ],
                         "alex_private_room_guitar": [
@@ -857,8 +870,8 @@
                     }
                 },
                 {
-                    "id": "alex_private_table",
-                    "background": "alex_private_table.jpeg",
+                    "id": "alex_private_chips",
+                    "background": "alex_private_chips.jpeg",
                     "first_entry_actions": [
                         {
                             "type": "show_text",
@@ -880,7 +893,25 @@
                     "first_entry_actions": [
                         {
                             "type": "show_text",
-                            "text": "Roarrrr. Wenn du noch länger wegbleibst, hat dein Tiger bald mehr Ahnung von Sprachwissenschaft als du!"
+                            "text": "Roarrr! Mach hinne, Digger!"
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_private_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_private_poster",
+                    "background": "alex_private_poster.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Yeah. Dufte Mucke!"
                         }
                     ],
                     "interactive": {
