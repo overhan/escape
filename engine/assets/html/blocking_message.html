@@ -2,14 +2,19 @@
 
   <select name="fonts" id="fonts" onchange="document.getElementById('blocking_message').style.fontFamily = this.options[this.selectedIndex].text">
     <option></option>
+    <option>sans-serif</option>
     <option>Arial, sans-serif</option>
     <option>Verdana, sans-serif</option>
     <option>Helvetica, sans-serif</option>
     <option>Tahoma, sans-serif</option>
+    <option>serif</option>
     <option>'Times New Roman', serif</option>
     <option>Georgia, serif</option>
     <option>Garamond, serif</option>
+    <option>monospace</option>
     <option>'Courier New', monospace</option>
+    <option>cursive</option>
+    <option>fantasy</option>
   </select>
 
   <div id="blocking_message_box_content" class="message_box_content half_transparent">
