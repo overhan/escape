@@ -77,12 +77,12 @@
             ]
         },
         "john_private_room": {
-            "code": "PBKNH",
+            "code": "PKBNH",
             "stage": "john_solved_private_room",
             "hints": [
                 "Hast du die Tonspur schon entdeckt?",
                 "Es wiederholen sich immer dieselben fünf Wörter. Lausche ihnen gut.",
-                "Für den Code musst du die jeweiligen Anfangsbuchstaben der Wörter aneinanderreihen. Daraus ergibt sich das Codewort PBKNH."
+                "Für den Code musst du die jeweiligen Anfangsbuchstaben der Wörter aneinanderreihen. Daraus ergibt sich das Codewort PKBNH."
             ]
         }
     },
@@ -696,10 +696,10 @@
                     "objects": [
                         {
                             "id": "john_death_door_door",
-                            "x": 0.2480,
-                            "y": 0.4653,
-                            "width": 0.2497,
-                            "height": 0.9184
+                            "x": 0.2446,
+                            "y": 0.4313,
+                            "width": 0.2310,
+                            "height": 0.8233
                         }
                     ],
                     "interactive": {
@@ -870,6 +870,10 @@
                 "john_private": [
                     "john_private.mp3",
                     "john_private.ogg"
+                ],
+                "john_private_puzzle": [
+                    "john_private_puzzle.mp3",
+                    "john_private_puzzle.ogg"
                 ]
             },
             "load_actions": [
@@ -932,6 +936,10 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "john_private_wall"
+                            },
+                            {
+                                "type": "play_audio",
+                                "audio": "john_private_puzzle"
                             }
                         ],
                         "john_private_room_wine": [
@@ -1036,10 +1044,10 @@
                     "objects": [
                         {
                             "id": "john_private_door_door",
-                            "x": 0.5,
-                            "y": 0.5,
-                            "width": 0.8,
-                            "height": 0.8
+                            "x": 0.4701,
+                            "y": 0.4577,
+                            "width": 0.1690,
+                            "height": 0.4562
                         }
                     ],
                     "interactive": {
