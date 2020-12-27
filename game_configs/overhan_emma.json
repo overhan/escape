@@ -792,6 +792,10 @@
                 "emma_private_puzzle": [
                     "emma_private_puzzle.mp3",
                     "emma_private_puzzle.ogg"
+                ],
+                "background_emma_private": [
+                    "background_emma_private.mp3",
+                    "background_emma_private.ogg"
                 ]
             },
             "load_actions": [
@@ -818,6 +822,10 @@
                         {
                             "type": "play_audio",
                             "audio": "emma_private"
+                        },
+                        {
+                            "type": "set_background_music",
+                            "audio": "background_emma_private"
                         }
                     ],
                     "objects": [
