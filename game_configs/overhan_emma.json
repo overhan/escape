@@ -825,7 +825,10 @@
                         },
                         {
                             "type": "set_background_music",
-                            "audio": "background_emma_private"
+                            "audio": "background_emma_private",
+                            "audio_config": {
+                                "volume": 0.5
+                            }
                         }
                     ],
                     "objects": [

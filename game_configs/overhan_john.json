@@ -874,6 +874,10 @@
                 "john_private_puzzle": [
                     "john_private_puzzle.mp3",
                     "john_private_puzzle.ogg"
+                ],
+                "background_john_private": [
+                    "background_john_private.mp3",
+                    "background_john_private.ogg"
                 ]
             },
             "load_actions": [
@@ -900,36 +904,43 @@
                         {
                             "type": "play_audio",
                             "audio": "john_private"
+                        },
+                        {
+                            "type": "set_background_music",
+                            "audio": "background_john_private",
+                            "audio_config": {
+                                "volume": 0.25
+                            }
                         }
                     ],
                     "objects": [
                         {
                             "id": "john_private_room_wall",
-                            "x": 0.6866,
-                            "y": 0.2387,
-                            "width": 0.1452,
-                            "height": 0.2024
+                            "x": 0.6344,
+                            "y": 0.3134,
+                            "width": 0.1240,
+                            "height": 0.1737
                         },
                         {
                             "id": "john_private_room_wine",
-                            "x": 0.2242,
-                            "y": 0.7636,
-                            "width": 0.0968,
-                            "height": 0.1405
+                            "x": 0.2217,
+                            "y": 0.7810,
+                            "width": 0.0883,
+                            "height": 0.1148
                         },
                         {
                             "id": "john_private_room_fruit",
-                            "x": 0.8607,
-                            "y": 0.4441,
-                            "width": 0.0603,
-                            "height": 0.0665
+                            "x": 0.7873,
+                            "y": 0.4909,
+                            "width": 0.0611,
+                            "height": 0.0634
                         },
                         {
                             "id": "john_private_room_toy",
-                            "x": 0.4909,
-                            "y": 0.9411,
-                            "width": 0.0594,
-                            "height": 0.0967
+                            "x": 0.4612,
+                            "y": 0.9373,
+                            "width": 0.0527,
+                            "height": 0.0861
                         }
                     ],
                     "interactive": {
