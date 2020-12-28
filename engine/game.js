@@ -551,10 +551,10 @@ function process_action(phaser_scene, action) {
         process_code(phaser_scene, action.puzzle, action.code);
     }
     else if (action.type === 'set_background_music') {
-        set_background_music(phaser_scene, action.audio);
+        set_background_music(phaser_scene, action.audio, action.audio_config);
     }
     else if (action.type === 'play_audio') {
-        play_audio(phaser_scene, action.audio);
+        play_audio(phaser_scene, action.audio, action.audio_config);
     }
 }
 
@@ -655,19 +655,31 @@ function background_fade_in(phaser_scene, fade_action) {
     });
 }
 
-function set_background_music(phaser_scene, audio_key) {
+function set_background_music(phaser_scene, audio_key, audio_config) {
     const current_music = phaser_scene.game_state.background_music;
+
     if (current_music !== audio_key) {
         if (current_music !== null) {
             phaser_scene.audio[phaser_scene.game_state.background_music].stop();
         }
         phaser_scene.game_state.background_music = audio_key;
-        phaser_scene.audio[audio_key].play({ loop: true });
+        phaser_scene.audio[audio_key].play(merge_configs({ loop: true }, audio_config));
     }
 }
 
-function play_audio(phaser_scene, audio_key) {
-    phaser_scene.audio[audio_key].play();
+function play_audio(phaser_scene, audio_key, audio_config) {
+    phaser_scene.audio[audio_key].play(audio_config);
+}
+
+function merge_configs(default_config, config) {
+    var merged = {};
+    for (let property in default_config) {
+        merged[property] = default_config[property];
+    }
+    for (let property in config) {
+        merged[property] = config[property];
+    }
+    return merged;
 }
 
 function check_active_interaction(phaser_scene, interactions) {
