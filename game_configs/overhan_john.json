@@ -923,6 +923,13 @@
                             "y": 0.4441,
                             "width": 0.0603,
                             "height": 0.0665
+                        },
+                        {
+                            "id": "john_private_room_toy",
+                            "x": 0.4909,
+                            "y": 0.9411,
+                            "width": 0.0594,
+                            "height": 0.0967
                         }
                     ],
                     "interactive": {
@@ -936,10 +943,6 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "john_private_wall"
-                            },
-                            {
-                                "type": "play_audio",
-                                "audio": "john_private_puzzle"
                             }
                         ],
                         "john_private_room_wine": [
@@ -952,6 +955,12 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "john_private_fruit"
+                            }
+                        ],
+                        "john_private_room_toy": [
+                            {
+                                "type": "play_audio",
+                                "audio": "john_private_puzzle"
                             }
                         ]
                     }
