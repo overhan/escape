@@ -97,27 +97,82 @@
         },
         "SERVICE_TO_ELEVATOR2": {
             "code": "SERVICE_TO_ELEVATOR2",
+            "ending": "Wrong Elevator",
             "stage": "game_over"
         },
         "SERVICE_TO_ELEVATOR3": {
             "code": "SERVICE_TO_ELEVATOR3",
+            "ending": "Wrong Elevator",
             "stage": "game_over"
         },
-        "SERVICE_WRONG_FLOOR": {
-            "code": "SERVICE_WRONG_FLOOR",
+        "SERVICE_ELEVATOR_FLOOR_1": {
+            "code": "SERVICE_ELEVATOR_FLOOR_1",
+            "ending": "Wrong Floor",
             "stage": "game_over"
         },
-        "elevator": {
-            "code": "7",
-            "alternative_codes": [
-                "sieben"
-            ],
-            "stage": "elevator_solved",
-            "hints": [
-                "Hast du den Zettel genau angeguckt? Und auch schon den Knopf mit der Glocke gedrückt?",
-                "Du musst den Hinweis, den der Tyrann dir gibt, mit dem Zettel kombinieren. Die Sätze sind nicht ohne Grund so angeordnet.",
-                "Der Tyrann hat es ganz klar betont: Von unten nach oben! Guck dir doch mal die Anfangsbuchstaben der Sätze an. Von unten nach oben. Na? Die ergeben das Wort „sieben“. In Etage 7 geht es also in die Freiheit!"
-            ]
+        "SERVICE_ELEVATOR_FLOOR_2": {
+            "code": "SERVICE_ELEVATOR_FLOOR_2",
+            "ending": "Wrong Floor",
+            "stage": "game_over"
+        },
+        "SERVICE_ELEVATOR_FLOOR_3": {
+            "code": "SERVICE_ELEVATOR_FLOOR_3",
+            "ending": "Wrong Floor",
+            "stage": "game_over"
+        },
+        "SERVICE_ELEVATOR_FLOOR_4": {
+            "code": "SERVICE_ELEVATOR_FLOOR_4",
+            "ending": "Wrong Floor",
+            "stage": "game_over"
+        },
+        "SERVICE_ELEVATOR_FLOOR_5": {
+            "code": "SERVICE_ELEVATOR_FLOOR_5",
+            "ending": "Wrong Floor",
+            "stage": "game_over"
+        },
+        "SERVICE_ELEVATOR_FLOOR_6": {
+            "code": "SERVICE_ELEVATOR_FLOOR_6",
+            "ending": "Wrong Floor",
+            "stage": "game_over"
+        },
+        "SERVICE_ELEVATOR_FLOOR_7": {
+            "code": "SERVICE_ELEVATOR_FLOOR_7",
+            "stage": "elevator_solved"
+        },
+        "SERVICE_ELEVATOR_FLOOR_8": {
+            "code": "SERVICE_ELEVATOR_FLOOR_8",
+            "ending": "Wrong Floor",
+            "stage": "game_over"
+        },
+        "SERVICE_ELEVATOR_FLOOR_9": {
+            "code": "SERVICE_ELEVATOR_FLOOR_9",
+            "ending": "Wrong Floor",
+            "stage": "game_over"
+        },
+        "SERVICE_ELEVATOR_FLOOR_10": {
+            "code": "SERVICE_ELEVATOR_FLOOR_10",
+            "ending": "Wrong Floor",
+            "stage": "game_over"
+        },
+        "SERVICE_ELEVATOR_FLOOR_11": {
+            "code": "SERVICE_ELEVATOR_FLOOR_11",
+            "ending": "Wrong Floor",
+            "stage": "game_over"
+        },
+        "SERVICE_ELEVATOR_FLOOR_12": {
+            "code": "SERVICE_ELEVATOR_FLOOR_12",
+            "ending": "Wrong Floor",
+            "stage": "game_over"
+        },
+        "SERVICE_ELEVATOR_FLOOR_13": {
+            "code": "SERVICE_ELEVATOR_FLOOR_13",
+            "ending": "Wrong Floor",
+            "stage": "game_over"
+        },
+        "SERVICE_ELEVATOR_FLOOR_14": {
+            "code": "SERVICE_ELEVATOR_FLOOR_14",
+            "ending": "Wrong Floor",
+            "stage": "game_over"
         }
     },
     "stages": [
@@ -2111,10 +2166,14 @@
             "load_actions": [
                 {
                     "type": "go_to_scene",
-                    "scene": "elevator"
+                    "scene": "elevator_closed"
                 }
             ],
             "audio": {
+                "elevator_help": [
+                    "elevator_help.mp3",
+                    "elevator_help.ogg"
+                ],
                 "background_elevator": [
                     "background_elevator.mp3",
                     "background_elevator.ogg"
@@ -2122,48 +2181,399 @@
             },
             "scenes": [
                 {
-                    "id": "elevator",
-                    "background": "elevator.jpeg",
-                    "puzzle": "elevator",
-                    "wrong_code_actions": [
-                        {
-                            "type": "enter_code",
-                            "puzzle": "SERVICE_WRONG_FLOOR",
-                            "code": "SERVICE_WRONG_FLOOR"
-                        }
-                    ],
+                    "id": "elevator_closed",
+                    "background": "elevator_closed.jpeg",
                     "first_entry_actions": [
                         {
                             "type": "blocking_text",
-                            "text": "Soso. Da hast du es also tatsächlich vor allen anderen in den Fahrstuhl geschafft. Aber natürlich wäre es zu leicht, wenn du einfach damit losfahren könntest. Du weißt ja auch noch gar nicht, in welche Etage du musst. Aber schau dich um: Auch das lässt sich herausfinden.<br><br>ACHTUNG: Nur eine Nummer bringt dich in die Freiheit, die anderen direkt wieder zurück in eine Gefängniszelle. Du hast nur <b>einen Versuch</b>, den richtigen Code einzugeben!!!",
+                            "text": "Soso. Da hast du es also tatsächlich vor allen anderen in den Fahrstuhl geschafft. Aber natürlich wäre es zu leicht, wenn du einfach damit losfahren könntest. Du weißt ja auch noch gar nicht, in welche Etage du musst. Aber schau dich um: Auch das lässt sich herausfinden.<br><br>ACHTUNG: Nur eine Nummer bringt dich in die Freiheit, die anderen direkt wieder zurück in eine Gefängniszelle. Du hast nur <b>einen Versuch</b>, die richtige Etage auszuwählen!!!",
                             "next": []
                         },
                         {
                             "type": "set_background_music",
                             "audio": "background_elevator"
                         }
-                    ]
-                }
-            ]
-        },
-        {
-            "id": "elevator_solved",
-            "load_actions": [
-                {
-                    "type": "go_to_scene",
-                    "scene": "win"
-                }
-            ],
-            "scenes": [
-                {
-                    "id": "win",
-                    "background": "",
-                    "first_entry_actions": [
+                    ],
+                    "objects": [
                         {
-                            "type": "show_text",
-                            "text": "TODO Winning scenes"
+                            "id": "elevator_note",
+                            "x": 0.3508,
+                            "y": 0.1314,
+                            "width": 0.1053,
+                            "height": 0.2145
+                        },
+                        {
+                            "id": "elevator_paper",
+                            "x": 0.5113,
+                            "y": 0.5461,
+                            "width": 0.1053,
+                            "height": 0.2915
+                        },
+                        {
+                            "id": "elevator_bell",
+                            "x": 0.3113,
+                            "y": 0.7523,
+                            "width": 0.0229,
+                            "height": 0.0423
+                        },
+                        {
+                            "id": "elevator_floor1",
+                            "x": 0.3924,
+                            "y": 0.7530,
+                            "width": 0.0221,
+                            "height": 0.0378
+                        },
+                        {
+                            "id": "elevator_floor2",
+                            "x": 0.3113,
+                            "y": 0.7002,
+                            "width": 0.0229,
+                            "height": 0.0408
+                        },
+                        {
+                            "id": "elevator_floor3",
+                            "x": 0.3924,
+                            "y": 0.7017,
+                            "width": 0.0238,
+                            "height": 0.0408
+                        },
+                        {
+                            "id": "elevator_floor4",
+                            "x": 0.3108,
+                            "y": 0.6480,
+                            "width": 0.0221,
+                            "height": 0.0393
+                        },
+                        {
+                            "id": "elevator_floor5",
+                            "x": 0.3924,
+                            "y": 0.6488,
+                            "width": 0.0238,
+                            "height": 0.0408
+                        },
+                        {
+                            "id": "elevator_floor6",
+                            "x": 0.3104,
+                            "y": 0.5944,
+                            "width": 0.0229,
+                            "height": 0.0408
+                        },
+                        {
+                            "id": "elevator_floor7",
+                            "x": 0.3924,
+                            "y": 0.5959,
+                            "width": 0.0221,
+                            "height": 0.0378
+                        },
+                        {
+                            "id": "elevator_floor8",
+                            "x": 0.3104,
+                            "y": 0.5423,
+                            "width": 0.0246,
+                            "height": 0.0393
+                        },
+                        {
+                            "id": "elevator_floor9",
+                            "x": 0.3919,
+                            "y": 0.5431,
+                            "width": 0.0229,
+                            "height": 0.0408
+                        },
+                        {
+                            "id": "elevator_floor10",
+                            "x": 0.3104,
+                            "y": 0.4894,
+                            "width": 0.0229,
+                            "height": 0.0393
+                        },
+                        {
+                            "id": "elevator_floor11",
+                            "x": 0.3919,
+                            "y": 0.4902,
+                            "width": 0.0229,
+                            "height": 0.0408
+                        },
+                        {
+                            "id": "elevator_floor12",
+                            "x": 0.3104,
+                            "y": 0.4373,
+                            "width": 0.0229,
+                            "height": 0.0408
+                        },
+                        {
+                            "id": "elevator_floor13",
+                            "x": 0.3919,
+                            "y": 0.4373,
+                            "width": 0.0246,
+                            "height": 0.0408
+                        },
+                        {
+                            "id": "elevator_floor14",
+                            "x": 0.3100,
+                            "y": 0.3844,
+                            "width": 0.0238,
+                            "height": 0.0408
                         }
-                    ]
+                    ],
+                    "interactive": {
+                        "elevator_paper": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "elevator_open"
+                            }
+                        ],
+                        "elevator_note": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "elevator_note"
+                            }
+                        ],
+                        "elevator_bell": [
+                            {
+                                "type": "play_audio",
+                                "audio": "elevator_help"
+                            }
+                        ],
+                        "elevator_floor1": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_1",
+                                "code": "SERVICE_ELEVATOR_FLOOR_1"
+                            }
+                        ],
+                        "elevator_floor2": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_2",
+                                "code": "SERVICE_ELEVATOR_FLOOR_2"
+                            }
+                        ],
+                        "elevator_floor3": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_3",
+                                "code": "SERVICE_ELEVATOR_FLOOR_3"
+                            }
+                        ],
+                        "elevator_floor4": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_4",
+                                "code": "SERVICE_ELEVATOR_FLOOR_4"
+                            }
+                        ],
+                        "elevator_floor5": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_5",
+                                "code": "SERVICE_ELEVATOR_FLOOR_5"
+                            }
+                        ],
+                        "elevator_floor6": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_6",
+                                "code": "SERVICE_ELEVATOR_FLOOR_6"
+                            }
+                        ],
+                        "elevator_floor7": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_7",
+                                "code": "SERVICE_ELEVATOR_FLOOR_7"
+                            }
+                        ],
+                        "elevator_floor8": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_8",
+                                "code": "SERVICE_ELEVATOR_FLOOR_8"
+                            }
+                        ],
+                        "elevator_floor9": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_9",
+                                "code": "SERVICE_ELEVATOR_FLOOR_9"
+                            }
+                        ],
+                        "elevator_floor10": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_10",
+                                "code": "SERVICE_ELEVATOR_FLOOR_10"
+                            }
+                        ],
+                        "elevator_floor11": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_11",
+                                "code": "SERVICE_ELEVATOR_FLOOR_11"
+                            }
+                        ],
+                        "elevator_floor12": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_12",
+                                "code": "SERVICE_ELEVATOR_FLOOR_12"
+                            }
+                        ],
+                        "elevator_floor13": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_13",
+                                "code": "SERVICE_ELEVATOR_FLOOR_13"
+                            }
+                        ],
+                        "elevator_floor14": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_14",
+                                "code": "SERVICE_ELEVATOR_FLOOR_14"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "elevator_open",
+                    "background": "elevator_open.jpeg",
+                    "interactive": {
+                        "elevator_note": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "elevator_note"
+                            }
+                        ],
+                        "elevator_bell": [
+                            {
+                                "type": "play_audio",
+                                "audio": "elevator_help"
+                            }
+                        ],
+                        "elevator_floor1": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_1",
+                                "code": "SERVICE_ELEVATOR_FLOOR_1"
+                            }
+                        ],
+                        "elevator_floor2": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_2",
+                                "code": "SERVICE_ELEVATOR_FLOOR_2"
+                            }
+                        ],
+                        "elevator_floor3": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_3",
+                                "code": "SERVICE_ELEVATOR_FLOOR_3"
+                            }
+                        ],
+                        "elevator_floor4": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_4",
+                                "code": "SERVICE_ELEVATOR_FLOOR_4"
+                            }
+                        ],
+                        "elevator_floor5": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_5",
+                                "code": "SERVICE_ELEVATOR_FLOOR_5"
+                            }
+                        ],
+                        "elevator_floor6": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_6",
+                                "code": "SERVICE_ELEVATOR_FLOOR_6"
+                            }
+                        ],
+                        "elevator_floor7": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_7",
+                                "code": "SERVICE_ELEVATOR_FLOOR_7"
+                            }
+                        ],
+                        "elevator_floor8": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_8",
+                                "code": "SERVICE_ELEVATOR_FLOOR_8"
+                            }
+                        ],
+                        "elevator_floor9": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_9",
+                                "code": "SERVICE_ELEVATOR_FLOOR_9"
+                            }
+                        ],
+                        "elevator_floor10": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_10",
+                                "code": "SERVICE_ELEVATOR_FLOOR_10"
+                            }
+                        ],
+                        "elevator_floor11": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_11",
+                                "code": "SERVICE_ELEVATOR_FLOOR_11"
+                            }
+                        ],
+                        "elevator_floor12": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_12",
+                                "code": "SERVICE_ELEVATOR_FLOOR_12"
+                            }
+                        ],
+                        "elevator_floor13": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_13",
+                                "code": "SERVICE_ELEVATOR_FLOOR_13"
+                            }
+                        ],
+                        "elevator_floor14": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_ELEVATOR_FLOOR_14",
+                                "code": "SERVICE_ELEVATOR_FLOOR_14"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "elevator_note",
+                    "background": "elevator_note.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "elevator_open",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "elevator_closed"
+                            },
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "elevator_open"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "elevator_open"
+                            }
+                        ]
+                    }
                 }
             ]
         },
@@ -2171,20 +2581,120 @@
             "id": "game_over",
             "load_actions": [
                 {
+                    "guard": {
+                        "type": "scene_visited",
+                        "scene": "elevators"
+                    },
+                    "type": "grouped_actions",
+                    "next": [
+                        {
+                            "type": "hide_interactive_elements"
+                        },
+                        {
+                            "guard": {
+                                "type": "scene_visited",
+                                "scene": "elevator_closed"
+                            },
+                            "type": "stop_audio",
+                            "audio": "elevator_help"
+                        },
+                        {
+                            "type": "background_fade_out",
+                            "color": "0x000000",
+                            "delay": 0,
+                            "duration": 5000
+                        },
+                        {
+                            "type": "delayed_actions",
+                            "delay": 5000,
+                            "next": [
+                                {
+                                    "type": "go_to_scene",
+                                    "scene": "SERVICE_before_game_over"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "guard": {
+                        "type": "scene_visited",
+                        "scene": "elevators",
+                        "not": true
+                    },
                     "type": "go_to_scene",
-                    "scene": "lose"
+                    "scene": "SERVICE_before_game_over"
                 }
             ],
             "scenes": [
                 {
-                    "id": "lose",
-                    "background": "",
+                    "id": "SERVICE_before_game_over",
+                    "background": "black_pixel.png",
                     "first_entry_actions": [
                         {
-                            "type": "show_text",
-                            "text": "TODO Losing scenes"
+                            "guard": {
+                                "type": "variable",
+                                "variable": "character",
+                                "value": "alex"
+                            },
+                            "type": "go_to_scene",
+                            "scene": "game_over_alex"
+                        },
+                        {
+                            "guard": {
+                                "type": "variable",
+                                "variable": "character",
+                                "value": "john"
+                            },
+                            "type": "go_to_scene",
+                            "scene": "game_over_john"
+                        },
+                        {
+                            "guard": {
+                                "type": "variable",
+                                "variable": "character",
+                                "value": "emma"
+                            },
+                            "type": "go_to_scene",
+                            "scene": "game_over_emma"
+                        },
+                        {
+                            "type": "blocking_text",
+                            "text": "Wie ärgerlich! So knapp vorm Ziel noch gescheitert. Du hattest eine faire Chance. Jetzt wirst du den Rest deines Lebens in dieser Zelle verbringen müssen. Oder wer weiß, vielleicht bekommst du ja irgendwann einen zweiten Versuch ...",
+                            "next": [
+                                {
+                                    "type": "redirect",
+                                    "url": "/"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "background_fade_in",
+                            "color": "0x000000",
+                            "delay": 2000,
+                            "duration": 10000
+                        },
+                        {
+                            "type": "set_background_music",
+                            "audio": "background_indoor"
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "gong"
                         }
                     ]
+                },
+                {
+                    "id": "game_over_alex",
+                    "background": "alex_cell.jpeg"
+                },
+                {
+                    "id": "game_over_john",
+                    "background": "john_cell.jpeg"
+                },
+                {
+                    "id": "game_over_emma",
+                    "background": "emma_cell.jpeg"
                 }
             ]
         }
