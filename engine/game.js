@@ -45,7 +45,7 @@ function preload() {
     this.game_state.variables = {};
     this.game_state.loaded_stages = {};
     this.game_state.visited_scenes = {};
-    this.game_state.actions_after_continue = null;  // Temporary storage of the actions after a blocking message
+    this.game_state.next_actions = null;  // Temporary storage of the actions after a blocking message or delay
     this.game_state.correct_codes = {};
 
     load_general_ui(this);
@@ -228,14 +228,18 @@ function show_blocking_text(phaser_scene, message, next_actions) {
 
     hide_current_interactive_elements(phaser_scene);
 
-    phaser_scene.game_state.actions_after_continue = next_actions;
+    phaser_scene.game_state.next_actions = next_actions;
 }
 
 function continue_button_pressed(phaser_scene) {
     phaser_scene.ui['blocking_message'].setVisible(false);
     show_current_interactive_elements(phaser_scene);
-    const next_actions = phaser_scene.game_state.actions_after_continue;
-    phaser_scene.game_state.actions_after_continue = null;
+    process_next_actions(phaser_scene);
+}
+
+function process_next_actions(phaser_scene) {
+    const next_actions = phaser_scene.game_state.next_actions;
+    phaser_scene.game_state.next_actions = null;
     process_actions(phaser_scene, next_actions);
 }
 
@@ -547,6 +551,9 @@ function process_action(phaser_scene, action) {
     else if (action.type === 'background_fade_in') {
         background_fade_in(phaser_scene, action);
     }
+    else if (action.type === 'background_fade_out') {
+        background_fade_out(phaser_scene, action);
+    }
     else if (action.type === 'enter_code') {
         process_code(phaser_scene, action.puzzle, action.code);
     }
@@ -556,6 +563,26 @@ function process_action(phaser_scene, action) {
     else if (action.type === 'play_audio') {
         play_audio(phaser_scene, action.audio, action.audio_config);
     }
+    else if (action.type === 'stop_audio') {
+        stop_audio(phaser_scene, action.audio);
+    }
+    else if (action.type === 'hide_interactive_elements') {
+        hide_current_interactive_elements(phaser_scene);
+    }
+    else if (action.type === 'delayed_actions') {
+        delayed_actions(phaser_scene, action.delay, action.next);
+    }
+    else if (action.type === 'grouped_actions') {
+        process_actions(phaser_scene, action.next);
+    }
+    else if (action.type === 'redirect') {
+        window.location.replace(action.url);
+    }
+}
+
+function delayed_actions(phaser_scene, delay, next_actions) {
+    phaser_scene.game_state.next_actions = next_actions;
+    setTimeout(process_next_actions, delay, phaser_scene);
 }
 
 function change_scene(phaser_scene, new_scene_id) {
@@ -646,10 +673,21 @@ function background_fade_in(phaser_scene, fade_action) {
     const fade_rect = phaser_scene.ui['fade_rectangle'];
     fade_rect.setFillStyle(fade_action.color).setAlpha(1);
 
-
     phaser_scene.tweens.add({
         targets: fade_rect,
         alpha: 0,
+        delay: fade_action.delay,
+        duration: fade_action.duration
+    });
+}
+
+function background_fade_out(phaser_scene, fade_action) {
+    const fade_rect = phaser_scene.ui['fade_rectangle'];
+    fade_rect.setFillStyle(fade_action.color).setAlpha(0);
+
+    phaser_scene.tweens.add({
+        targets: fade_rect,
+        alpha: 1,
         delay: fade_action.delay,
         duration: fade_action.duration
     });
@@ -669,6 +707,10 @@ function set_background_music(phaser_scene, audio_key, audio_config) {
 
 function play_audio(phaser_scene, audio_key, audio_config) {
     phaser_scene.audio[audio_key].play(audio_config);
+}
+
+function stop_audio(phaser_scene, audio_key) {
+    phaser_scene.audio[audio_key].stop();
 }
 
 function merge_configs(default_config, config) {
