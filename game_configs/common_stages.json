@@ -186,6 +186,16 @@
             "code": "SERVICE_ELEVATOR_FLOOR_14",
             "ending": "Wrong Floor",
             "stage": "game_over"
+        },
+        "SERVICE_EPILOGUE_TO_BORING_LIFE": {
+            "code": "SERVICE_EPILOGUE_TO_BORING_LIFE",
+            "ending": "Boring Life",
+            "stage": "boring_life"
+        },
+        "SERVICE_EPILOGUE_TO_REBEL": {
+            "code": "SERVICE_EPILOGUE_TO_REBEL",
+            "ending": "Rebel",
+            "stage": "rebel"
         }
     },
     "stages": [
@@ -2151,6 +2161,9 @@
                     "interactive": {
                         "elevator1": [
                             {
+                                "type": "hide_interactive_elements"
+                            },
+                            {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_TO_ELEVATOR1",
                                 "code": "SERVICE_TO_ELEVATOR1"
@@ -2158,12 +2171,18 @@
                         ],
                         "elevator2": [
                             {
+                                "type": "hide_interactive_elements"
+                            },
+                            {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_TO_ELEVATOR2",
                                 "code": "SERVICE_TO_ELEVATOR2"
                             }
                         ],
                         "elevator3": [
+                            {
+                                "type": "hide_interactive_elements"
+                            },
                             {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_TO_ELEVATOR3",
@@ -2349,12 +2368,18 @@
                         ],
                         "elevator_floor1": [
                             {
+                                "type": "hide_interactive_elements"
+                            },
+                            {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_1",
                                 "code": "SERVICE_ELEVATOR_FLOOR_1"
                             }
                         ],
                         "elevator_floor2": [
+                            {
+                                "type": "hide_interactive_elements"
+                            },
                             {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_2",
@@ -2363,12 +2388,18 @@
                         ],
                         "elevator_floor3": [
                             {
+                                "type": "hide_interactive_elements"
+                            },
+                            {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_3",
                                 "code": "SERVICE_ELEVATOR_FLOOR_3"
                             }
                         ],
                         "elevator_floor4": [
+                            {
+                                "type": "hide_interactive_elements"
+                            },
                             {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_4",
@@ -2377,12 +2408,18 @@
                         ],
                         "elevator_floor5": [
                             {
+                                "type": "hide_interactive_elements"
+                            },
+                            {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_5",
                                 "code": "SERVICE_ELEVATOR_FLOOR_5"
                             }
                         ],
                         "elevator_floor6": [
+                            {
+                                "type": "hide_interactive_elements"
+                            },
                             {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_6",
@@ -2391,12 +2428,18 @@
                         ],
                         "elevator_floor7": [
                             {
+                                "type": "hide_interactive_elements"
+                            },
+                            {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_7",
                                 "code": "SERVICE_ELEVATOR_FLOOR_7"
                             }
                         ],
                         "elevator_floor8": [
+                            {
+                                "type": "hide_interactive_elements"
+                            },
                             {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_8",
@@ -2405,12 +2448,18 @@
                         ],
                         "elevator_floor9": [
                             {
+                                "type": "hide_interactive_elements"
+                            },
+                            {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_9",
                                 "code": "SERVICE_ELEVATOR_FLOOR_9"
                             }
                         ],
                         "elevator_floor10": [
+                            {
+                                "type": "hide_interactive_elements"
+                            },
                             {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_10",
@@ -2419,12 +2468,18 @@
                         ],
                         "elevator_floor11": [
                             {
+                                "type": "hide_interactive_elements"
+                            },
+                            {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_11",
                                 "code": "SERVICE_ELEVATOR_FLOOR_11"
                             }
                         ],
                         "elevator_floor12": [
+                            {
+                                "type": "hide_interactive_elements"
+                            },
                             {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_12",
@@ -2433,12 +2488,18 @@
                         ],
                         "elevator_floor13": [
                             {
+                                "type": "hide_interactive_elements"
+                            },
+                            {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_13",
                                 "code": "SERVICE_ELEVATOR_FLOOR_13"
                             }
                         ],
                         "elevator_floor14": [
+                            {
+                                "type": "hide_interactive_elements"
+                            },
                             {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_14",
@@ -2465,12 +2526,18 @@
                         ],
                         "elevator_floor1": [
                             {
+                                "type": "hide_interactive_elements"
+                            },
+                            {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_1",
                                 "code": "SERVICE_ELEVATOR_FLOOR_1"
                             }
                         ],
                         "elevator_floor2": [
+                            {
+                                "type": "hide_interactive_elements"
+                            },
                             {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_2",
@@ -2479,12 +2546,18 @@
                         ],
                         "elevator_floor3": [
                             {
+                                "type": "hide_interactive_elements"
+                            },
+                            {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_3",
                                 "code": "SERVICE_ELEVATOR_FLOOR_3"
                             }
                         ],
                         "elevator_floor4": [
+                            {
+                                "type": "hide_interactive_elements"
+                            },
                             {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_4",
@@ -2493,12 +2566,18 @@
                         ],
                         "elevator_floor5": [
                             {
+                                "type": "hide_interactive_elements"
+                            },
+                            {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_5",
                                 "code": "SERVICE_ELEVATOR_FLOOR_5"
                             }
                         ],
                         "elevator_floor6": [
+                            {
+                                "type": "hide_interactive_elements"
+                            },
                             {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_6",
@@ -2507,12 +2586,18 @@
                         ],
                         "elevator_floor7": [
                             {
+                                "type": "hide_interactive_elements"
+                            },
+                            {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_7",
                                 "code": "SERVICE_ELEVATOR_FLOOR_7"
                             }
                         ],
                         "elevator_floor8": [
+                            {
+                                "type": "hide_interactive_elements"
+                            },
                             {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_8",
@@ -2521,12 +2606,18 @@
                         ],
                         "elevator_floor9": [
                             {
+                                "type": "hide_interactive_elements"
+                            },
+                            {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_9",
                                 "code": "SERVICE_ELEVATOR_FLOOR_9"
                             }
                         ],
                         "elevator_floor10": [
+                            {
+                                "type": "hide_interactive_elements"
+                            },
                             {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_10",
@@ -2535,12 +2626,18 @@
                         ],
                         "elevator_floor11": [
                             {
+                                "type": "hide_interactive_elements"
+                            },
+                            {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_11",
                                 "code": "SERVICE_ELEVATOR_FLOOR_11"
                             }
                         ],
                         "elevator_floor12": [
+                            {
+                                "type": "hide_interactive_elements"
+                            },
                             {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_12",
@@ -2549,12 +2646,18 @@
                         ],
                         "elevator_floor13": [
                             {
+                                "type": "hide_interactive_elements"
+                            },
+                            {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_13",
                                 "code": "SERVICE_ELEVATOR_FLOOR_13"
                             }
                         ],
                         "elevator_floor14": [
+                            {
+                                "type": "hide_interactive_elements"
+                            },
                             {
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_ELEVATOR_FLOOR_14",
@@ -2686,14 +2789,6 @@
                             "color": "0x000000",
                             "delay": 2000,
                             "duration": 10000
-                        },
-                        {
-                            "type": "set_background_music",
-                            "audio": "background_indoor"
-                        },
-                        {
-                            "type": "play_audio",
-                            "audio": "gong"
                         }
                     ]
                 },
@@ -2708,6 +2803,278 @@
                 {
                     "id": "game_over_emma",
                     "background": "emma_cell.jpeg"
+                }
+            ]
+        },
+        {
+            "id": "elevator_solved",
+            "audio": {
+                "background_epilogue": [
+                    "background_epilogue.mp3",
+                    "background_epilogue.ogg"
+                ],
+                "epilogue": [
+                    "epilogue.mp3",
+                    "epilogue.ogg"
+                ]
+            },
+            "load_actions": [
+                {
+                    "type": "hide_interactive_elements"
+                },
+                {
+                    "type": "stop_audio",
+                    "audio": "elevator_help"
+                },
+                {
+                    "type": "background_fade_out",
+                    "color": "0x000000",
+                    "delay": 0,
+                    "duration": 5000
+                },
+                {
+                    "type": "delayed_actions",
+                    "delay": 5000,
+                    "next": [
+                        {
+                            "type": "go_to_scene",
+                            "scene": "SERVICE_before_epilogue"
+                        }
+                    ]
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "SERVICE_before_epilogue",
+                    "background": "black_pixel.png",
+                    "first_entry_actions": [
+                        {
+                            "guard": {
+                                "type": "variable",
+                                "variable": "character",
+                                "value": "alex"
+                            },
+                            "type": "go_to_scene",
+                            "scene": "epilogue_alex"
+                        },
+                        {
+                            "guard": {
+                                "type": "variable",
+                                "variable": "character",
+                                "value": "john"
+                            },
+                            "type": "go_to_scene",
+                            "scene": "epilogue_john"
+                        },
+                        {
+                            "guard": {
+                                "type": "variable",
+                                "variable": "character",
+                                "value": "emma"
+                            },
+                            "type": "go_to_scene",
+                            "scene": "epilogue_emma"
+                        },
+                        {
+                            "type": "blocking_text",
+                            "text": "Herzlichen Glückwunsch! Du hast es zurück in die Freiheit geschafft! Du darfst zurück in dein altes Leben.<br><br>Beschließt du, von nun an kein weiteres Risiko einzugehen und dich an die Regeln von Overhan-City zu halten?<br><br>Oder hat dir der Weg durch das Gebäude Mut gemacht und du beschließt, es nun direkt mit dem Tyrannen Murtnez Emhi aufzunehmen?",
+                            "next": []
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "epilogue"
+                        },
+                        {
+                            "type": "background_fade_in",
+                            "color": "0x000000",
+                            "delay": 2000,
+                            "duration": 5000
+                        },
+                        {
+                            "type": "set_background_music",
+                            "audio": "background_epilogue",
+                            "audio_config": {
+                                "volume": 0.4
+                            }
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "epilogue_boring_life",
+                            "x": 0.3,
+                            "y": 0.6,
+                            "width": 0.14,
+                            "height": 0.21
+                        },
+                        {
+                            "id": "epilogue_rebel",
+                            "x": 0.7,
+                            "y": 0.6,
+                            "width": 0.14,
+                            "height": 0.21
+                        }
+                    ]
+                },
+                {
+                    "id": "epilogue_alex",
+                    "background": "epilogue_alex.jpeg",
+                    "interactive": {
+                        "epilogue_boring_life": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_EPILOGUE_TO_BORING_LIFE",
+                                "code": "SERVICE_EPILOGUE_TO_BORING_LIFE"
+                            }
+                        ],
+                        "epilogue_rebel": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_EPILOGUE_TO_REBEL",
+                                "code": "SERVICE_EPILOGUE_TO_REBEL"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "epilogue_john",
+                    "background": "epilogue_john.jpeg",
+                    "interactive": {
+                        "epilogue_boring_life": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_EPILOGUE_TO_BORING_LIFE",
+                                "code": "SERVICE_EPILOGUE_TO_BORING_LIFE"
+                            }
+                        ],
+                        "epilogue_rebel": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_EPILOGUE_TO_REBEL",
+                                "code": "SERVICE_EPILOGUE_TO_REBEL"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "epilogue_emma",
+                    "background": "epilogue_emma.jpeg",
+                    "interactive": {
+                        "epilogue_boring_life": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_EPILOGUE_TO_BORING_LIFE",
+                                "code": "SERVICE_EPILOGUE_TO_BORING_LIFE"
+                            }
+                        ],
+                        "epilogue_rebel": [
+                            {
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_EPILOGUE_TO_REBEL",
+                                "code": "SERVICE_EPILOGUE_TO_REBEL"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "boring_life",
+            "audio": {
+                "ending_boring_life": [
+                    "ending_boring_life.mp3",
+                    "ending_boring_life.ogg"
+                ]
+            },
+            "load_actions": [
+                {
+                    "guard": {
+                        "type": "variable",
+                        "variable": "character",
+                        "value": "alex"
+                    },
+                    "type": "go_to_scene",
+                    "scene": "boring_life_alex"
+                },
+                {
+                    "guard": {
+                        "type": "variable",
+                        "variable": "character",
+                        "value": "john"
+                    },
+                    "type": "go_to_scene",
+                    "scene": "boring_life_john"
+                },
+                {
+                    "guard": {
+                        "type": "variable",
+                        "variable": "character",
+                        "value": "emma"
+                    },
+                    "type": "go_to_scene",
+                    "scene": "boring_life_emma"
+                },
+                {
+                    "type": "play_audio",
+                    "audio": "ending_boring_life"
+                },
+                {
+                    "type": "blocking_text",
+                    "text": "Du kehrst zurück in deinen Freundes- und Familienkreis und führst von nun an ein unscheinbares Leben. Eine einmalige Gefängniserfahrung reicht dir. Dir ist es wichtig, das, was du zurückbekommen hast, nicht noch einmal zu verlieren. Du achtest noch besser darauf, nichts falsch zu machen. Aber wer weiß unter diesem Tyrannen schon genau, was das bedeutet ...",
+                    "next": [
+                        {
+                            "type": "redirect",
+                            "url": "/"
+                        }
+                    ]
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "boring_life_alex",
+                    "background": "alex_private_room.jpeg"
+                },
+                {
+                    "id": "boring_life_john",
+                    "background": "john_private_room.jpeg"
+                },
+                {
+                    "id": "boring_life_emma",
+                    "background": "emma_private_room.jpeg"
+                }
+            ]
+        },
+        {
+            "id": "rebel",
+            "audio": {
+                "ending_rebel": [
+                    "ending_rebel.mp3",
+                    "ending_rebel.ogg"
+                ]
+            },
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "rebel"
+                },
+                {
+                    "type": "play_audio",
+                    "audio": "ending_rebel"
+                },
+                {
+                    "type": "blocking_text",
+                    "text": "Nachdem du wohlbehalten zu Hause angekommen bist, gründest du im Stillen eine Untergrundorganisation mit vielen weiteren Entkommenen. Euer Ziel ist es, Murtnez Emhi zu stürzen. Bei seinem Überwachungswahn keine leichte Aufgabe! Ihr habt einen Plan - aber wird dieser auch aufgehen? Mutig macht ihr euch auf den Weg ...",
+                    "next": [
+                        {
+                            "type": "redirect",
+                            "url": "/"
+                        }
+                    ]
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "rebel",
+                    "background": "rebel.jpeg"
                 }
             ]
         }
