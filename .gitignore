@@ -1,3 +1,4 @@
 .env
 pg_data
 .caddy
+.DS_Store
