@@ -1,5 +1,18 @@
 {
     "puzzles": {
+        "start": {
+            "code": "start",
+            "valid_after_ending": true,
+            "stage": "initial"
+        },
+        "SERVICE_COMMON_INITIAL": {
+            "code": "SERVICE_COMMON_INITIAL",
+            "stage": "common_initial"
+        },
+        "SERVICE_START": {
+            "code": "SERVICE_START",
+            "stage": "start"
+        },
         "SERVICE_FLOOR_TO_OUTSIDE": {
             "code": "SERVICE_FLOOR_TO_OUTSIDE",
             "stage": "outside_cells"
@@ -177,7 +190,7 @@
     },
     "stages": [
         {
-            "id": "initial",
+            "id": "common_initial",
             "audio": {
                 "background_indoor": [
                     "background_indoor.mp3",

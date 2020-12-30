@@ -1,14 +1,6 @@
 {
     "id": "overhan_emma",
     "puzzles": {
-        "start": {
-            "code": "start",
-            "stage": "initial"
-        },
-        "SERVICE_START": {
-            "code": "SERVICE_START",
-            "stage": "emma_start"
-        },
         "emma_wall": {
             "code": "111",
             "stage": "emma_opened_cell",
@@ -73,7 +65,23 @@
     ],
     "stages": [
         {
-            "id": "emma_start",
+            "id": "initial",
+            "load_actions": [
+                {
+                    "type": "set_variable",
+                    "variable": "character",
+                    "value": "emma"
+                },
+                {
+                    "type": "enter_code",
+                    "puzzle": "SERVICE_COMMON_INITIAL",
+                    "code": "SERVICE_COMMON_INITIAL"
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": "start",
             "audio": {
                 "emma_start": [
                     "emma_start.mp3",
@@ -84,11 +92,6 @@
                 {
                     "type": "go_to_scene",
                     "scene": "emma_cell"
-                },
-                {
-                    "type": "set_variable",
-                    "variable": "character",
-                    "value": "emma"
                 }
             ],
             "scenes": [

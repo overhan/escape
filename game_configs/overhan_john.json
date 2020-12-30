@@ -1,14 +1,6 @@
 {
     "id": "overhan_john",
     "puzzles": {
-        "start": {
-            "code": "start",
-            "stage": "initial"
-        },
-        "SERVICE_START": {
-            "code": "SERVICE_START",
-            "stage": "john_start"
-        },
         "john_wall": {
             "code": "14",
             "stage": "john_opened_cell",
@@ -91,7 +83,23 @@
     ],
     "stages": [
         {
-            "id": "john_start",
+            "id": "initial",
+            "load_actions": [
+                {
+                    "type": "set_variable",
+                    "variable": "character",
+                    "value": "john"
+                },
+                {
+                    "type": "enter_code",
+                    "puzzle": "SERVICE_COMMON_INITIAL",
+                    "code": "SERVICE_COMMON_INITIAL"
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": "start",
             "audio": {
                 "john_start": [
                     "john_start.mp3",
@@ -102,11 +110,6 @@
                 {
                     "type": "go_to_scene",
                     "scene": "john_cell"
-                },
-                {
-                    "type": "set_variable",
-                    "variable": "character",
-                    "value": "john"
                 }
             ],
             "scenes": [
