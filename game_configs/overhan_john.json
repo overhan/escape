@@ -135,11 +135,17 @@
                         },
                         {
                             "type": "play_audio",
-                            "audio": "gong"
+                            "audio": "john_start"
                         },
                         {
-                            "type": "play_audio",
-                            "audio": "john_start"
+                            "type": "delayed_actions",
+                            "delay": 20000,
+                            "next": [
+                                {
+                                    "type": "play_audio",
+                                    "audio": "gong"
+                                }
+                            ]
                         }
                     ],
                     "objects": [
