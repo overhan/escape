@@ -20,6 +20,7 @@ body {
 
 .message_box {
     font-size: 32px;
+    font-family: Georgia, serif;
 }
 
 .message_box_content {
