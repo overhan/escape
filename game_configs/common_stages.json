@@ -87,7 +87,7 @@
         "open_room": {
             "code": "",
             "alternative_codes": [
-                "ja"
+                "ja", "richtig", "stimmt", "korrekt"
             ],
             "stage": "open_room_solved",
             "hints": [
@@ -1087,7 +1087,7 @@
             "load_actions": [
                 {
                     "type": "show_text",
-                    "text": "Und jetzt wirf einen Blick auf den Lageplan."
+                    "text": "Merk dir die Zahlen gut! Und dann wirf einen Blick auf den Lageplan."
                 }
             ],
             "scenes": [
