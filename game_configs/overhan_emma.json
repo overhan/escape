@@ -123,7 +123,7 @@
                             "next": [
                                 {
                                     "type": "blocking_text",
-                                    "text": "Guten Morgen, Emma! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als erstes erreicht, kann damit auch zurück in die Freiheit fahren ...",
+                                    "text": "Guten Morgen, Emma! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als erstes erreicht, kann damit auch in die Freiheit fahren ...",
                                     "next": []
                                 },
                                 {
@@ -779,7 +779,7 @@
             "load_actions": [
                 {
                     "type": "show_text",
-                    "text": "Glück gehabt, die Reihenfolge war korrekt. Die Temperatur kann sich nun nicht weiter erhöhen. Für den Moment bleibst du also am Leben. Jetzt musst du nur noch schnell hier rausfinden ..."
+                    "text": "Glück gehabt, die Reihenfolge war korrekt. Die Temperatur kann sich nun nicht weiter erhöhen. Für den Moment bleibst du also am Leben. Jetzt musst du nur noch schnell hier rausfinden. Versuch dir den Lösungscode bis zur Tür zu merken."
                 }
             ],
             "scenes": []
