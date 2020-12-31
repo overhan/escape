@@ -1036,7 +1036,7 @@
                     "first_entry_actions": [
                         {
                             "type": "show_text",
-                            "text": "Gönn dir!"
+                            "text": "Trink einen Schluck. Oder am besten 5!"
                         }
                     ],
                     "interactive": {
@@ -1054,7 +1054,7 @@
                     "first_entry_actions": [
                         {
                             "type": "show_text",
-                            "text": "Lecker Obst! So eine Erfrischung tut gut."
+                            "text": "Stärke dich und erfrische deine Sinne."
                         }
                     ],
                     "interactive": {
