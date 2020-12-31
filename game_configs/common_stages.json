@@ -203,16 +203,16 @@
             "id": "common_initial",
             "audio": {
                 "background_indoor": [
-                    "background_indoor.mp3",
-                    "background_indoor.ogg"
+                    "background_indoor.ogg",
+                    "background_indoor.mp3"
                 ],
                 "background_outdoor": [
-                    "background_outdoor.mp3",
-                    "background_outdoor.ogg"
+                    "background_outdoor.ogg",
+                    "background_outdoor.mp3"
                 ],
                 "gong": [
-                    "gong.mp3",
-                    "gong.ogg"
+                    "gong.ogg",
+                    "gong.mp3"
                 ]
             },
             "load_actions": [
@@ -2203,12 +2203,12 @@
             ],
             "audio": {
                 "elevator_help": [
-                    "elevator_help.mp3",
-                    "elevator_help.ogg"
+                    "elevator_help.ogg",
+                    "elevator_help.mp3"
                 ],
                 "background_elevator": [
-                    "background_elevator.mp3",
-                    "background_elevator.ogg"
+                    "background_elevator.ogg",
+                    "background_elevator.mp3"
                 ]
             },
             "scenes": [
@@ -2810,12 +2810,12 @@
             "id": "elevator_solved",
             "audio": {
                 "background_epilogue": [
-                    "background_epilogue.mp3",
-                    "background_epilogue.ogg"
+                    "background_epilogue.ogg",
+                    "background_epilogue.mp3"
                 ],
                 "epilogue": [
-                    "epilogue.mp3",
-                    "epilogue.ogg"
+                    "epilogue.ogg",
+                    "epilogue.mp3"
                 ]
             },
             "load_actions": [
@@ -2981,8 +2981,8 @@
             "id": "boring_life",
             "audio": {
                 "ending_boring_life": [
-                    "ending_boring_life.mp3",
-                    "ending_boring_life.ogg"
+                    "ending_boring_life.ogg",
+                    "ending_boring_life.mp3"
                 ]
             },
             "load_actions": [
@@ -3047,8 +3047,8 @@
             "id": "rebel",
             "audio": {
                 "ending_rebel": [
-                    "ending_rebel.mp3",
-                    "ending_rebel.ogg"
+                    "ending_rebel.ogg",
+                    "ending_rebel.mp3"
                 ]
             },
             "load_actions": [

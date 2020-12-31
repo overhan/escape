@@ -78,8 +78,8 @@
             "id": "start",
             "audio": {
                 "alex_start": [
-                    "alex_start.mp3",
-                    "alex_start.ogg"
+                    "alex_start.ogg",
+                    "alex_start.mp3"
                 ]
             },
             "load_actions": [
@@ -544,8 +544,8 @@
             "id": "alex_in_death_room",
             "audio": {
                 "alex_death": [
-                    "alex_death.mp3",
-                    "alex_death.ogg"
+                    "alex_death.ogg",
+                    "alex_death.mp3"
                 ]
             },
             "load_actions": [
@@ -779,8 +779,8 @@
             "id": "private_room",
             "audio": {
                 "alex_private": [
-                    "alex_private.mp3",
-                    "alex_private.ogg"
+                    "alex_private.ogg",
+                    "alex_private.mp3"
                 ]
             },
             "load_actions": [

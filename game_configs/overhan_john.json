@@ -102,8 +102,8 @@
             "id": "start",
             "audio": {
                 "john_start": [
-                    "john_start.mp3",
-                    "john_start.ogg"
+                    "john_start.ogg",
+                    "john_start.mp3"
                 ]
             },
             "load_actions": [
@@ -573,8 +573,8 @@
             "id": "john_in_death_room",
             "audio": {
                 "john_death": [
-                    "john_death.mp3",
-                    "john_death.ogg"
+                    "john_death.ogg",
+                    "john_death.mp3"
                 ]
             },
             "load_actions": [
@@ -877,16 +877,16 @@
             "id": "private_room",
             "audio": {
                 "john_private": [
-                    "john_private.mp3",
-                    "john_private.ogg"
+                    "john_private.ogg",
+                    "john_private.mp3"
                 ],
                 "john_private_puzzle": [
-                    "john_private_puzzle.mp3",
-                    "john_private_puzzle.ogg"
+                    "john_private_puzzle.ogg",
+                    "john_private_puzzle.mp3"
                 ],
                 "background_john_private": [
-                    "background_john_private.mp3",
-                    "background_john_private.ogg"
+                    "background_john_private.ogg",
+                    "background_john_private.mp3"
                 ]
             },
             "load_actions": [
