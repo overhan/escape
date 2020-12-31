@@ -84,8 +84,8 @@
             "id": "start",
             "audio": {
                 "emma_start": [
-                    "emma_start.mp3",
-                    "emma_start.ogg"
+                    "emma_start.ogg",
+                    "emma_start.mp3"
                 ]
             },
             "load_actions": [
@@ -514,8 +514,8 @@
             "id": "emma_in_death_room",
             "audio": {
                 "emma_death": [
-                    "emma_death.mp3",
-                    "emma_death.ogg"
+                    "emma_death.ogg",
+                    "emma_death.mp3"
                 ]
             },
             "load_actions": [
@@ -798,16 +798,16 @@
             "id": "private_room",
             "audio": {
                 "emma_private": [
-                    "emma_private.mp3",
-                    "emma_private.ogg"
+                    "emma_private.ogg",
+                    "emma_private.mp3"
                 ],
                 "emma_private_puzzle": [
-                    "emma_private_puzzle.mp3",
-                    "emma_private_puzzle.ogg"
+                    "emma_private_puzzle.ogg",
+                    "emma_private_puzzle.mp3"
                 ],
                 "background_emma_private": [
-                    "background_emma_private.mp3",
-                    "background_emma_private.ogg"
+                    "background_emma_private.ogg",
+                    "background_emma_private.mp3"
                 ]
             },
             "load_actions": [
