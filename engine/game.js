@@ -560,6 +560,9 @@ function process_action(phaser_scene, action) {
     else if (action.type === 'set_background_music') {
         set_background_music(phaser_scene, action.audio, action.audio_config);
     }
+    else if (action.type === 'background_music_fade_out') {
+        background_music_fade_out(phaser_scene, action);
+    }
     else if (action.type === 'play_audio') {
         play_audio(phaser_scene, action.audio, action.audio_config);
     }
@@ -698,11 +701,24 @@ function set_background_music(phaser_scene, audio_key, audio_config) {
 
     if (current_music !== audio_key) {
         if (current_music !== null) {
-            phaser_scene.audio[phaser_scene.game_state.background_music].stop();
+            phaser_scene.audio[current_music].stop();
         }
         phaser_scene.game_state.background_music = audio_key;
         phaser_scene.audio[audio_key].play(merge_configs({ loop: true }, audio_config));
     }
+}
+
+function background_music_fade_out(phaser_scene, action) {
+    const current_music_key = phaser_scene.game_state.background_music;
+    let music = phaser_scene.audio[current_music_key]
+
+    phaser_scene.tweens.add({
+        targets: music,
+        volume: 0,
+        duration: action.duration,
+        onComplete: music.stop.bind(music)
+    });
+
 }
 
 function play_audio(phaser_scene, audio_key, audio_config) {

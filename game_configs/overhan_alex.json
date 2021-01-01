@@ -95,9 +95,7 @@
                     "puzzle": "alex_wall",
                     "first_entry_actions": [
                         {
-                            "type": "blocking_text",
-                            "text": "Guten Morgen, Alex! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als erstes erreicht, kann damit auch zurück in die Freiheit fahren ...",
-                            "next": []
+                            "type": "hide_interactive_elements"
                         },
                         {
                             "type": "background_fade_in",
@@ -114,10 +112,20 @@
                             "audio": "gong"
                         },
                         {
-                            "type": "play_audio",
-                            "audio": "alex_start"
+                            "type": "delayed_actions",
+                            "delay": 3000,
+                            "next": [
+                                {
+                                    "type": "blocking_text",
+                                    "text": "Guten Morgen, Alex! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als erstes erreicht, kann damit auch zurück in die Freiheit fahren ...",
+                                    "next": []
+                                },
+                                {
+                                    "type": "play_audio",
+                                    "audio": "alex_start"
+                                }
+                            ]
                         }
-
                     ],
                     "objects": [
                         {

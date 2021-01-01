@@ -87,7 +87,10 @@
         "open_room": {
             "code": "",
             "alternative_codes": [
-                "ja", "richtig", "stimmt", "korrekt"
+                "ja",
+                "richtig",
+                "stimmt",
+                "korrekt"
             ],
             "stage": "open_room_solved",
             "hints": [
@@ -2721,6 +2724,10 @@
                             "duration": 5000
                         },
                         {
+                            "type": "background_music_fade_out",
+                            "duration": 5000
+                        },
+                        {
                             "type": "delayed_actions",
                             "delay": 5000,
                             "next": [
@@ -2830,6 +2837,10 @@
                     "type": "background_fade_out",
                     "color": "0x000000",
                     "delay": 0,
+                    "duration": 5000
+                },
+                {
+                    "type": "background_music_fade_out",
                     "duration": 5000
                 },
                 {
