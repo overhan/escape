@@ -945,10 +945,10 @@
                     "objects": [
                         {
                             "id": "alex_private_door_door",
-                            "x": 0.5,
-                            "y": 0.5,
-                            "width": 0.8,
-                            "height": 0.8
+                            "x": 0.2633,
+                            "y": 0.5023,
+                            "width": 0.2055,
+                            "height": 0.1737
                         }
                     ],
                     "interactive": {
