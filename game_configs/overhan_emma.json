@@ -319,12 +319,6 @@
                             "text": "Hier geht es nach draußen! Die anderen sind bereits vor dir. Willst du hinterher oder willst du erst noch in die anderen Zellen schauen? Denk an die Zeit!"
                         }
                     ],
-                    "entry_actions": [
-                        {
-                            "type": "set_background_music",
-                            "audio": "background_indoor"
-                        }
-                    ],
                     "objects": [
                         {
                             "id": "floor_exit_door",

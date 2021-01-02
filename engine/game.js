@@ -168,10 +168,6 @@ function create_message_box(phaser_scene) {
     phaser_scene.ui['message'] = phaser_scene.add.dom(0.5 * X, 0.5 * Y).createFromCache('message');
     const message_box = phaser_scene.ui['message'];
 
-    document.getElementById('message_box_close').addEventListener('pointerdown', () => {
-        hide_message(phaser_scene);
-    });
-
     style_message_box(phaser_scene.ui['message']);
 }
 
