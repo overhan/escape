@@ -289,6 +289,10 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "floor_cells"
+                            },
+                            {
+                                "type": "set_background_music",
+                                "audio": "background_indoor"
                             }
                         ]
                     }
@@ -873,10 +877,10 @@
                     "objects": [
                         {
                             "id": "map_room_door_light_switch",
-                            "x": 0.0289,
-                            "y": 0.5257,
-                            "width": 0.0357,
-                            "height": 0.0665
+                            "x": 0.0280,
+                            "y": 0.5310,
+                            "width": 0.0510,
+                            "height": 0.0891
                         }
                     ],
                     "interactive": {

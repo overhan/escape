@@ -27,22 +27,6 @@ body {
   padding: 20px;
 }
 
-
-#message_box_close {
-  color: #666;
-  float: right;
-  font-size: 28px;
-  font-weight: bold;
-}
-
-#message_box_close:hover,
-#message_box_close:focus {
-  color: black;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-
 #continue_button {
   font-size: 32px;
   display: block;
