@@ -104,10 +104,15 @@
                             "type": "hide_interactive_elements"
                         },
                         {
-                            "type": "background_fade_in",
+                            "type": "background_fade_tween",
                             "color": "0x000000",
-                            "delay": 0,
-                            "duration": 20000
+                            "tween": {
+                                "alpha": {
+                                    "from": 1,
+                                    "to": 0
+                                },
+                                "duration": 20000
+                            }
                         },
                         {
                             "type": "set_background_music",
