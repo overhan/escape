@@ -548,11 +548,8 @@ function process_action(phaser_scene, action) {
     else if (action.type === 'blocking_text') {
         show_blocking_text(phaser_scene, action.text, action.next);
     }
-    else if (action.type === 'background_fade_in') {
-        background_fade_in(phaser_scene, action);
-    }
-    else if (action.type === 'background_fade_out') {
-        background_fade_out(phaser_scene, action);
+    else if (action.type === 'background_fade_tween') {
+        background_fade_tween(phaser_scene, action.tween, action.color);
     }
     else if (action.type === 'enter_code') {
         process_code(phaser_scene, action.puzzle, action.code);
@@ -672,28 +669,17 @@ function enter_scene(phaser_scene, new_scene_id) {
     }
 }
 
-function background_fade_in(phaser_scene, fade_action) {
-    const fade_rect = phaser_scene.ui['fade_rectangle'];
-    fade_rect.setFillStyle(fade_action.color).setAlpha(1);
+function background_fade_tween(phaser_scene, tween, color) {
+    let fade_rect = phaser_scene.ui['fade_rectangle'];
+    fade_rect.setFillStyle(color)
 
-    phaser_scene.tweens.add({
-        targets: fade_rect,
-        alpha: 0,
-        delay: fade_action.delay,
-        duration: fade_action.duration
-    });
-}
+    let old_tweens = phaser_scene.tweens.getTweensOf(fade_rect);
+    for (let i = 0; i < old_tweens.length; i++) {
+        old_tweens[i].remove();
+    }
 
-function background_fade_out(phaser_scene, fade_action) {
-    const fade_rect = phaser_scene.ui['fade_rectangle'];
-    fade_rect.setFillStyle(fade_action.color).setAlpha(0);
-
-    phaser_scene.tweens.add({
-        targets: fade_rect,
-        alpha: 1,
-        delay: fade_action.delay,
-        duration: fade_action.duration
-    });
+    tween.targets = fade_rect;
+    phaser_scene.tweens.add(tween);
 }
 
 function set_background_music(phaser_scene, audio_key, audio_config) {

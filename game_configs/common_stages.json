@@ -251,10 +251,16 @@
                             "text": "Auch wenn du noch nicht viel erkennen kannst, es gibt hier nur einen Weg. Und der führt dich zu einer Treppe."
                         },
                         {
-                            "type": "background_fade_in",
+                            "type": "background_fade_tween",
                             "color": "0xffffff",
-                            "delay": 1000,
-                            "duration": 10000
+                            "tween": {
+                                "alpha": {
+                                    "start": 1,
+                                    "to": 0
+                                },
+                                "delay": 1000,
+                                "duration": 10000
+                            }
                         }
                     ],
                     "entry_actions": [
@@ -2718,10 +2724,15 @@
                             "audio": "elevator_help"
                         },
                         {
-                            "type": "background_fade_out",
+                            "type": "background_fade_tween",
                             "color": "0x000000",
-                            "delay": 0,
-                            "duration": 5000
+                            "tween": {
+                                "alpha": {
+                                    "from": 0,
+                                    "to": 1
+                                },
+                                "duration": 5000
+                            }
                         },
                         {
                             "type": "background_music_fade_out",
@@ -2792,10 +2803,16 @@
                             ]
                         },
                         {
-                            "type": "background_fade_in",
+                            "type": "background_fade_tween",
                             "color": "0x000000",
-                            "delay": 2000,
-                            "duration": 10000
+                            "tween": {
+                                "alpha": {
+                                    "start": 1,
+                                    "to": 0
+                                },
+                                "delay": 2000,
+                                "duration": 5000
+                            }
                         }
                     ]
                 },
@@ -2834,10 +2851,15 @@
                     "audio": "elevator_help"
                 },
                 {
-                    "type": "background_fade_out",
+                    "type": "background_fade_tween",
                     "color": "0x000000",
-                    "delay": 0,
-                    "duration": 5000
+                    "tween": {
+                        "alpha": {
+                            "from": 0,
+                            "to": 1
+                        },
+                        "duration": 5000
+                    }
                 },
                 {
                     "type": "background_music_fade_out",
@@ -2896,10 +2918,16 @@
                             "audio": "epilogue"
                         },
                         {
-                            "type": "background_fade_in",
+                            "type": "background_fade_tween",
                             "color": "0x000000",
-                            "delay": 2000,
-                            "duration": 5000
+                            "tween": {
+                                "alpha": {
+                                    "start": 1,
+                                    "to": 0
+                                },
+                                "delay": 2000,
+                                "duration": 5000
+                            }
                         },
                         {
                             "type": "set_background_music",
