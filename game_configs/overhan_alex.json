@@ -8,9 +8,9 @@
             ],
             "stage": "alex_opened_cell",
             "hints": [
-                "Ein Strich kommt dazu. Ein Strich verschwindet.",
-                "Der Strich wandert von einer Seite zur anderen.",
-                "Aus der 1 wird eine 7 (Strich bei der 1 hinzufügen) und aus der 8 wird eine 9 (Strich von der 8 entfernen). Das Ergebnis lautet also 9! Code: 729."
+                "Ein Strich muss umgelegt werden, damit die Rechnung aufgeht.",
+                "Auf der rechten Seite muss ein Strich weggenommen werden und in eine der Zahlen auf der linken Seite eingebaut werden.",
+                "Aus der 8 wird eine 9 (Strich von der 8 entfernen). Aus der 1 wird eine 7 (Strich bei der 1 hinzufügen). Die Rechnung lautet dann: 7 + 2 = 9. Der Code ist: 729."
             ]
         },
         "alex_box": {
