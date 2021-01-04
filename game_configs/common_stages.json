@@ -261,14 +261,14 @@
                             "height": 0.7447
                         },
                         {
-                            "id": "floor_cells_alexs_door",
+                            "id": "floor_cells_johns_door",
                             "x": 0.4314,
                             "y": 0.4872,
                             "width": 0.0391,
                             "height": 0.9683
                         },
                         {
-                            "id": "floor_cells_johns_door",
+                            "id": "floor_cells_alexs_door",
                             "x": 0.5631,
                             "y": 0.4992,
                             "width": 0.0883,
@@ -421,17 +421,17 @@
                     "objects": [
                         {
                             "id": "john_cell_box",
-                            "x": 0.87,
-                            "y": 0.85,
-                            "width": 0.15,
-                            "height": 0.15
+                            "x": 0.795,
+                            "y": 0.755,
+                            "width": 0.14,
+                            "height": 0.21
                         },
                         {
                             "id": "john_cell_door",
-                            "x": 0.735,
-                            "y": 0.45,
-                            "width": 0.2,
-                            "height": 0.7
+                            "x": 0.552,
+                            "y": 0.37,
+                            "width": 0.15,
+                            "height": 0.65
                         }
                     ],
                     "interactive": {
@@ -525,17 +525,17 @@
                     "objects": [
                         {
                             "id": "alex_cell_box",
-                            "x": 0.795,
-                            "y": 0.755,
-                            "width": 0.14,
-                            "height": 0.21
+                            "x": 0.87,
+                            "y": 0.85,
+                            "width": 0.15,
+                            "height": 0.15
                         },
                         {
                             "id": "alex_cell_door",
-                            "x": 0.552,
-                            "y": 0.37,
-                            "width": 0.15,
-                            "height": 0.65
+                            "x": 0.735,
+                            "y": 0.45,
+                            "width": 0.2,
+                            "height": 0.7
                         }
                     ],
                     "interactive": {

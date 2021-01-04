@@ -2,24 +2,21 @@
     "id": "overhan_alex",
     "puzzles": {
         "alex_wall": {
-            "code": "729",
-            "alternative_codes": [
-                "7+2=9"
-            ],
+            "code": "14",
             "stage": "floor_cells",
             "hints": [
-                "Ein Strich muss umgelegt werden, damit die Rechnung aufgeht.",
-                "Auf der rechten Seite muss ein Strich weggenommen werden und in eine der Zahlen auf der linken Seite eingebaut werden.",
-                "Aus der 8 wird eine 9 (Strich von der 8 entfernen). Aus der 1 wird eine 7 (Strich bei der 1 hinzufügen). Die Rechnung lautet dann: 7 + 2 = 9. Der Code ist: 729."
+                "Zähle die Dreiecke.",
+                "Zähle ALLE Dreiecke! Die Dreiecke in den Dreiecken und die Dreiecke um die Dreiecke und die Dreiecke um die Dreiecke herum.",
+                "Ok, zählen gehört wohl nicht zu deinen Stärken. Auch das Dreieck aus der Frage gehört dazu. Zusammen sind es 14."
             ]
         },
         "alex_box": {
-            "code": "251",
+            "code": "69",
             "stage": "alex_opened_cell_box",
             "hints": [
-                "Die Lösung besteht aus drei Ziffern.",
-                "16 im Quadrat heißt 16 X 16. Das andere Zeichen meint die Quadratwurzel von 25.",
-                "16 X 16 = 256. Die Quadratwurzel von 25 = 5. Die Lösung ist also 256 - 5 = 251"
+                "Die Lösung besteht aus zwei Ziffern.",
+                "Multiplikation vor Additon!",
+                "9 X 7 = 63 + 6 = 69. Puh, könnte richtig hart werden, die anderen beiden einzuholen ;)"
             ]
         },
         "SERVICE_TO_ALEX_DEATH_ROOM": {
@@ -135,24 +132,24 @@
                     "objects": [
                         {
                             "id": "alex_cell_box",
-                            "x": 0.795,
-                            "y": 0.755,
-                            "width": 0.14,
-                            "height": 0.21
+                            "x": 0.87,
+                            "y": 0.85,
+                            "width": 0.15,
+                            "height": 0.15
                         },
                         {
                             "id": "alex_cell_door",
-                            "x": 0.552,
-                            "y": 0.37,
-                            "width": 0.15,
-                            "height": 0.65
+                            "x": 0.735,
+                            "y": 0.45,
+                            "width": 0.2,
+                            "height": 0.7
                         },
                         {
                             "id": "alex_cell_drawing",
-                            "x": 0.28,
-                            "y": 0.28,
-                            "width": 0.25,
-                            "height": 0.35
+                            "x": 0.2786,
+                            "y": 0.2968,
+                            "width": 0.1648,
+                            "height": 0.3248
                         }
                     ],
                     "interactive": {
@@ -221,10 +218,10 @@
                     "objects": [
                         {
                             "id": "alex_box",
-                            "x": 0.477,
-                            "y": 0.578,
-                            "width": 0.479,
-                            "height": 0.555
+                            "x": 0.67,
+                            "y": 0.6,
+                            "width": 0.3,
+                            "height": 0.5
                         }
                     ],
                     "interactive": {
@@ -263,10 +260,10 @@
                     "objects": [
                         {
                             "id": "alex_shoes",
-                            "x": 0.587,
-                            "y": 0.660,
-                            "width": 0.214,
-                            "height": 0.352
+                            "x": 0.68,
+                            "y": 0.66,
+                            "width": 0.2,
+                            "height": 0.4
                         }
                     ],
                     "interactive": {
