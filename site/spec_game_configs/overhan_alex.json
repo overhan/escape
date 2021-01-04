@@ -1,12 +1,11 @@
 {
     "id": "overhan_alex",
     "puzzles": {
-        "start": {
-            "code": "start",
-            "stage": "alex_start"
-        },
         "alex_wall": {
             "code": "729",
+            "alternative_codes": [
+                "7+2=9"
+            ],
             "stage": "alex_opened_cell",
             "hints": [
                 "Ein Strich kommt dazu. Ein Strich verschwindet.",
@@ -44,6 +43,15 @@
                 "Alle Wörter beginnen mit Großbuchstaben. Musst du vielleicht die ersten Buchstaben von bestimmten Wörtern eingeben? Und warum sind die Buchstaben bunt?",
                 "Die gesuchten Wörter sind die Farben aus dem ersten Rätsel. Von den Farben ist jeweils der ERSTE Buchstabe wichtig. Die Reihenfolge entspricht derjenigen aus dem ersten Rätsel: Rot - Gelb - Lila - Grau - Grün. Die Lösung ist also: RGLGG"
             ]
+        },
+        "alex_private_room": {
+            "code": "ADEDG",
+            "stage": "alex_solved_private_room",
+            "hints": [
+                "Hast du die Tonspur schon entdeckt?",
+                "Hör dir die Akkorde genau an. Erkennst du sie? Sonst steht da ja noch die Gitarre ...",
+                "Es sind fünf Akkorde, die sich immer wieder wiederholen: ADEDG. Du kannst sie mit den Saiten der Gitarre abgleichen. Der Code lautet also: ADEDG."
+            ]
         }
     },
     "includes": [
@@ -51,16 +59,33 @@
     ],
     "stages": [
         {
-            "id": "alex_start",
+            "id": "initial",
             "load_actions": [
-                {
-                    "type": "go_to_scene",
-                    "scene": "alex_cell"
-                },
                 {
                     "type": "set_variable",
                     "variable": "character",
                     "value": "alex"
+                },
+                {
+                    "type": "enter_code",
+                    "puzzle": "SERVICE_COMMON_INITIAL",
+                    "code": "SERVICE_COMMON_INITIAL"
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": "start",
+            "audio": {
+                "alex_start": [
+                    "alex_start.ogg",
+                    "alex_start.mp3"
+                ]
+            },
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "alex_cell"
                 }
             ],
             "scenes": [
@@ -68,17 +93,43 @@
                     "id": "alex_cell",
                     "background": "alex_cell.jpeg",
                     "puzzle": "alex_wall",
-                    "first_entry": [
+                    "first_entry_actions": [
                         {
-                            "type": "blocking_text",
-                            "text": "Guten Morgen, Alex! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als erstes erreicht, kann damit auch zurück in die Freiheit fahren...",
-                            "next": []
+                            "type": "hide_interactive_elements"
                         },
                         {
-                            "type": "background_fade_in",
+                            "type": "background_fade_tween",
                             "color": "0x000000",
-                            "delay": 2000,
-                            "duration": 6000
+                            "tween": {
+                                "alpha": {
+                                    "from": 1,
+                                    "to": 0
+                                },
+                                "duration": 20000
+                            }
+                        },
+                        {
+                            "type": "set_background_music",
+                            "audio": "background_indoor"
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "gong"
+                        },
+                        {
+                            "type": "delayed_actions",
+                            "delay": 3000,
+                            "next": [
+                                {
+                                    "type": "blocking_text",
+                                    "text": "Guten Morgen, Alex! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als erstes erreicht, kann damit auch zurück in die Freiheit fahren ...",
+                                    "next": []
+                                },
+                                {
+                                    "type": "play_audio",
+                                    "audio": "alex_start"
+                                }
+                            ]
                         }
                     ],
                     "objects": [
@@ -300,7 +351,7 @@
                 {
                     "id": "floor_cells",
                     "background": "floor_cells.jpeg",
-                    "first_entry": [
+                    "first_entry_actions": [
                         {
                             "type": "show_text",
                             "text": "Hier geht es nach draußen! Die anderen sind bereits vor dir. Willst du hinterher oder willst du erst noch in die anderen Zellen schauen? Denk an die Zeit!"
@@ -427,7 +478,7 @@
                 {
                     "id": "emma_box_revisited",
                     "background": "emma_box_empty.jpeg",
-                    "first_entry": [
+                    "first_entry_actions": [
                         {
                             "type": "show_text",
                             "text": "Hier gibt's nichts mehr zu holen."
@@ -479,7 +530,7 @@
                 {
                     "id": "john_box_revisited",
                     "background": "john_box_empty.jpeg",
-                    "first_entry": [
+                    "first_entry_actions": [
                         {
                             "type": "show_text",
                             "text": "Hier gibt's nichts mehr zu holen."
@@ -498,6 +549,12 @@
         },
         {
             "id": "alex_in_death_room",
+            "audio": {
+                "alex_death": [
+                    "alex_death.ogg",
+                    "alex_death.mp3"
+                ]
+            },
             "load_actions": [
                 {
                     "type": "blocking_text",
@@ -514,10 +571,14 @@
                 {
                     "id": "alex_death_room_closed",
                     "background": "alex_death_room_closed.jpeg",
-                    "first_entry": [
+                    "first_entry_actions": [
                         {
                             "type": "show_text",
-                            "text": "Hey Alex! Da hast du den Schlüssel elegant aus dem Gitter gefischt, nur um in deinem persönlichen Todesraum zu landen! Von unten füllt sich der Raum langsam mit Wasser. Wenn du das Rätsel nicht schnell genug löst, wirst du jämmerlich ertrinken. Die Zeit läuft! Ich lehne mich mal zurück und schaue auf meinen Monitoren zu. Auch, wie die anderen beiden sich in ihren Räumen schlagen..."
+                            "text": "Hey Alex! Da hast du den Schlüssel elegant aus dem Gitter gefischt, nur um in deinem persönlichen Todesraum zu landen! Von unten füllt sich der Raum langsam mit Wasser. Wenn du das Rätsel nicht schnell genug löst, wirst du jämmerlich ertrinken. Die Zeit läuft! Ich lehne mich mal zurück und schaue auf meinen Monitoren zu. Auch, wie die anderen beiden sich in ihren Räumen schlagen ..."
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "alex_death"
                         }
                     ],
                     "objects": [
@@ -530,10 +591,10 @@
                         },
                         {
                             "id": "alex_death_room_valves",
-                            "x": 0.2909,
-                            "y": 0.4467,
-                            "width": 0.5247,
-                            "height": 0.8613
+                            "x": 0.2357,
+                            "y": 0.3852,
+                            "width": 0.4204,
+                            "height": 0.6918
                         }
                     ],
                     "interactive": {
@@ -582,10 +643,10 @@
                     "objects": [
                         {
                             "id": "alex_death_valves_box",
-                            "x": 0.0637,
-                            "y": 0.1320,
-                            "width": 0.1124,
-                            "height": 0.2533
+                            "x": 0.0960,
+                            "y": 0.2666,
+                            "width": 0.1019,
+                            "height": 0.1677
                         }
                     ],
                     "interactive": {
@@ -669,7 +730,7 @@
             "load_actions": [
                 {
                     "type": "show_text",
-                    "text": "Glück gehabt. Das Wasser ist erstmal gestoppt. Für den Moment bleibst du noch am Leben. Jetzt musst du nur noch schnell hier rausfinden..."
+                    "text": "Glück gehabt. Das Wasser ist erstmal gestoppt. Für den Moment bleibst du noch am Leben. Jetzt musst du nur noch schnell hier rausfinden ..."
                 }
             ],
             "scenes": []
@@ -687,7 +748,7 @@
                         "stage": "alex_solved_death_valves"
                     },
                     "type": "show_text",
-                    "text": "Die Luke ist auf! Schnell raus mit dir... Die anderen waren schon wieder einen Tick schneller als du. Es ist auch schon über die Hälfte des Weges geschafft, also leg nochmal einen Zahn zu!!"
+                    "text": "Die Luke ist auf! Schnell raus mit dir. Die anderen waren schon wieder einen Tick schneller als du. Es ist auch schon über die Hälfte des Weges geschafft, also leg nochmal einen Zahn zu!!"
                 },
                 {
                     "guard": {
@@ -720,6 +781,223 @@
                     }
                 }
             ]
+        },
+        {
+            "id": "private_room",
+            "audio": {
+                "alex_private": [
+                    "alex_private.ogg",
+                    "alex_private.mp3"
+                ]
+            },
+            "load_actions": [
+                {
+                    "type": "blocking_text",
+                    "text": "Nicht schlecht! Du passt durch den Spalt gerade so durch, Alex. Dann mal weiter.",
+                    "next": [
+                        {
+                            "type": "go_to_scene",
+                            "scene": "alex_private_room"
+                        }
+                    ]
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "alex_private_room",
+                    "background": "alex_private_room.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Hallo Alex! Willkommen in deinem Zimmer! Nimm dir was zu Essen und was zu Trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Sind das nicht schöne Erinnerungen an dein Leben? Dein Studium? Du hattest so viele Pläne ... Und dann die Musik. Deine Leidenschaft. Was ist ein Leben ohne Musik? Ein guter Grund, um als erstes beim Fahrstuhl anzukommen. Aber so leicht lässt sich die Tür nicht öffnen ..."
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "alex_private"
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "alex_private_room_chips",
+                            "x": 0.3142,
+                            "y": 0.6798,
+                            "width": 0.0357,
+                            "height": 0.0604
+                        },
+                        {
+                            "id": "alex_private_room_guitar",
+                            "x": 0.7232,
+                            "y": 0.7017,
+                            "width": 0.1333,
+                            "height": 0.2946
+                        },
+                        {
+                            "id": "alex_private_room_tiger",
+                            "x": 0.6590,
+                            "y": 0.4373,
+                            "width": 0.0357,
+                            "height": 0.0801
+                        },
+                        {
+                            "id": "alex_private_room_poster",
+                            "x": 0.4680,
+                            "y": 0.2085,
+                            "width": 0.0832,
+                            "height": 0.2145
+                        }
+                    ],
+                    "interactive": {
+                        "right": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_private_door"
+                            }
+                        ],
+                        "alex_private_room_chips": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_private_chips"
+                            }
+                        ],
+                        "alex_private_room_tiger": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_private_tiger"
+                            }
+                        ],
+                        "alex_private_room_poster": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_private_poster"
+                            }
+                        ],
+                        "alex_private_room_guitar": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_private_guitar"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_private_chips",
+                    "background": "alex_private_chips.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Mjam, mjam. Lecker Nervennahrung. Eine kleine Stärkung tut gut!"
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_private_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_private_tiger",
+                    "background": "alex_private_tiger.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Roarrrr. Was für ein Sound!"
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_private_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_private_poster",
+                    "background": "alex_private_poster.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Yeah. Dufte Mucke!"
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_private_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_private_guitar",
+                    "background": "alex_private_guitar.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_private_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "alex_private_door",
+                    "background": "alex_private_door.jpeg",
+                    "puzzle": "alex_private_room",
+                    "objects": [
+                        {
+                            "id": "alex_private_door_door",
+                            "x": 0.2633,
+                            "y": 0.5023,
+                            "width": 0.2055,
+                            "height": 0.1737
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_private_room"
+                            }
+                        ],
+                        "alex_private_door_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "alex_solved_private_room",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "alex_solved_private_room"
+                                },
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_PRIVATE_ROOM_TO_ELEVATORS",
+                                "code": "SERVICE_PRIVATE_ROOM_TO_ELEVATORS"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "alex_solved_private_room",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Das ging überraschend schnell! Da konntest du dich aber früh losreißen von deiner musikalischen Leidenschaft. Die anderen beiden sind nicht so schnell. Jetzt bist du also vorne! Nutze deinen Vorsprung weise! Du kennst den Lageplan – weit ist der Weg nicht mehr ..."
+                }
+            ],
+            "scenes": []
         }
     ]
 }

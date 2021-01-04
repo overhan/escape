@@ -1,18 +1,24 @@
 # frozen_string_literal: true
 
 class Game
-  def initialize(game_id)
+  def initialize(game_id, access_code)
     @game_id = game_id
+    @access_code = access_code
     @game = nil
   end
 
   def enter_code(puzzle, code)
     puzzle = get_puzzle(puzzle)
     return if puzzle.nil?
+    return get_stage(@access_code.ending_stage) if @access_code.ended_at.present? && puzzle['valid_after_ending'].nil?
     return if puzzle['code'].downcase != code.downcase && puzzle['alternative_codes'].nil?
     return if puzzle['code'].downcase != code.downcase && !puzzle['alternative_codes'].include?(code.downcase)
 
-    get_stage(puzzle['stage'])
+    stage = get_stage(puzzle['stage'])
+    if stage.present? && puzzle['ending'].present? && @access_code.ended_at.nil?
+      @access_code.update(ended_at: Time.now, ending_stage: puzzle['stage'])
+    end
+    stage
   end
 
   def get_hint(puzzle, n)

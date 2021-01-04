@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_11_15_125534) do
+ActiveRecord::Schema.define(version: 2021_01_04_134714) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -22,6 +22,8 @@ ActiveRecord::Schema.define(version: 2020_11_15_125534) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "game_id"
+    t.datetime "ended_at"
+    t.string "ending_stage"
   end
 
   create_table "active_admin_comments", force: :cascade do |t|

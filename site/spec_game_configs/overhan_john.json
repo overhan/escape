@@ -1,10 +1,6 @@
 {
     "id": "overhan_john",
     "puzzles": {
-        "start": {
-            "code": "start",
-            "stage": "john_start"
-        },
         "john_wall": {
             "code": "14",
             "stage": "john_opened_cell",
@@ -67,9 +63,18 @@
             "code": "nun aber raus",
             "stage": "john_opened_death_door",
             "hints": [
-                "Da hängt ja noch die Legende an der Wand und die wurde bisher noch nicht benutzt...",
+                "Da hängt ja noch die Legende an der Wand und die wurde bisher noch nicht benutzt ...",
                 "Für den Türcode musst du die Lösungen aus Rätsel 1, 2 und 3 aneinander hängen und die Lösungen von Rätsel 1 und 3 noch in der Legende übersetzen.",
                 "Lösung 1 war 414. Die 4 steht laut Legende für „N“ und die 1 für „U“. Daraus ergibt sich das Wort „nun“. Wort zwei hast du aus dem Schnabel generiert, das war „aber“. Und aus den Zahlen 5296 aus Rätsel 3 wird nach der Legende das Wort „raus“. Der Türcode lautet also: „Nun aber raus“"
+            ]
+        },
+        "john_private_room": {
+            "code": "PKBNH",
+            "stage": "john_solved_private_room",
+            "hints": [
+                "Hast du die Tonspur schon entdeckt?",
+                "Es wiederholen sich immer dieselben fünf Wörter. Lausche ihnen gut.",
+                "Für den Code musst du die jeweiligen Anfangsbuchstaben der Wörter aneinanderreihen. Daraus ergibt sich das Codewort PKBNH."
             ]
         }
     },
@@ -78,16 +83,33 @@
     ],
     "stages": [
         {
-            "id": "john_start",
+            "id": "initial",
             "load_actions": [
-                {
-                    "type": "go_to_scene",
-                    "scene": "john_cell"
-                },
                 {
                     "type": "set_variable",
                     "variable": "character",
                     "value": "john"
+                },
+                {
+                    "type": "enter_code",
+                    "puzzle": "SERVICE_COMMON_INITIAL",
+                    "code": "SERVICE_COMMON_INITIAL"
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": "start",
+            "audio": {
+                "john_start": [
+                    "john_start.ogg",
+                    "john_start.mp3"
+                ]
+            },
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "john_cell"
                 }
             ],
             "scenes": [
@@ -95,17 +117,43 @@
                     "id": "john_cell",
                     "background": "john_cell.jpeg",
                     "puzzle": "john_wall",
-                    "first_entry": [
+                    "first_entry_actions": [
                         {
-                            "type": "blocking_text",
-                            "text": "Guten Morgen, John! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als erstes erreicht, kann damit auch zurück in die Freiheit fahren...",
-                            "next": []
+                            "type": "hide_interactive_elements"
                         },
                         {
-                            "type": "background_fade_in",
+                            "type": "background_fade_tween",
                             "color": "0x000000",
-                            "delay": 2000,
-                            "duration": 6000
+                            "tween": {
+                                "alpha": {
+                                    "from": 1,
+                                    "to": 0
+                                },
+                                "duration": 20000
+                            }
+                        },
+                        {
+                            "type": "set_background_music",
+                            "audio": "background_indoor"
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "gong"
+                        },
+                        {
+                            "type": "delayed_actions",
+                            "delay": 3000,
+                            "next": [
+                                {
+                                    "type": "blocking_text",
+                                    "text": "Guten Morgen, John! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als erstes erreicht, kann damit auch zurück in die Freiheit fahren ...",
+                                    "next": []
+                                },
+                                {
+                                    "type": "play_audio",
+                                    "audio": "john_start"
+                                }
+                            ]
                         }
                     ],
                     "objects": [
@@ -125,10 +173,10 @@
                         },
                         {
                             "id": "john_cell_drawing",
-                            "x": 0.3,
-                            "y": 0.3,
-                            "width": 0.3,
-                            "height": 0.3
+                            "x": 0.2786,
+                            "y": 0.2968,
+                            "width": 0.1648,
+                            "height": 0.3248
                         }
                     ],
                     "interactive": {
@@ -327,7 +375,7 @@
                 {
                     "id": "floor_cells",
                     "background": "floor_cells.jpeg",
-                    "first_entry": [
+                    "first_entry_actions": [
                         {
                             "type": "show_text",
                             "text": "Hier geht es nach draußen! Die anderen sind bereits vor dir. Willst du hinterher oder willst du erst noch in die anderen Zellen schauen? Denk an die Zeit!"
@@ -454,7 +502,7 @@
                 {
                     "id": "emma_box_revisited",
                     "background": "emma_box_empty.jpeg",
-                    "first_entry": [
+                    "first_entry_actions": [
                         {
                             "type": "show_text",
                             "text": "Hier gibt's nichts mehr zu holen."
@@ -506,7 +554,7 @@
                 {
                     "id": "alex_box_revisited",
                     "background": "alex_box_empty.jpeg",
-                    "first_entry": [
+                    "first_entry_actions": [
                         {
                             "type": "show_text",
                             "text": "Hier gibt's nichts mehr zu holen."
@@ -525,6 +573,12 @@
         },
         {
             "id": "john_in_death_room",
+            "audio": {
+                "john_death": [
+                    "john_death.ogg",
+                    "john_death.mp3"
+                ]
+            },
             "load_actions": [
                 {
                     "type": "blocking_text",
@@ -541,10 +595,14 @@
                 {
                     "id": "john_death_room",
                     "background": "john_death_room.jpeg",
-                    "first_entry": [
+                    "first_entry_actions": [
                         {
                             "type": "show_text",
-                            "text": "Hey John, du Riese! Du bist zwar leicht an deinen Schlüssel herangekommen, aber dies ist dein persönlicher Todesraum! Mit deinem Betreten hast du den Mechanismus einer Pumpe ausgelöst, die deinem Raum langsam den Sauerstoff entzieht. Wenn du die Rätsel nicht rechtzeitig löst, wirst du jämmerlich ersticken. Die Uhr tickt! Aber vielleicht bist du ja schnell genug und kannst deinem Schicksal entkommen. Ich lehne mich mal zurück und schaue auf meinen Monitoren zu. Auch, wie die anderen beiden sich in ihren Räumen schlagen..."
+                            "text": "Hey John, du Riese! Du bist zwar leicht an deinen Schlüssel herangekommen, aber dies ist dein persönlicher Todesraum! Mit deinem Betreten hast du den Mechanismus einer Pumpe ausgelöst, die deinem Raum langsam den Sauerstoff entzieht. Wenn du die Rätsel nicht rechtzeitig löst, wirst du jämmerlich ersticken. Die Uhr tickt! Aber vielleicht bist du ja schnell genug und kannst deinem Schicksal entkommen. Ich lehne mich mal zurück und schaue auf meinen Monitoren zu. Auch, wie die anderen beiden sich in ihren Räumen schlagen ..."
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "john_death"
                         }
                     ],
                     "objects": [
@@ -649,10 +707,10 @@
                     "objects": [
                         {
                             "id": "john_death_door_door",
-                            "x": 0.2480,
-                            "y": 0.4653,
-                            "width": 0.2497,
-                            "height": 0.9184
+                            "x": 0.2446,
+                            "y": 0.4313,
+                            "width": 0.2310,
+                            "height": 0.8233
                         }
                     ],
                     "interactive": {
@@ -813,6 +871,253 @@
                 {
                     "type": "show_text",
                     "text": "Da bist du gerade noch mal mit heiler Haut davongekommen. Aber die anderen auch – und sie waren schon wieder einen Tick schneller als du. Es ist auch schon über die Hälfte des Weges geschafft, also leg nochmal einen Zahn zu!"
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": "private_room",
+            "audio": {
+                "john_private": [
+                    "john_private.ogg",
+                    "john_private.mp3"
+                ],
+                "john_private_puzzle": [
+                    "john_private_puzzle.ogg",
+                    "john_private_puzzle.mp3"
+                ],
+                "background_john_private": [
+                    "background_john_private.ogg",
+                    "background_john_private.mp3"
+                ]
+            },
+            "load_actions": [
+                {
+                    "type": "blocking_text",
+                    "text": "Glückwunsch! Du kommst an den Türgriff und kannst die Tür öffnen. Dann mal rein in den Raum!",
+                    "next": [
+                        {
+                            "type": "go_to_scene",
+                            "scene": "john_private_room"
+                        }
+                    ]
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "john_private_room",
+                    "background": "john_private_room.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Hallo John! Willkommen in deinem Zimmer! Nimm dir was zu Essen und was zu Trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Siehst du die Fotos von deinen Lieben? Und deine berufliche Auszeichnung? Ist all das nicht Grund genug als erstes beim Fahrstuhl anzukommen? Aber so leicht lässt sich die Tür nicht öffnen ..."
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "john_private"
+                        },
+                        {
+                            "type": "set_background_music",
+                            "audio": "background_john_private",
+                            "audio_config": {
+                                "volume": 0.25
+                            }
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "john_private_room_wall",
+                            "x": 0.6344,
+                            "y": 0.3134,
+                            "width": 0.1240,
+                            "height": 0.1737
+                        },
+                        {
+                            "id": "john_private_room_wine",
+                            "x": 0.2217,
+                            "y": 0.7810,
+                            "width": 0.0883,
+                            "height": 0.1148
+                        },
+                        {
+                            "id": "john_private_room_fruit",
+                            "x": 0.7873,
+                            "y": 0.4909,
+                            "width": 0.0611,
+                            "height": 0.0634
+                        },
+                        {
+                            "id": "john_private_room_toy",
+                            "x": 0.4612,
+                            "y": 0.9373,
+                            "width": 0.0527,
+                            "height": 0.0861
+                        }
+                    ],
+                    "interactive": {
+                        "right": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_private_door"
+                            }
+                        ],
+                        "john_private_room_wall": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_private_wall"
+                            }
+                        ],
+                        "john_private_room_wine": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_private_wine"
+                            }
+                        ],
+                        "john_private_room_fruit": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_private_fruit"
+                            }
+                        ],
+                        "john_private_room_toy": [
+                            {
+                                "type": "play_audio",
+                                "audio": "john_private_puzzle"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "john_private_wall",
+                    "background": "john_private_wall.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Wie oft denkst du an deine Familie? Auch auf der Arbeit vermissen sie dich ..."
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "john_private_wall_certificate",
+                            "x": 0.2777,
+                            "y": 0.4033,
+                            "width": 0.2327,
+                            "height": 0.5680
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_private_room"
+                            }
+                        ],
+                        "john_private_wall_certificate": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_private_certificate"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "john_private_certificate",
+                    "background": "john_private_certificate.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_private_wall"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "john_private_wine",
+                    "background": "john_private_wine.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Trink einen Schluck. Oder am besten 5!"
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_private_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "john_private_fruit",
+                    "background": "john_private_fruit.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Stärke dich und erfrische deine Sinne."
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_private_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "john_private_door",
+                    "background": "john_private_door.jpeg",
+                    "puzzle": "john_private_room",
+                    "objects": [
+                        {
+                            "id": "john_private_door_door",
+                            "x": 0.4701,
+                            "y": 0.4577,
+                            "width": 0.1690,
+                            "height": 0.4562
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_private_room"
+                            }
+                        ],
+                        "john_private_door_door": [
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "john_solved_private_room",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "stage_loaded",
+                                    "stage": "john_solved_private_room"
+                                },
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_PRIVATE_ROOM_TO_ELEVATORS",
+                                "code": "SERVICE_PRIVATE_ROOM_TO_ELEVATORS"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "john_solved_private_room",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Das ging überraschend schnell! Da konntest du dich aber früh losreißen von deinen Lieben. Die anderen beiden sind nicht so schnell. Jetzt bist du also vorne! Nutze deinen Vorsprung weise! Du kennst den Lageplan – weit ist der Weg nicht mehr ..."
                 }
             ],
             "scenes": []
