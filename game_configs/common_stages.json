@@ -2283,27 +2283,33 @@
                     "id": "open_room",
                     "background": "open_room.jpeg",
                     "puzzle": "open_room",
+                    "wrong_code_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Du kannst ruhig weiter raten, aber die Tür ist offen."
+                        }
+                    ],
                     "objects": [
                         {
                             "id": "open_room_door1",
-                            "x": 0.2909,
-                            "y": 0.4909,
+                            "x": 0.2883,
+                            "y": 0.4426,
                             "width": 0.2353,
-                            "height": 0.8792
+                            "height": 0.7704
                         },
                         {
                             "id": "open_room_door2",
-                            "x": 0.7520,
-                            "y": 0.4434,
-                            "width": 0.2709,
-                            "height": 0.8263
+                            "x": 0.7571,
+                            "y": 0.4615,
+                            "width": 0.2437,
+                            "height": 0.7477
                         },
                         {
                             "id": "open_room_lock",
-                            "x": 0.6548,
-                            "y": 0.9169,
-                            "width": 0.0696,
-                            "height": 0.0816
+                            "x": 0.6480,
+                            "y": 0.9524,
+                            "width": 0.0374,
+                            "height": 0.0076
                         }
                     ],
                     "interactive": {

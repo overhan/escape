@@ -289,11 +289,11 @@ function process_code(phaser_scene, puzzle, code) {
         } else if (this.readyState === 4 && this.status === 404) {
             const scene = phaser_scene.scenes[phaser_scene.game_state.current_scene];
             document.getElementById('code_input').value = '';
+            phaser_scene.sound.play('wrong_code');
             if ('wrong_code_actions' in scene) {
                 process_actions(phaser_scene, scene.wrong_code_actions);
             } else {
                 show_text(phaser_scene, "Falscher Code. Versuch's weiter!");
-                phaser_scene.sound.play('wrong_code');
             }
         }
     }
