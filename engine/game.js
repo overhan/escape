@@ -509,11 +509,14 @@ function check_guard(game_state, guard) {
     else if (guard.type === 'variable') {
         result = game_state.variables[guard.variable] === guard.value;
     }
-    else if (guard.type === 'stage_loaded') {
-        result = guard.stage in game_state.loaded_stages;
+    else if (guard.type === 'puzzle_solved') {
+        result = guard.puzzle in game_state.correct_codes;
     }
     else if (guard.type === 'scene_visited') {
         result = guard.scene in game_state.visited_scenes;
+    }
+    else if (guard.type === 'stage_loaded') {
+        result = guard.stage in game_state.loaded_stages;
     }
 
     if (guard.not) {
