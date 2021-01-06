@@ -162,8 +162,8 @@
                         "alex_cell_door": [
                             {
                                 "guard": {
-                                    "type": "stage_loaded",
-                                    "stage": "floor_cells",
+                                    "type": "puzzle_solved",
+                                    "puzzle": "alex_wall",
                                     "not": true
                                 },
                                 "type": "show_text",
@@ -171,8 +171,8 @@
                             },
                             {
                                 "guard": {
-                                    "type": "stage_loaded",
-                                    "stage": "floor_cells"
+                                    "type": "puzzle_solved",
+                                    "puzzle": "alex_wall"
                                 },
                                 "type": "go_to_scene",
                                 "scene": "floor_cells"
@@ -193,16 +193,16 @@
                         "left": [
                             {
                                 "guard": {
-                                    "type": "stage_loaded",
-                                    "stage": "alex_opened_cell_box"
+                                    "type": "puzzle_solved",
+                                    "puzzle": "alex_box"
                                 },
                                 "type": "go_to_scene",
                                 "scene": "alex_cell_box_open"
                             },
                             {
                                 "guard": {
-                                    "type": "stage_loaded",
-                                    "stage": "alex_opened_cell_box",
+                                    "type": "puzzle_solved",
+                                    "puzzle": "alex_box",
                                     "not": true
                                 },
                                 "type": "go_to_scene",
@@ -310,8 +310,8 @@
                         "alex_cell_door": [
                             {
                                 "guard": {
-                                    "type": "stage_loaded",
-                                    "stage": "floor_cells",
+                                    "type": "puzzle_solved",
+                                    "puzzle": "alex_wall",
                                     "not": true
                                 },
                                 "type": "show_text",
@@ -319,8 +319,8 @@
                             },
                             {
                                 "guard": {
-                                    "type": "stage_loaded",
-                                    "stage": "floor_cells"
+                                    "type": "puzzle_solved",
+                                    "puzzle": "alex_wall"
                                 },
                                 "type": "go_to_scene",
                                 "scene": "floor_cells"
@@ -402,24 +402,6 @@
                     }
                 },
                 {
-                    "id": "alex_death_room_open",
-                    "background": "alex_death_room_open.jpeg",
-                    "interactive": {
-                        "alex_death_room_window": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "alex_death_window_open"
-                            }
-                        ],
-                        "alex_death_room_valves": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "alex_death_valves"
-                            }
-                        ]
-                    }
-                },
-                {
                     "id": "alex_death_valves",
                     "background": "alex_death_valves.jpeg",
                     "puzzle": "alex_death_valves",
@@ -442,8 +424,8 @@
                         "left": [
                             {
                                 "guard": {
-                                    "type": "stage_loaded",
-                                    "stage": "alex_opened_death_window",
+                                    "type": "puzzle_solved",
+                                    "puzzle": "alex_death_window",
                                     "not": true
                                 },
                                 "type": "go_to_scene",
@@ -451,8 +433,8 @@
                             },
                             {
                                 "guard": {
-                                    "type": "stage_loaded",
-                                    "stage": "alex_opened_death_window"
+                                    "type": "puzzle_solved",
+                                    "puzzle": "alex_death_window"
                                 },
                                 "type": "go_to_scene",
                                 "scene": "alex_death_room_open"
@@ -533,16 +515,16 @@
                 },
                 {
                     "guard": {
-                        "type": "stage_loaded",
-                        "stage": "alex_solved_death_valves"
+                        "type": "puzzle_solved",
+                        "puzzle": "alex_death_valves"
                     },
                     "type": "show_text",
                     "text": "Die Luke ist auf! Schnell raus mit dir. Die anderen waren schon wieder einen Tick schneller als du. Es ist auch schon über die Hälfte des Weges geschafft, also leg nochmal einen Zahn zu!!"
                 },
                 {
                     "guard": {
-                        "type": "stage_loaded",
-                        "stage": "alex_solved_death_valves",
+                        "type": "puzzle_solved",
+                        "puzzle": "alex_death_valves",
                         "not": true
                     },
                     "type": "show_text",
@@ -550,6 +532,24 @@
                 }
             ],
             "scenes": [
+                {
+                    "id": "alex_death_room_open",
+                    "background": "alex_death_room_open.jpeg",
+                    "interactive": {
+                        "alex_death_room_window": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_death_window_open"
+                            }
+                        ],
+                        "alex_death_room_valves": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "alex_death_valves"
+                            }
+                        ]
+                    }
+                },
                 {
                     "id": "alex_death_window_open",
                     "background": "alex_death_window_open.jpeg",
@@ -563,8 +563,8 @@
                         "alex_death_window_window": [
                             {
                                 "type": "enter_code",
-                                "puzzle": "SERVICE_DEATH_ROOM_TO_PILLARS",
-                                "code": "SERVICE_DEATH_ROOM_TO_PILLARS"
+                                "puzzle": "SERVICE_TO_PILLARS",
+                                "code": "SERVICE_TO_PILLARS"
                             }
                         ]
                     }
@@ -757,8 +757,8 @@
                         "alex_private_door_door": [
                             {
                                 "guard": {
-                                    "type": "stage_loaded",
-                                    "stage": "alex_solved_private_room",
+                                    "type": "puzzle_solved",
+                                    "puzzle": "alex_private_room",
                                     "not": true
                                 },
                                 "type": "show_text",
@@ -766,8 +766,8 @@
                             },
                             {
                                 "guard": {
-                                    "type": "stage_loaded",
-                                    "stage": "alex_solved_private_room"
+                                    "type": "puzzle_solved",
+                                    "puzzle": "alex_private_room"
                                 },
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_PRIVATE_ROOM_TO_ELEVATORS",
