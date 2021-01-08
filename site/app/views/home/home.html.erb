@@ -1,23 +1,35 @@
 <section class="tm-content tm-about">
-  <h2 class="mb-5 tm-content-title">Herzlich willkommen bei Overhan-Escape!</h2>
+  <h2 class="mb-5 tm-content-title">Herzlich willkommen bei Overhan Escape!</h2>
   <p>Wir freuen uns sehr, dass du dich für einen unserer Escape Rooms entschieden hast und wünschen dir viel Vergnügen beim Knacken der Rätsel.</p>
   <hr class="mb-4">
   <div class="media my-3">
     <i class="media-icon fas fa-euro-sign fa-3x p-3 mr-4"></i>
     <div class="media-body">
-      <p>Als erstes musst du einen Zugangscode für das Spiel <a class="link" href="<%= checkout_path %>">kaufen</a>. Der Code kostet <%= Setting.code_price %> € pro Spiel und du kannst ihn an beliebig viele Freunde verschicken, damit ihr zusammen spielen könnt. Wir empfehlen eine Teilnahme ab 12 Jahren. Der Code berechtigt zum einmaligen Spielen und seine Gültigkeit erlischt eine Stunde nach Beendigung des Spiels.</p>
+      <p>
+        Als erstes musst du einen Zugangscode für das Spiel <a class="link" href="<%= checkout_path %>">kaufen</a>. Der Code kostet je nach
+        Schwierigkeitsgrad und gewähltem Charakter <%= Setting.code_price_easy %> € (leicht), <%= Setting.code_price %> € (mittel) oder <%= Setting.code_price_difficult %> € (schwer)
+        pro Spiel. Du kannst ihn an beliebig viele Freunde verschicken, damit ihr zusammen spielen könnt.
+        Wir empfehlen eine Teilnahme ab 12 Jahren. Der Code berechtigt zum einmaligen Spielen und seine
+        Gültigkeit erlischt eine halbe Stunde nach Beendigung des Spiels.
+      </p>
     </div> 
   </div>
   <div class="media my-3">
     <i class="media-icon fas fa-comments fa-3x p-3 mr-4"></i>
     <div class="media-body">
-      <p>Damit ihr von unterschiedlichen Orten aus zusammen spielen könnt, empfehlen wir eine parallele Skype- oder Zoom-Konferenz. Damit der Sound bei allen Spielenden hörbar bleibt, solltet Ihr das Browserfenster (am besten Chrome oder Firefox) im Hintergrund offenlassen und nicht schließen. </p>
+      <p>
+        Damit ihr von unterschiedlichen Orten aus zusammen spielen könnt, empfehlen wir eine parallele
+        Video-Konferenz (etwa mit ZOOM). Damit der Sound bei allen Spielenden hörbar bleibt, solltet Ihr
+        das Browserfenster (am besten Chrome oder Firefox) im Hintergrund offenlassen und nicht
+        schließen. Setzt am besten auch jeweils Kopfhörer auf – sonst hört ihr Texte und Musik womöglich mehrfach ;)
+      </p>
     </div> 
   </div>
   <div class="media my-3">
     <i class="media-icon fas fa-question fa-3x p-3 mr-4"></i>
     <div class="media-body">
-      <p>Wir haben uns bemüht, möglichst vielfältige Rätsel einzubauen, so dass für jeden etwas dabei ist.
+      <p>
+        Wir haben uns bemüht, möglichst vielfältige Rätsel einzubauen, so dass für jeden etwas dabei ist.
         Wenn du bei einem Rätsel nicht weiterweißt, soll das kein Grund sein, das Handtuch werfen zu müssen! Für jedes Rätsel gibt es zwei Hinweise als Hilfestellung (markiert als Symbole: ? und ??). Und wenn das auch nicht helfen sollte, dann findest du unter dem Ausrufezeichen (!) des Rätsels Lösung.
       </p>
     </div> 
@@ -25,7 +37,11 @@
   <div class="media my-3">
     <i class="media-icon fas fa-clock fa-3x p-3 mr-4"></i>
     <div class="media-body">
-      <p>Das Spiel dauert je nach Erfahrung und Gruppengröße etwa 60-90 Minuten.</p>
+      <p>
+        Das Spiel dauert je nach Erfahrung, Gruppengröße und gewähltem Charakter unterschiedlich lange:
+        Alex (leicht) dauert etwa 60-90 Minuten, John (mittel) etwa 90-120 Minuten und Emma (schwer) 120
+        Minuten und länger. Wähle selbst, auf welche Reise du gehen und welcher der Figuren du helfen möchtest!
+      </p>
     </div>
   </div>
   <div class="media my-3">
