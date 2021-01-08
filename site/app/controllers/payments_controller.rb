@@ -8,7 +8,7 @@ class PaymentsController < ApplicationController
           unit_amount: (Setting.code_price.to_f.round(2) * 100).to_i,
           currency: 'eur',
           product_data: {
-            name: 'Overhan-Escape Code',
+            name: 'Overhan Escape Code',
             #images: ['https://i.imgur.com/EHyR2nP.png'],
           },
         },

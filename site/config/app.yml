@@ -1,6 +1,8 @@
 # config/app.yml for rails-settings-cached
 defaults: &defaults
-  code_price: 9.99
+  code_price_easy: 9.99
+  code_price: 12.99
+  code_price_difficult: 14.99
   info_email: info.overhan.escape@gmail.com
 
 development:
