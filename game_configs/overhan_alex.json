@@ -33,12 +33,12 @@
             ]
         },
         "alex_private_room": {
-            "code": "ADEDG",
+            "code": "423546",
             "stage": "alex_solved_private_room",
             "hints": [
-                "Hast du die Tonspur schon entdeckt?",
-                "Hör dir die Akkorde genau an. Erkennst du sie? Sonst steht da ja noch die Gitarre ...",
-                "Es sind fünf Akkorde, die sich immer wieder wiederholen: ADEDG. Du kannst sie mit den Saiten der Gitarre abgleichen. Der Code lautet also: ADEDG."
+                "Hast du die Tonspur auf der Gitarre schon entdeckt? Auch die Saiten lassen sich anspielen ...",
+                "Ein Klick auf die einzelnen Saiten erzeugt Töne, die auch in der Melodie der Tonspur zu hören sind. Hör genau hin und ordne die Saiten der Melodie nach.",
+                "Um die richtige Melodie zu erzeugen, müssen die Saiten in dieser Reihenfolge gespielt werden: 423546. Das ist die Lösung."
             ]
         }
     },
@@ -502,6 +502,38 @@
                 "alex_private": [
                     "alex_private.ogg",
                     "alex_private.mp3"
+                ],
+                "background_alex_private": [
+                    "background_alex_private.ogg",
+                    "background_alex_private.mp3"
+                ],
+                "alex_private_guitar_tune": [
+                    "alex_private_guitar_tune.ogg",
+                    "alex_private_guitar_tune.mp3"
+                ],
+                "alex_private_guitar_1": [
+                    "alex_private_guitar_1.ogg",
+                    "alex_private_guitar_1.mp3"
+                ],
+                "alex_private_guitar_2": [
+                    "alex_private_guitar_2.ogg",
+                    "alex_private_guitar_2.mp3"
+                ],
+                "alex_private_guitar_3": [
+                    "alex_private_guitar_3.ogg",
+                    "alex_private_guitar_3.mp3"
+                ],
+                "alex_private_guitar_4": [
+                    "alex_private_guitar_4.ogg",
+                    "alex_private_guitar_4.mp3"
+                ],
+                "alex_private_guitar_5": [
+                    "alex_private_guitar_5.ogg",
+                    "alex_private_guitar_5.mp3"
+                ],
+                "alex_private_guitar_6": [
+                    "alex_private_guitar_6.ogg",
+                    "alex_private_guitar_6.mp3"
                 ]
             },
             "load_actions": [
@@ -528,6 +560,13 @@
                         {
                             "type": "play_audio",
                             "audio": "alex_private"
+                        },
+                        {
+                            "type": "set_background_music",
+                            "audio": "background_alex_private",
+                            "audio_config": {
+                                "volume": 0.2
+                            }
                         }
                     ],
                     "objects": [
@@ -650,11 +689,104 @@
                 {
                     "id": "alex_private_guitar",
                     "background": "alex_private_guitar.jpeg",
+                    "objects": [
+                        {
+                            "id": "alex_private_guitar_sticker",
+                            "x": 0.2756,
+                            "y": 0.8082,
+                            "width": 0.1231,
+                            "height": 0.2628
+                        },
+                        {
+                            "id": "alex_private_guitar_1",
+                            "x": 0.4263,
+                            "y": 0.1994,
+                            "width": 0.0170,
+                            "height": 0.3958
+                        },
+                        {
+                            "id": "alex_private_guitar_2",
+                            "x": 0.4531,
+                            "y": 0.1994,
+                            "width": 0.0195,
+                            "height": 0.3958
+                        },
+                        {
+                            "id": "alex_private_guitar_3",
+                            "x": 0.4786,
+                            "y": 0.1986,
+                            "width": 0.0229,
+                            "height": 0.3943
+                        },
+                        {
+                            "id": "alex_private_guitar_4",
+                            "x": 0.5045,
+                            "y": 0.1964,
+                            "width": 0.0204,
+                            "height": 0.3927
+                        },
+                        {
+                            "id": "alex_private_guitar_5",
+                            "x": 0.5325,
+                            "y": 0.1949,
+                            "width": 0.0238,
+                            "height": 0.3897
+                        },
+                        {
+                            "id": "alex_private_guitar_6",
+                            "x": 0.5588,
+                            "y": 0.1949,
+                            "width": 0.0170,
+                            "height": 0.3897
+                        }
+                    ],
                     "interactive": {
                         "left": [
                             {
                                 "type": "go_to_scene",
                                 "scene": "alex_private_room"
+                            }
+                        ],
+                        "alex_private_guitar_sticker": [
+                            {
+                                "type": "play_audio",
+                                "audio": "alex_private_guitar_tune"
+                            }
+                        ],
+                        "alex_private_guitar_1": [
+                            {
+                                "type": "play_audio",
+                                "audio": "alex_private_guitar_1"
+                            }
+                        ],
+                        "alex_private_guitar_2": [
+                            {
+                                "type": "play_audio",
+                                "audio": "alex_private_guitar_2"
+                            }
+                        ],
+                        "alex_private_guitar_3": [
+                            {
+                                "type": "play_audio",
+                                "audio": "alex_private_guitar_3"
+                            }
+                        ],
+                        "alex_private_guitar_4": [
+                            {
+                                "type": "play_audio",
+                                "audio": "alex_private_guitar_4"
+                            }
+                        ],
+                        "alex_private_guitar_5": [
+                            {
+                                "type": "play_audio",
+                                "audio": "alex_private_guitar_5"
+                            }
+                        ],
+                        "alex_private_guitar_6": [
+                            {
+                                "type": "play_audio",
+                                "audio": "alex_private_guitar_6"
                             }
                         ]
                     }
@@ -708,7 +840,7 @@
             "load_actions": [
                 {
                     "type": "show_text",
-                    "text": "Das ging überraschend schnell! Da konntest du dich aber früh losreißen von deiner musikalischen Leidenschaft. Die anderen beiden sind nicht so schnell. Jetzt bist du also vorne! Nutze deinen Vorsprung weise! Du kennst den Lageplan – weit ist der Weg nicht mehr ..."
+                    "text": "Das ging überraschend schnell! Da konntest du dich aber früh losreißen von deiner musikalischen Leidenschaft. Die anderen beiden sind nicht so schnell. Jetzt bist du also vorne! Nutze deinen Vorsprung weise!"
                 }
             ],
             "scenes": []
