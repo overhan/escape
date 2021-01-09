@@ -1601,24 +1601,24 @@
                     "objects": [
                         {
                             "id": "private_doors_john",
-                            "x": 0.1860,
-                            "y": 0.5536,
-                            "width": 0.2225,
-                            "height": 0.7900
+                            "x": 0.1868,
+                            "y": 0.4592,
+                            "width": 0.1902,
+                            "height": 0.6798
                         },
                         {
                             "id": "private_doors_emma",
-                            "x": 0.6548,
-                            "y": 0.4796,
-                            "width": 0.0747,
-                            "height": 0.4789
+                            "x": 0.6565,
+                            "y": 0.3973,
+                            "width": 0.0204,
+                            "height": 0.4381
                         },
                         {
                             "id": "private_doors_alex",
-                            "x": 0.8578,
-                            "y": 0.4894,
-                            "width": 0.1750,
-                            "height": 0.4018
+                            "x": 0.8607,
+                            "y": 0.4177,
+                            "width": 0.1520,
+                            "height": 0.4366
                         }
                     ],
                     "interactive": {
