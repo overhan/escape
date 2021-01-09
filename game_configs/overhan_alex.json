@@ -27,18 +27,9 @@
             "code": "23679",
             "stage": "alex_solved_death_valves",
             "hints": [
-                "Jede Farbe erhält eine Zahl zwischen 1-9 nach den Vorgaben auf dem grauen Kasten.",
+                "Jede Farbe erhält eine Zahl zwischen 1-9 nach den Vorgaben auf dem grauen Kasten. Die beiden Kreise mit Fragezeichen stehen jeweils für eine der Farben.",
                 "Die 5 weißen Striche werden immer größer. Vielleicht musst du die Zahlen der Reihenfolge nach ordnen?",
                 "Lila = 6, Grün = 9, Grau = 7, Rot = 2, Gelb = 3; in aufsteigender Reihenfolge ergibt das dann die Lösung 23679."
-            ]
-        },
-        "alex_death_window": {
-            "code": "RGLGG",
-            "stage": "alex_opened_death_window",
-            "hints": [
-                "Du brauchst die Lösung des anderen Rätsels für diese Lösung.",
-                "Alle Wörter beginnen mit Großbuchstaben. Musst du vielleicht die ersten Buchstaben von bestimmten Wörtern eingeben? Und warum sind die Buchstaben bunt?",
-                "Die gesuchten Wörter sind die Farben aus dem ersten Rätsel. Von den Farben ist jeweils der ERSTE Buchstabe wichtig. Die Reihenfolge entspricht derjenigen aus dem ersten Rätsel: Rot - Gelb - Lila - Grau - Grün. Die Lösung ist also: RGLGG"
             ]
         },
         "alex_private_room": {
@@ -373,10 +364,10 @@
                     "objects": [
                         {
                             "id": "alex_death_room_window",
-                            "x": 0.7564,
-                            "y": 0.3840,
-                            "width": 0.2564,
-                            "height": 0.3947
+                            "x": 0.7610,
+                            "y": 0.3285,
+                            "width": 0.1834,
+                            "height": 0.1918
                         },
                         {
                             "id": "alex_death_room_valves",
@@ -389,8 +380,21 @@
                     "interactive": {
                         "alex_death_room_window": [
                             {
+                                "guard": {
+                                    "type": "puzzle_solved",
+                                    "puzzle": "alex_death_valves",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Luke ist verschlossen."
+                            },
+                            {
+                                "guard": {
+                                    "type": "puzzle_solved",
+                                    "puzzle": "alex_death_valves"
+                                },
                                 "type": "go_to_scene",
-                                "scene": "alex_death_window_closed"
+                                "scene": "alex_death_room_open"
                             }
                         ],
                         "alex_death_room_valves": [
@@ -424,8 +428,8 @@
                         "left": [
                             {
                                 "guard": {
-                                    "type": "puzzle_solved",
-                                    "puzzle": "alex_death_window",
+                                    "type": "scene_visited",
+                                    "scene": "alex_death_room_open",
                                     "not": true
                                 },
                                 "type": "go_to_scene",
@@ -433,8 +437,8 @@
                             },
                             {
                                 "guard": {
-                                    "type": "puzzle_solved",
-                                    "puzzle": "alex_death_window"
+                                    "type": "scene_visited",
+                                    "scene": "alex_death_room_open"
                                 },
                                 "type": "go_to_scene",
                                 "scene": "alex_death_room_open"
@@ -459,40 +463,6 @@
                             }
                         ]
                     }
-                },
-                {
-                    "id": "alex_death_window_closed",
-                    "background": "alex_death_window_closed.jpeg",
-                    "puzzle": "alex_death_window",
-                    "wrong_code_actions": [
-                        {
-                            "type": "show_text",
-                            "text": "Falscher Code! Die Luke bleibt verschlossen!"
-                        }
-                    ],
-                    "objects": [
-                        {
-                            "id": "alex_death_window_window",
-                            "x": 0.5037,
-                            "y": 0.2693,
-                            "width": 0.3598,
-                            "height": 0.4107
-                        }
-                    ],
-                    "interactive": {
-                        "left": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "alex_death_room_closed"
-                            }
-                        ],
-                        "alex_death_window_window": [
-                            {
-                                "type": "show_text",
-                                "text": "Die Luke ist verschlossen!"
-                            }
-                        ]
-                    }
                 }
             ]
         },
@@ -501,34 +471,7 @@
             "load_actions": [
                 {
                     "type": "show_text",
-                    "text": "Glück gehabt. Das Wasser ist erstmal gestoppt. Für den Moment bleibst du noch am Leben. Jetzt musst du nur noch schnell hier rausfinden ..."
-                }
-            ],
-            "scenes": []
-        },
-        {
-            "id": "alex_opened_death_window",
-            "load_actions": [
-                {
-                    "type": "go_to_scene",
-                    "scene": "alex_death_window_open"
-                },
-                {
-                    "guard": {
-                        "type": "puzzle_solved",
-                        "puzzle": "alex_death_valves"
-                    },
-                    "type": "show_text",
-                    "text": "Die Luke ist auf! Schnell raus mit dir. Die anderen waren schon wieder einen Tick schneller als du. Es ist auch schon über die Hälfte des Weges geschafft, also leg nochmal einen Zahn zu!!"
-                },
-                {
-                    "guard": {
-                        "type": "puzzle_solved",
-                        "puzzle": "alex_death_valves",
-                        "not": true
-                    },
-                    "type": "show_text",
-                    "text": "Beeindruckend, du kannst jetzt rauskommen. Aber wäre es nicht sicherer, das Wasser noch zu stoppen?"
+                    "text": "Glück gehabt: Das Wasser ist gestoppt. Für den Moment bleibst du noch am Leben. Auch die Luke wurde durch den Drehmechanismus entriegelt. Die anderen waren aber schon wieder einen Tick schneller. Es ist schon über die Hälfte des Weges geschafft, also leg nochmal einen Zahn zu!"
                 }
             ],
             "scenes": [
@@ -538,33 +481,15 @@
                     "interactive": {
                         "alex_death_room_window": [
                             {
-                                "type": "go_to_scene",
-                                "scene": "alex_death_window_open"
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_TO_PILLARS",
+                                "code": "SERVICE_TO_PILLARS"
                             }
                         ],
                         "alex_death_room_valves": [
                             {
                                 "type": "go_to_scene",
                                 "scene": "alex_death_valves"
-                            }
-                        ]
-                    }
-                },
-                {
-                    "id": "alex_death_window_open",
-                    "background": "alex_death_window_open.jpeg",
-                    "interactive": {
-                        "left": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "alex_death_room_open"
-                            }
-                        ],
-                        "alex_death_window_window": [
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_TO_PILLARS",
-                                "code": "SERVICE_TO_PILLARS"
                             }
                         ]
                     }
