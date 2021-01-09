@@ -859,47 +859,35 @@
             "id": "fanout",
             "load_actions": [
                 {
-                    "guard": {
-                        "type": "variable",
-                        "variable": "character",
-                        "value": "alex"
-                    },
                     "type": "blocking_text",
-                    "text": "Sehr gut! Aber dieses Rätsel war auch noch nicht besonders schwer. Und die anderen beiden sind noch vor dir. Du solltest also langsam mal einen Zahn zulegen!<br><br>Für dich geht es nun in den Innenhof.",
+                    "text": "Sehr gut! Aber die anderen beiden sind noch immer vor dir. Du solltest also langsam mal einen Zahn zulegen!",
                     "next": [
                         {
+                            "guard": {
+                                "type": "variable",
+                                "variable": "character",
+                                "value": "alex"
+                            },
                             "type": "enter_code",
                             "puzzle": "SERVICE_TO_COURTYARD",
                             "code": "SERVICE_TO_COURTYARD"
-                        }
-                    ]
-                },
-                {
-                    "guard": {
-                        "type": "variable",
-                        "variable": "character",
-                        "value": "john"
-                    },
-                    "type": "blocking_text",
-                    "text": "Sehr gut! Aber dieses Rätsel war auch noch nicht besonders schwer. Und die anderen beiden sind noch vor dir. Du solltest also langsam mal einen Zahn zulegen!<br><br>Für dich geht es nun zu einem weiteren Lageplan.",
-                    "next": [
+                        },
                         {
+                            "guard": {
+                                "type": "variable",
+                                "variable": "character",
+                                "value": "john"
+                            },
                             "type": "enter_code",
                             "puzzle": "SERVICE_TO_DARK_ROOM",
                             "code": "SERVICE_TO_DARK_ROOM"
-                        }
-                    ]
-                },
-                {
-                    "guard": {
-                        "type": "variable",
-                        "variable": "character",
-                        "value": "emma"
-                    },
-                    "type": "blocking_text",
-                    "text": "Sehr gut! Aber dieses Rätsel war auch noch nicht besonders schwer. Und die anderen beiden sind noch vor dir. Du solltest also langsam mal einen Zahn zulegen!<br><br>Zeit, den Schwierigkeitsgrad etwas anzuziehen. Mal sehen, ob du das Rästel im nächsten Raum auch so schnell lösen kannst.",
-                    "next": [
+                        },
                         {
+                            "guard": {
+                                "type": "variable",
+                                "variable": "character",
+                                "value": "emma"
+                            },
                             "type": "enter_code",
                             "puzzle": "SERVICE_TO_VALENTINE_ROOM",
                             "code": "SERVICE_TO_VALENTINE_ROOM"

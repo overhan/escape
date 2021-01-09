@@ -72,7 +72,7 @@
             "hints": [
                 "Hier ist logisches Denken gefragt. Kannst du die Zahlenreihen logisch ergänzen?",
                 "Die ersten beiden Reihen werden dir nicht so schwer gefallen sein. Die letzte Reihe steht nicht ohne Grund in Buchstaben ausgeschrieben da. Fällt dir was auf?",
-                "Die erste Reihe wird aufsteigend gezählt. Es fehlt die 6.<br><br>Die zweite Reihe löst sich durch abwechselnd +3 und -2. Es fehlt die 8.<br><br>Die letzte Reihe ist alphabethisch geordnet: acht, drei, eins, fünf, neun und als nächstes kommt die sechs."
+                "Die erste Reihe wird aufsteigend gezählt. Es fehlt die 6.<br><br>Die zweite Reihe löst sich durch abwechselnd +3 und -2. Es fehlt die 8.<br><br>Die letzte Reihe ist alphabethisch geordnet: acht, drei, eins, fünf, neun und als nächstes kommt die sechs. Die Lösung ist also 686."
             ]
         },
         "john_death3": {
@@ -688,7 +688,7 @@
                     "first_entry_actions": [
                         {
                             "type": "show_text",
-                            "text": "Hey John, du Riese! Du bist zwar leicht an deinen Schlüssel herangekommen, aber dies ist dein persönlicher Todesraum! Mit deinem Betreten hast du den Mechanismus einer Pumpe ausgelöst, die deinem Raum langsam den Sauerstoff entzieht. Wenn du die Rätsel nicht rechtzeitig löst, wirst du jämmerlich ersticken. Die Uhr tickt! Aber vielleicht bist du ja schnell genug und kannst deinem Schicksal entkommen. Ich lehne mich mal zurück und schaue auf meinen Monitoren zu. Auch, wie die anderen beiden sich in ihren Räumen schlagen ..."
+                            "text": "Hey John, du Riese! Du bist zwar leicht an deinen Schlüssel herangekommen, aber dies ist dein persönlicher Todesraum! Mit deinem Betreten hast du den Mechanismus einer Pumpe ausgelöst, die deinem Raum langsam den Sauerstoff entzieht. Wenn du die Rätsel nicht rechtzeitig löst, wirst du jämmerlich ersticken. Die Uhr tickt! Aber vielleicht bist du ja schnell genug und kannst deinem Schicksal entkommen. Ich lehne mich erst mal zurück und schaue auf meinen Monitoren zu. Auch, wie die anderen beiden sich in ihren Räumen schlagen ..."
                         },
                         {
                             "type": "play_audio",
@@ -1090,7 +1090,7 @@
                     "first_entry_actions": [
                         {
                             "type": "show_text",
-                            "text": "Hallo John! Willkommen in deinem Zimmer! Nimm dir was zu Essen und was zu Trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Siehst du die Fotos von deinen Lieben? Und deine berufliche Auszeichnung? Ist all das nicht Grund genug als erstes beim Fahrstuhl anzukommen? Aber so leicht lässt sich die Tür nicht öffnen ..."
+                            "text": "Hallo John! Willkommen in deinem Zimmer! Nimm dir was zu Essen und was zu Trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Siehst du die Fotos von deinen Lieben? Und deine berufliche Auszeichnung? Ist all das nicht Grund genug als erstes beim Fahrstuhl anzukommen? Aber so leicht lässt die Tür sich nicht öffnen ..."
                         },
                         {
                             "type": "play_audio",
