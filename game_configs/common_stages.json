@@ -2450,39 +2450,40 @@
             "scenes": [
                 {
                     "id": "SERVICE_before_epilogue",
-                    "background": "black_pixel.png",
+                    "background": "overhan_factory.jpeg",
                     "first_entry_actions": [
-                        {
-                            "guard": {
-                                "type": "variable",
-                                "variable": "character",
-                                "value": "alex"
-                            },
-                            "type": "go_to_scene",
-                            "scene": "epilogue_alex"
-                        },
-                        {
-                            "guard": {
-                                "type": "variable",
-                                "variable": "character",
-                                "value": "john"
-                            },
-                            "type": "go_to_scene",
-                            "scene": "epilogue_john"
-                        },
-                        {
-                            "guard": {
-                                "type": "variable",
-                                "variable": "character",
-                                "value": "emma"
-                            },
-                            "type": "go_to_scene",
-                            "scene": "epilogue_emma"
-                        },
                         {
                             "type": "blocking_text",
                             "text": "Herzlichen Glückwunsch! Du hast es zurück in die Freiheit geschafft! Du darfst zurück in dein altes Leben.<br><br>Beschließt du, von nun an kein weiteres Risiko einzugehen und dich an die Regeln von Overhan-City zu halten?<br><br>Oder hat dir der Weg durch das Gebäude Mut gemacht und du beschließt, es nun direkt mit dem Tyrannen Murtnez Emhi aufzunehmen?",
-                            "next": []
+                            "next": [
+                                {
+                                    "guard": {
+                                        "type": "variable",
+                                        "variable": "character",
+                                        "value": "alex"
+                                    },
+                                    "type": "go_to_scene",
+                                    "scene": "epilogue_alex"
+                                },
+                                {
+                                    "guard": {
+                                        "type": "variable",
+                                        "variable": "character",
+                                        "value": "john"
+                                    },
+                                    "type": "go_to_scene",
+                                    "scene": "epilogue_john"
+                                },
+                                {
+                                    "guard": {
+                                        "type": "variable",
+                                        "variable": "character",
+                                        "value": "emma"
+                                    },
+                                    "type": "go_to_scene",
+                                    "scene": "epilogue_emma"
+                                }
+                            ]
                         },
                         {
                             "type": "play_audio",
@@ -2511,17 +2512,17 @@
                     "objects": [
                         {
                             "id": "epilogue_boring_life",
-                            "x": 0.3,
-                            "y": 0.6,
-                            "width": 0.14,
-                            "height": 0.21
+                            "x": 0.2497,
+                            "y": 0.6375,
+                            "width": 0.3312,
+                            "height": 0.3263
                         },
                         {
                             "id": "epilogue_rebel",
-                            "x": 0.7,
-                            "y": 0.6,
-                            "width": 0.14,
-                            "height": 0.21
+                            "x": 0.7491,
+                            "y": 0.6375,
+                            "width": 0.3295,
+                            "height": 0.3293
                         }
                     ]
                 },
