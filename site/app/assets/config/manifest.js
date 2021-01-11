@@ -8,3 +8,5 @@
 //= link intro.css
 //= link intro.ogg
 //= link intro.mp3
+//= link intro_bg.ogg
+//= link intro_bg.mp3

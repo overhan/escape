@@ -368,3 +368,39 @@ section {
     width: 80px;
   }
 }
+
+#choose-game-section {
+  .characters {
+    display: flex;
+    .character {
+      flex-grow: 1;
+      background: none;
+      &:hover {
+        img {
+          opacity: 1;
+        }
+      }
+      &.active {
+        img {
+          opacity: 1;
+          border: 1px solid white;
+        }
+      }
+      img {
+        opacity: 0.5;
+        width: 100%;
+        border: 1px solid black;
+      }
+      p {
+        padding: 5px;
+      }
+    }
+  }
+
+  #paypal-button-container {
+    display: none;
+    background-color: white;
+    border-radius: 5px;
+    padding: 20px;
+  }
+}

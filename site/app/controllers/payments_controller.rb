@@ -1,66 +1,93 @@
+include PayPalCheckoutSdk::Orders
+
 class PaymentsController < ApplicationController
-  def checkout
+  before_action :entered_code?, only: [:success]
+
+  def create_order
+    game_id = params[:game_id]
+    game_id = 'overhan_john' unless %w{overhan_alex overhan_john overhan_emma}.include?(game_id)
+    price = case game_id
+            when 'overhan_alex'
+              Setting.code_price_easy
+            when 'overhan_john'
+              Setting.code_price
+            when 'overhan_emma'
+              Setting.code_price_difficult
+            else
+              Setting.code_price
+            end
     payment_token = UserFriendlySecureRandom.friendly_urlsafe_base64(20)
-    @session = Stripe::Checkout::Session.create({
-      payment_method_types: ['card', 'giropay', 'sofort'],
-      line_items: [{
-        price_data: {
-          unit_amount: (Setting.code_price.to_f.round(2) * 100).to_i,
-          currency: 'eur',
-          product_data: {
-            name: 'Overhan Escape Code',
-            #images: ['https://i.imgur.com/EHyR2nP.png'],
-          },
-        },
-        quantity: 1,
-      }],
-      mode: 'payment',
-      success_url: payment_success_url(payment_token: payment_token),
-      cancel_url: payment_cancel_url(payment_token: payment_token),
-    })
-    session[:stripe_session_id] = @session.id
+
+    body = {
+      application_context: {
+        brand_name: 'Overhan Escape'
+      },
+      intent: 'CAPTURE',
+      purchase_units: [
+          {
+              amount: {
+                  currency_code: 'EUR',
+                  value: price
+              },
+              description: 'Overhan Escape Code',
+              custom_id: payment_token
+          }
+      ]
+    }
+    request = OrdersCreateRequest::new
+    request.prefer("return=representation")
+    request.request_body(body)
+    response = ::PaypalClient::client.execute(request)
     session[:payment_token] = payment_token
+    session[:payment_game_id] = game_id
+    render json: response, status: 200
   end
 
-  def success
-    if session[:payment_token] == params[:payment_token]
-      @access_code = AccessCode.create(token: random_token)
-      Payment.create(
-        stripe_session_id: session[:stripe_session_id],
-        access_code_id: @access_code.id,
-        status: 'success',
-        sum: Setting.code_price.to_f
-      )
-      send_code_email
-      session[:payment_token] = nil
-      session[:stripe_session_id] = nil
-      session[:access_code] = @access_code.token
-    else
-      flash[:error] = "Ihre Zahlung war nicht erfolgreich! Bitte wenden Sie sich an die Verwaltung"
-      redirect_to root_path
-    end
-  end
+  def capture_order
+    request = OrdersCaptureRequest::new(params[:approved_order_id])
+    response = ::PaypalClient::client.execute(request)
+    order = response.result
 
-  def cancel
-    if session[:payment_token] == params[:payment_token]
+    if order.status != 'COMPLETED'
       Payment.create(
-        stripe_session_id: session[:stripe_session_id],
-        status: 'cancel',
+        paypal_order_id: order.id,
+        status: order.status,
         sum: 0.0
       )
       session[:payment_token] = nil
-      session[:stripe_session_id] = nil
+      session[:payment_game_id] = nil
+      render json: error_hash
+    else # COMPLETED
+      order = response.result.purchase_units[0].payments.captures[0]
+      if session[:payment_token] == order.custom_id
+        @access_code = AccessCode.create(token: random_token, game_id: session[:payment_game_id])
+        Payment.create(
+          paypal_order_id: order.id,
+          access_code_id: @access_code.id,
+          status: order.status,
+          sum: order.amount.value.to_f
+        )
+        send_code_email(response)
+        session[:payment_token] = nil
+        session[:payment_game_id] = nil
+        session[:access_code] = @access_code.token
+        render json: {redirect_url: '/payment_success'}
+      else
+        render json: error_hash
+      end
     end
-    redirect_to root_path
+  rescue PayPalHttp::HttpError => ioe
+    render json: error_hash
+  end
+
+  def success
   end
 
   private
 
-  def send_code_email
-    ses = Stripe::Checkout::Session.retrieve(session[:stripe_session_id])
-    customer = Stripe::Customer.retrieve(ses['customer'])
-    email = customer['email']
-    name = customer['name']
+  def send_code_email(response)
+    email = response.result.payer.email_address
+    name = response.result.payer.name.given_name
     UserMailer.code_email(email, name, @access_code.token).deliver_now
   end
 
@@ -72,5 +99,9 @@ class PaymentsController < ApplicationController
     else
       random_code
     end
+  end
+
+  def error_hash
+    {error: 'Ihre Zahlung war nicht erfolgreich! Bitte wenden Sie sich an die Verwaltung'}
   end
 end

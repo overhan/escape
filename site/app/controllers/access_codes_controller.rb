@@ -17,11 +17,8 @@ class AccessCodesController < ApplicationController
     if access_code.present?
       access_code.increment!(:entered_times) if session[:access_code] != access_code.token
       session[:access_code] = access_code.token
-      if access_code.game_id.nil?
-        redirect_to '/choose_game'
-      else
-        redirect_to "/do_choose_game?game_id=#{access_code.game_id}"
-      end
+      session[:game_id] = access_code.game_id
+      redirect_to '/intro'
       return
     end
 
