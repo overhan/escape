@@ -1803,7 +1803,10 @@
                         },
                         {
                             "type": "set_background_music",
-                            "audio": "background_elevator"
+                            "audio": "background_elevator",
+                            "audio_config": {
+                                "volume": 0.5
+                            }
                         }
                     ],
                     "objects": [
@@ -2486,10 +2489,6 @@
                             ]
                         },
                         {
-                            "type": "play_audio",
-                            "audio": "epilogue"
-                        },
-                        {
                             "type": "background_fade_tween",
                             "color": "0x000000",
                             "tween": {
@@ -2507,6 +2506,10 @@
                             "audio_config": {
                                 "volume": 0.4
                             }
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "epilogue"
                         }
                     ],
                     "objects": [

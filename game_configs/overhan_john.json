@@ -1089,19 +1089,19 @@
                     "background": "john_private_room.jpeg",
                     "first_entry_actions": [
                         {
+                            "type": "set_background_music",
+                            "audio": "background_john_private",
+                            "audio_config": {
+                                "volume": 0.25
+                            }
+                        },
+                        {
                             "type": "show_text",
                             "text": "Hallo John! Willkommen in deinem Zimmer! Nimm dir was zu Essen und was zu Trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Siehst du die Fotos von deinen Lieben? Und deine berufliche Auszeichnung? Ist all das nicht Grund genug als erstes beim Fahrstuhl anzukommen? Aber so leicht lässt die Tür sich nicht öffnen ..."
                         },
                         {
                             "type": "play_audio",
                             "audio": "john_private"
-                        },
-                        {
-                            "type": "set_background_music",
-                            "audio": "background_john_private",
-                            "audio_config": {
-                                "volume": 0.25
-                            }
                         }
                     ],
                     "objects": [
