@@ -1115,19 +1115,19 @@
                     "background": "emma_private_room.jpeg",
                     "first_entry_actions": [
                         {
+                            "type": "set_background_music",
+                            "audio": "background_emma_private",
+                            "audio_config": {
+                                "volume": 0.25
+                            }
+                        },
+                        {
                             "type": "show_text",
                             "text": "Hallo Emma! Willkommen in deinem Zimmer! Nimm dir was zu Essen und was zu Trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Vermisst du deinen Hund? Und was ist eigentlich mit deinem Lover? Da ist man gerade frisch verliebt und wird gleich auf unbestimmte Zeit voneinander getrennt. Es gibt so viele Gründe, um als erstes beim Fahrstuhl anzukommen. Aber so leicht lässt sich die Tür nicht öffnen ..."
                         },
                         {
                             "type": "play_audio",
                             "audio": "emma_private"
-                        },
-                        {
-                            "type": "set_background_music",
-                            "audio": "background_emma_private",
-                            "audio_config": {
-                                "volume": 0.5
-                            }
                         }
                     ],
                     "objects": [
@@ -1170,16 +1170,19 @@
                 {
                     "id": "emma_private_table1",
                     "background": "emma_private_table1.jpeg",
+                    "objects": [
+                        {
+                            "id": "emma_private_table1_photo",
+                            "x": 0.3830,
+                            "y": 0.2719,
+                            "width": 0.0815,
+                            "height": 0.0937
+                        }
+                    ],
                     "first_entry_actions": [
                         {
                             "type": "show_text",
                             "text": "Du kannst dir sicher sein, dass dein Lover dich vermisst."
-                        }
-                    ],
-                    "entry_actions": [
-                        {
-                            "type": "play_audio",
-                            "audio": "emma_private_puzzle"
                         }
                     ],
                     "interactive": {
@@ -1187,6 +1190,12 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "emma_private_room"
+                            }
+                        ],
+                        "emma_private_table1_photo": [
+                            {
+                                "type": "play_audio",
+                                "audio": "emma_private_puzzle"
                             }
                         ]
                     }
