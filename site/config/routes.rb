@@ -12,13 +12,13 @@ Rails.application.routes.draw do
   # Game
   get '/code', to: 'access_codes#new'
   post '/enter_code', to: 'access_codes#enter'
-  get '/choose_game', to: 'games#index'
-  get '/do_choose_game', to: 'games#do_choose_game'
+  get '/choose_game', to: 'games#choose_game'
+  get '/intro', to: 'games#intro'
 
   # Payment
-  get '/checkout', to: 'payments#checkout'
+  get '/create_order', to: 'payments#create_order'
+  get '/capture_order', to: 'payments#capture_order'
   get '/payment_success', to: 'payments#success'
-  get '/payment_cancel', to: 'payments#cancel'
 
   namespace :api do
     namespace :v1 do

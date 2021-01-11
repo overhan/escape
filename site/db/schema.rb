@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_01_04_134714) do
+ActiveRecord::Schema.define(version: 2021_01_11_071339) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -53,7 +53,7 @@ ActiveRecord::Schema.define(version: 2021_01_04_134714) do
   end
 
   create_table "payments", force: :cascade do |t|
-    t.string "stripe_session_id", null: false
+    t.string "paypal_order_id", null: false
     t.integer "access_code_id"
     t.string "status"
     t.decimal "sum"
