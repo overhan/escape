@@ -8,7 +8,7 @@
             ],
             "stage": "floor_cells",
             "hints": [
-                "Ein Strich muss umgelegt werden, damit die Rechnung aufgeht.",
+                "Gesucht wird ein 3-stelliger Zahlencode.",
                 "Auf der rechten Seite muss ein Strich weggenommen werden und in eine der Zahlen auf der linken Seite eingebaut werden.",
                 "Aus der 8 wird eine 9 (Strich von der 8 entfernen). Aus der 1 wird eine 7 (Strich bei der 1 hinzufügen). Die Rechnung lautet dann: 7 + 2 = 9. Der Code ist: 729."
             ]
@@ -39,8 +39,8 @@
             "code": "Innenhof",
             "stage": "map_solved",
             "hints": [
-                "Tja, wozu hast du wohl die Zahlen aus der Box herausgefunden?",
-                "Die Zahlen lassen sich in der Legende wiederum in Himmelsrichtungen übersetzen, die du für den Lageplan brauchst.",
+                "Tja, wozu hast du wohl die Zahlen aus der Box herausgefunden? Allerdings wird hier am Ende ein Wort gesucht.",
+                "Die Zahlen lassen sich in der Legende in Himmelsrichtungen übersetzen, die du für den Lageplan brauchst.",
                 "Die Zahlen ergeben die Richtungen: 5=N, 9=W, 1=W, 3=W, 6=S, 2=E. Folgst du diesen Richtungsanweisungen auf dem Lageplan, ausgehend von dem angegebenen Standpunkt, landest du im Innenhof. Das Lösungswort lautet also „Innenhof“."
             ]
         },
@@ -53,8 +53,8 @@
             "stage": "john_solved_death1",
             "hints": [
                 "Jedes Zeichen steht für eine Zahl.",
-                "Die Zahlen müssen sowohl waagerecht als auch senkrecht das jeweils angezeigte Ergebnis bringen. Welche Zahlen fehlen damit die Gleichung stimmt?",
-                "Das Quadrat steht für 1, der Kreis für 2, das Herz für 3 und der Stern für 4. Aus den fehlenden Symbolden ergibt sich der Code 414."
+                "Welche Zahlen müssen eingestezt werden, damit die Gleichung stimmt?",
+                "Das Quadrat steht für 1, der Kreis für 2, das Herz für 3 und der Stern für 4. Aus den fehlenden Symbolden ergibt sich der Code 414. Merk dir die Lösung für die Legende."
             ]
         },
         "john_death2": {
@@ -63,7 +63,7 @@
             "hints": [
                 "In diesem Bilderrätsel versteckt sich ein Wort.",
                 "Um das Wort herauszufinden, musst du den Anweisungen für „Schnabel“ folgen.",
-                "Kürzt man das „Schn“ von Schnabel bleibt noch „abel“.  Ersetzt man das „L“ durch ein „R“ ergibt sich das Lösungswort „aber“."
+                "Kürzt man das „Schn“ von Schnabel bleibt noch „abel“.  Ersetzt man das „L“ durch ein „R“ ergibt sich das Lösungswort „aber“. Merk dir dieses zweite Lösungswort für später."
             ]
         },
         "john_death_book": {
@@ -81,14 +81,14 @@
             "hints": [
                 "Für dieses Rätsel musst du das Buch öffnen.",
                 "Die Zeichen im Buch lassen sich so auch an der Wand wiederfinden.",
-                "Die Zeichen im Buch verraten dir, in welcher Reihenfolge du die Zeichen an der Wand miteinander verbinden musst. Dadurch ergeben sich in den vier Blöcken folgende Zahlen: 5296."
+                "Die Zeichen im Buch verraten dir, in welcher Reihenfolge du die Zeichen an der Wand miteinander verbinden musst. Dadurch ergeben sich in den vier Blöcken folgende Zahlen: 5296. Merk dir auch diese Zahlen für die Legende."
             ]
         },
         "john_death_door": {
             "code": "nun aber raus",
             "stage": "open_room",
             "hints": [
-                "Da hängt ja noch die Legende an der Wand und die wurde bisher noch nicht benutzt ...",
+                "Der Code besteht aus drei Wörtern. Hast du schon alle Rätsel geknackt und auch die Legende genutzt?",
                 "Für den Türcode musst du die Lösungen aus Rätsel 1, 2 und 3 aneinander hängen und die Lösungen von Rätsel 1 und 3 noch in der Legende übersetzen.",
                 "Lösung 1 war 414. Die 4 steht laut Legende für „N“ und die 1 für „U“. Daraus ergibt sich das Wort „nun“. Wort zwei hast du aus dem Schnabel generiert, das war „aber“. Und aus den Zahlen 5296 aus Rätsel 3 wird nach der Legende das Wort „raus“. Der Türcode lautet also: „Nun aber raus“"
             ]
@@ -936,7 +936,7 @@
                 },
                 {
                     "type": "show_text",
-                    "text": "Zugegeben, das Buch war nicht ganz so leicht zu öffnen. Nun schau, ob du mit den Infos aus dem Buch Rätsel 3 lösen kannst. Hast du noch genug Sauerstoff, oder lässt die Konzentration schon nach?"
+                    "text": "Zugegeben, das Buch war nicht ganz so leicht zu öffnen. Nun schau, ob du mit den Infos aus dem Buch Rätsel 3 lösen kannst. Eventuell lohnt es sich, die Reihenfolge der Zeichen abzumalen. Hast du noch genug Sauerstoff, oder lässt die Konzentration schon nach?"
                 }
             ],
             "scenes": [
@@ -959,7 +959,7 @@
             "load_actions": [
                 {
                     "type": "show_text",
-                    "text": "Da bist du gerade noch mal mit heiler Haut davongekommen. Aber die anderen auch – und sie waren schon wieder einen Tick schneller als du. Es ist auch schon über die Hälfte des Weges geschafft, also leg nochmal einen Zahn zu!"
+                    "text": "Die Luft ist schon ganz schön dünn geworden. Da bist du gerade noch mal mit heiler Haut davongekommen. Aber die anderen auch – und sie waren schon wieder einen Tick schneller als du. Es ist auch schon über die Hälfte des Weges geschafft, also leg nochmal einen Zahn zu!"
                 }
             ],
             "scenes": [
