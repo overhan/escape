@@ -5,7 +5,7 @@
             "code": "111",
             "stage": "floor_cells",
             "hints": [
-                "Die Frage „Wie viele?“ bezieht sich nur auf das Kreidebild.",
+                "Die Frage bezieht sich nur auf das Kreidebild. Gesucht werden drei Ziffern.",
                 "Was ist das für ein Fabelwesen? Und wie viele?",
                 "Man sieht genau einen Elf. Versuchs mal mit 111."
             ]
@@ -58,9 +58,9 @@
             "code": "8981",
             "stage": "cards",
             "hints": [
-                "Für den Türcode musst du die Summe der restlichen Räder von der Lösungszahl eines anderen Rätsels abziehen.",
-                "Übrig sind also noch die Räder mit den Zahlen 2,4,5,6,7 und 8.",
-                "9013 - (2+4+5+6+7+8) = 8981"
+                "Gesucht wird eine 4-stellige Zahl. Um an das Ergebnis zu kommen, musst du zunächst das Rätsel mit den Rädern lösen.",
+                "Die gesuchten Räder im Rätsel gehören zu den Zahlen 0, 1, 3 und 9. Übrig sind also noch 2, 4, 5, 6, 7 und 8. Die Lösung vom Räder-Rätsel lautete ja 9013. Nun nutze dieses Wissen für die Rechenaufgabe.",
+                "Gerechnet werden muss die Lösungszahl - die Summe der übrigen Räder. Also: 9013 - (2+4+5+6+7+8) = 8981"
             ]
         },
         "cards": {
@@ -77,7 +77,7 @@
             "stage": "bells_solved",
             "hints": [
                 "Du brauchst vier Ziffern für den Türcode. Und es gibt vier Papierknöllchen. In jedem Knöllchen verstecken sich die Hinweise für eine der Ziffern. Und dann gibt es ja noch dieses Klingelschild ...",
-                "Manche Nachnamen auf dem Klingelschild sind mit Wörtern aus dem Text identisch. Zufall? Wohl kaum. Schau dir an, wo genau sich die Namen auf dem Klingelschild befinden.",
+                "Manche Nachnamen auf dem Klingelschild sind mit Wörtern aus dem Text identisch. Zufall? Wohl kaum. Schau dir an, wo genau sich die Namen auf dem Klingelschild befinden. Es kann hilfreich sein, die Positionen abzuzeichnen.",
                 "Die Wörter/Namen, die du finden musstest, lauten:<br>Zettel 1: Schuster, Frische, Rot, Zeit, Güter<br>Zettel 2: Ehrlich, Höfe, Winkel, Muse, Glück, Klar<br>Zettel 3: Parat, Hauch, Kurz, Kühn, Großer<br>Zettel 4: Dreier, Richter, Henker<br>Verbindest du sie jeweils in der angegebenen Reihenfolge auf dem Klingelschild, dann ergeben sich folgende Zahlen: 9, 2, 4 und 1. Und damit hast du den Türcode! Und nun: Hereinspaziert!"
             ]
         },
@@ -85,8 +85,8 @@
             "code": "ESMDF",
             "stage": "emma_solved_private_room",
             "hints": [
-                "Hast du die Tonspur schon entdeckt?",
-                "Der Satz ist gleich. Aber die Betonung ändert sich. Der Satz besteht aus 5 Wörtern, das Lösungswort aus 5 Buchstaben.",
+                "Gesucht werden fünf Buchstaben. Hast du die Tonspur schon entdeckt?",
+                "Der Satz ist gleich. Aber die Betonung ändert sich. Höre nochmal genau hin welche Worte jeweils betont werden.",
                 "Beim ersten Mal wird das 1. Wort betont. Beim zweiten Mal das 5. Wort. Beim dritten Mal das 4. Wort, beim vierten Mal das 2. Wort und beim fünften Mal das 3. Wort. Gezählt wird immer der Anfangsbuchstabe der betonten Wörter. Der Code lautet also: ESMDF."
             ]
         }
@@ -787,7 +787,7 @@
             "load_actions": [
                 {
                     "type": "show_text",
-                    "text": "Da bist du gerade noch mal mit heiler Haut davongekommen. Aber die anderen auch – und sie waren schon wieder einen Tick schneller als du. Es ist auch schon über die Hälfte des Weges geschafft, also leg nochmal einen Zahn zu!"
+                    "text": "Es ist schon recht warm geworden, in deinem Raum. Da bist du gerade noch mal mit heiler Haut davongekommen. Aber die anderen auch – und sie waren schon wieder einen Tick schneller als du. Es ist auch schon über die Hälfte des Weges geschafft, also leg nochmal einen Zahn zu!"
                 }
             ],
             "scenes": [
