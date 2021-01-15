@@ -1144,6 +1144,13 @@
                             "y": 0.3875,
                             "width": 0.0561,
                             "height": 0.1103
+                        },
+                        {
+                            "id": "emma_private_room_dog",
+                            "x": 0.4178,
+                            "y": 0.0816,
+                            "width": 0.1274,
+                            "height": 0.1631
                         }
                     ],
                     "interactive": {
@@ -1163,6 +1170,12 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "emma_private_table2"
+                            }
+                        ],
+                        "emma_private_room_dog": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_private_dog"
                             }
                         ]
                     }
@@ -1207,6 +1220,24 @@
                         {
                             "type": "show_text",
                             "text": "Probier ruhig einen Chip. Oder besser gleich 5!"
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_private_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_private_dog",
+                    "background": "emma_private_dog.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Ich möchte noch einmal <i>betonen</i>, dass du deinem Hund auch sehr fehlst."
                         }
                     ],
                     "interactive": {
