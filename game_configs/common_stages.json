@@ -21,9 +21,9 @@
             "code": "582",
             "stage": "colors",
             "hints": [
-                "Auf den Zahnrädern sind Zahlen und Buchtstaben natürlich nicht willkürlich angeordnet.",
+                "Auf den Zahnrädern sind die Zahlen und Buchtstaben natürlich nicht willkürlich angeordnet.",
                 "Jedem Buchstaben liegt eine bestimmte Zahl gegenüber. Erkennst du den Zusammenhang?",
-                "Es handelt sich immer um den Anfangsbuchstaben der jeweiligen Zahl. Es gehlen also die Zahlen zu den Buchstaben „F“, „A“ und „Z“. Die Lösung lautet also 582."
+                "Es handelt sich immer um den Anfangsbuchstaben der jeweiligen Zahl. Es fehlen also die Zahlen zu den Buchstaben „F“, „A“ und „Z“. Die Lösung lautet also 582."
             ]
         },
         "colors": {
@@ -1798,7 +1798,7 @@
                     "first_entry_actions": [
                         {
                             "type": "blocking_text",
-                            "text": "Soso. Da hast du es also tatsächlich vor allen anderen in den Fahrstuhl geschafft. Aber natürlich wäre es zu leicht, wenn du einfach damit losfahren könntest. Du weißt ja auch noch gar nicht, in welche Etage du musst. Aber schau dich um: Auch das lässt sich herausfinden.<br><br>ACHTUNG: Nur eine Nummer bringt dich in die Freiheit, die anderen direkt wieder zurück in eine Gefängniszelle. Du hast nur <b>einen Versuch</b>, die richtige Etage auszuwählen!!!",
+                            "text": "Soso. Da hast du es also tatsächlich vor allen anderen in den Fahrstuhl geschafft. Aber natürlich wäre es zu leicht, wenn du einfach damit losfahren könntest. Du weißt ja auch noch gar nicht, in welche Etage du musst. Aber schau dich um: Auch das lässt sich herausfinden.<br><br>ACHTUNG: Dies ist das letzte Rätsel! Nur eine Nummer bringt dich in die Freiheit, die anderen direkt wieder zurück in eine Gefängniszelle. Du hast nur <b>einen Versuch</b>, die richtige Etage auszuwählen!!!",
                             "next": []
                         },
                         {
