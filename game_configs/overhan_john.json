@@ -610,6 +610,9 @@
                     "id": "map_room_map",
                     "background": "map_room_map.jpeg",
                     "puzzle": "map",
+                    "puzzle_depends_on": [
+                        "map_box"
+                    ],
                     "interactive": {
                         "left": [
                             {
@@ -788,6 +791,11 @@
                     "id": "john_death_door",
                     "background": "john_death_door.jpeg",
                     "puzzle": "john_death_door",
+                    "puzzle_depends_on": [
+                        "john_death1",
+                        "john_death2",
+                        "john_death3"
+                    ],
                     "wrong_code_actions": [
                         {
                             "type": "show_text",
@@ -886,6 +894,9 @@
                     "id": "john_death_wall3",
                     "background": "john_death_wall3.jpeg",
                     "puzzle": "john_death3",
+                    "puzzle_depends_on": [
+                        "john_death_book"
+                    ],
                     "interactive": {
                         "left": [
                             {
@@ -902,7 +913,7 @@
             "load_actions": [
                 {
                     "type": "show_text",
-                    "text": "Gut gemacht! Aber wie du lesen kannst, musst du auch noch Rästel 2 und 3 lösen!"
+                    "text": "Gut gemacht. Jetzt musst du noch Rätsel 2 und 3 lösen!"
                 }
             ],
             "scenes": []
@@ -936,7 +947,7 @@
                 },
                 {
                     "type": "show_text",
-                    "text": "Zugegeben, das Buch war nicht ganz so leicht zu öffnen. Nun schau, ob du mit den Infos aus dem Buch Rätsel 3 lösen kannst. Eventuell lohnt es sich, die Reihenfolge der Zeichen abzumalen. Hast du noch genug Sauerstoff, oder lässt die Konzentration schon nach?"
+                    "text": "Zugegeben, das Buch war nicht ganz so leicht zu öffnen. Nun schau, ob du mit den Infos aus dem Buch Rätsel 3 lösen kannst. Eventuell lohnt es sich, die Reihenfolge der Zeichen abzumalen.<br>Hast du noch genug Sauerstoff, oder lässt die Konzentration schon nach?"
                 }
             ],
             "scenes": [

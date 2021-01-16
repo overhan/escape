@@ -643,12 +643,39 @@ function show_code_input(phaser_scene) {
     phaser_scene.ui['input'].setVisible(true);
     let code_input = document.getElementById('code_input');
     if (puzzle in phaser_scene.game_state.correct_codes) {
+        set_code_input_elements_disabled(true);
         code_input.value = phaser_scene.game_state.correct_codes[puzzle];
-        code_input.disabled = true;
+    } else if (!current_puzzle_unlocked(phaser_scene)) {
+        set_code_input_elements_disabled(true);
+        if (scene['puzzle_depends_on'].length == 1) {
+            code_input.value = "Löse erst das andere Rätsel";
+        } else {
+            code_input.value = "Löse erst die anderen Rätsel";
+        }
     } else {
+        set_code_input_elements_disabled(false);
         code_input.value = '';
-        code_input.disabled = false;
     }
+}
+
+function set_code_input_elements_disabled(value) {
+    let input_elements = document.getElementsByClassName("code_input_element");
+    for (let i = 0; i < input_elements.length; i++) {
+        input_elements[i].disabled = value;
+    }
+}
+
+function current_puzzle_unlocked(phaser_scene) {
+    const scene = phaser_scene.scenes[phaser_scene.game_state.current_scene];
+    if ('puzzle_depends_on' in scene) {
+        const needed_solutions = scene['puzzle_depends_on'];
+        for (let i = 0; i < needed_solutions.length; i++) {
+            if (!(needed_solutions[i] in phaser_scene.game_state.correct_codes)) {
+                return false;
+            }
+        }
+    }
+    return true;
 }
 
 function enter_scene(phaser_scene, new_scene_id) {

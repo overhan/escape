@@ -635,6 +635,9 @@
                     "id": "emma_death_valves",
                     "background": "emma_death_valves.jpeg",
                     "puzzle": "emma_death_valves",
+                    "puzzle_depends_on": [
+                        "emma_death_trapdoor"
+                    ],
                     "wrong_code_actions": [
                         {
                             "type": "show_text",
@@ -667,6 +670,9 @@
                     "id": "emma_death_door",
                     "background": "emma_death_door.jpeg",
                     "puzzle": "emma_death_door",
+                    "puzzle_depends_on": [
+                        "emma_death_valves"
+                    ],
                     "objects": [
                         {
                             "id": "emma_death_door_door",
@@ -1237,7 +1243,7 @@
                     "first_entry_actions": [
                         {
                             "type": "show_text",
-                            "text": "Ich möchte noch einmal <i>betonen</i>, dass du deinem Hund auch sehr fehlst."
+                            "text": "Ich möchte noch einmal betonen, dass du deinem Hund auch sehr fehlst."
                         }
                     ],
                     "interactive": {
