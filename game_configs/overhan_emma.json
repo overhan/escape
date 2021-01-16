@@ -23,13 +23,40 @@
             "code": "SERVICE_TO_VALENTINE_ROOM",
             "stage": "valentine"
         },
+        "valentine1": {
+            "code": "4",
+            "stage": "valentine1_solved",
+            "hints": [
+                "Für dieses Rätsel brauchst du zunächst nur diesen Zettel und später noch etwas anderes ...",
+                "Die beiden freien Kästen mit den zwei Strichen stellen die beiden Absätze auf diesem Zettel dar. In jedem Absatz sind zwei Zahlen versteckt. Die Ergebnisse müssen dann noch übersetzt werden.",
+                "Absatz 1: ver<b>zwei</b>feln und oben<b>drei</b>n ergibt 23<br>Absatz 2: <b>fünf</b> und <b>drei</b> ergibt 53<br>Die 68 ist die dritte Zahl. Übersetzt du die Zahlen im Periodensystem ergibt sich: 23 = V, 35 = I, 68 = Er. Die Lösung lautet also 4. Merke dir diese Lösung von Rätsel 1 gut!"
+            ]
+        },
+        "valentine2": {
+            "code": "9",
+            "stage": "valentine2_solved",
+            "hints": [
+                "Hier geht es nicht noch einmal um den Satz des Pythagoras sondern darum, die Werte von Y und Z zu ermitteln. Erkennst du den Bildausschnitt mit dem Kasten und den beiden Pfeilen aus dem ersten Rätsel wieder?",
+                "Der Kasten mit den beiden Pfeilen lässt sich auf Zettel 1 wiederfinden. Das bedeutet X = 68. Jetzt musst du nur noch rausfinden, welche Zahlen für Y und Z eingesetzt werden müssen. Auch hier wird dir das Periodensystem helfen.",
+                "Die Grafik zeigt dir an, wie man zu Y und Z gelangt. Y bekommst du, wenn du im Periodensystem von der 68 aus 6 Felder nach oben geht. Du gelangst zur 7, also dem „N“. Für Z musst du von der 68 5 Felder nach links gehen. Hier landest du bei der 63, also „Eu“. Die Lösung lautet Y, Z, Y, also N Eu N. Merke dir die 9 als zweite Lösungszahl!"
+            ]
+        },
+        "valentine3": {
+            "code": "9",
+            "stage": "valentine3_solved",
+            "hints": [
+                "Dass der Wecker auf dem Kopf steht, ist dir sicherlich schon aufgefallen, oder? Und auch das Y aus dem zweiten Rätsel lässt sich hier wiederfinden.",
+                "Drehst du den Wecker um, ergeben sich die Zahlenwerte 10, 92 und Y. Du musst nur noch kombinieren.",
+                "Y steht für 7, also „N“. Das hast du beim zweiten Rätsel bereits rausgefunden. Die 10 steht im Periodensystem für „Ne“ und die 92 für „U“. Daraus lässt sich die Zahl Ne U N bilden. Also ist 9 deine dritte Lösungszahl. Hast du jetzt alle drei Zahlen zusammen? Dann geh rüber zur Tür."
+            ]
+        },
         "valentine": {
             "code": "499",
             "stage": "valentine_solved",
             "hints": [
-                "Finde die versteckten Zahlen im Text.",
-                "Die Buchstaben des Periodensystems verraten dir die nächsten Zahlen.",
-                "Periodensystem: 23=V, 53=I, 68=ER, es ergibt sich die Zahl 4.<br><br>Graf: Y=N, Z=EU, Y=N, es ergibt sich die Zahl 9.<br><br>Maschine: 10=NE, 92=U, Y=N, es ergibt sich die Zahl 9.<br><br>Der Code lautet also: 499"
+                "Gesucht werden drei Zahlen. Um die Tür öffnen zu können, musst du die Lösungen von den drei hier versteckten Rätseln kombinieren.",
+                "Die Reihenfolge der Rätsellösungen ist 1, 2, 3. Die Lösung von Rätsel 1 ist also die erste gesuchte Zahl, die Lösung von Rätsel 2 die zweite und die Lösung von Rätsel 3 ist die dritte gesuchte Zahl für den Türcode.",
+                "Die gesuchte Zahl lautet 499."
             ]
         },
         "SERVICE_TO_EMMA_DEATH_ROOM": {
@@ -58,7 +85,7 @@
             "code": "8981",
             "stage": "cards",
             "hints": [
-                "Gesucht wird eine 4-stellige Zahl. Um an das Ergebnis zu kommen, musst du zunächst das Rätsel mit den Rädern lösen.",
+                "Gesucht wird eine 4-stellige Zahl. Nutze die Lösung aus dem Räder-Rätsel.",
                 "Die gesuchten Räder im Rätsel gehören zu den Zahlen 0, 1, 3 und 9. Übrig sind also noch 2, 4, 5, 6, 7 und 8. Die Lösung vom Räder-Rätsel lautete ja 9013. Nun nutze dieses Wissen für die Rechenaufgabe.",
                 "Gerechnet werden muss die Lösungszahl - die Summe der übrigen Räder. Also: 9013 - (2+4+5+6+7+8) = 8981"
             ]
@@ -417,6 +444,7 @@
                 {
                     "id": "valentine_clock",
                     "background": "valentine_clock.jpeg",
+                    "puzzle": "valentine3",
                     "interactive": {
                         "left": [
                             {
@@ -441,6 +469,7 @@
                 {
                     "id": "valentine_letter1",
                     "background": "valentine_letter1.jpeg",
+                    "puzzle": "valentine1",
                     "interactive": {
                         "left": [
                             {
@@ -453,6 +482,7 @@
                 {
                     "id": "valentine_letter2",
                     "background": "valentine_letter2.jpeg",
+                    "puzzle": "valentine2",
                     "interactive": {
                         "left": [
                             {
@@ -466,6 +496,11 @@
                     "id": "valentine_door",
                     "background": "valentine_door.jpeg",
                     "puzzle": "valentine",
+                    "puzzle_depends_on": [
+                        "valentine1",
+                        "valentine2",
+                        "valentine3"
+                    ],
                     "objects": [
                         {
                             "id": "valentine_door_door",
@@ -491,6 +526,36 @@
                     }
                 }
             ]
+        },
+        {
+            "id": "valentine1_solved",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Bravo! Das war gar nicht so einfach. Dann versuch es gleich mal mit dem zweiten Rätsel."
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": "valentine2_solved",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Das Periodensystem scheinst du durchschaut zu haben. Dann mal weiter ..."
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": "valentine3_solved",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Sehr gut. Wenn du jetzt alle Lösungen zusammen hast, kannst du es an der Tür versuchen."
+                }
+            ],
+            "scenes": []
         },
         {
             "id": "valentine_solved",
