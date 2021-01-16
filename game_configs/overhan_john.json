@@ -112,8 +112,8 @@
             "code": "PKBNH",
             "stage": "john_solved_private_room",
             "hints": [
-                "Hast du die Tonspur schon entdeckt?",
-                "Es wiederholen sich immer dieselben fünf Wörter. Lausche ihnen gut.",
+                "Gesucht werden fünf Buchstaben. Hast du die Tonspur schon entdeckt?",
+                "Der Satz besteht aus fünf Wörtern. Lausche ihnen gut.",
                 "Für den Code musst du die jeweiligen Anfangsbuchstaben der Wörter aneinanderreihen. Daraus ergibt sich das Codewort PKBNH."
             ]
         }
