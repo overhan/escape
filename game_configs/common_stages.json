@@ -912,7 +912,7 @@
                     "first_entry_actions": [
                         {
                             "type": "show_text",
-                            "text": "Zeit etwas frische Luft zu schnappen. Hier gilt nun: Finde den Schlüssel zu deinem nächsten Raum!"
+                            "text": "Zeit, etwas frische Luft zu schnappen. Hier gilt nun: Finde den Schlüssel zu deinem nächsten Raum!"
                         },
                         {
                             "type": "set_background_music",
@@ -1591,7 +1591,7 @@
             "load_actions": [
                 {
                     "type": "show_text",
-                    "text": "Respekt! Das war gar nicht so einfach. Jetzt schnell weiter, wenn du die anderen noch erwischen willst ..."
+                    "text": "Respekt! Das war gar nicht so einfach. Jetzt schnell weiter, wenn du die anderen noch überholen willst ..."
                 }
             ],
             "scenes": [

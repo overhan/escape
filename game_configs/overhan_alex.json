@@ -15,7 +15,7 @@
             "stage": "alex_opened_cell_box",
             "hints": [
                 "Die Lösung besteht aus zwei Ziffern.",
-                "Multiplikation vor Additon!",
+                "Multiplikation vor Addition!",
                 "9 X 7 = 63 + 6 = 69. Puh, könnte richtig hart werden, die anderen beiden einzuholen ;)"
             ]
         },
@@ -562,7 +562,7 @@
                         },
                         {
                             "type": "show_text",
-                            "text": "Hallo Alex! Willkommen in deinem Zimmer! Nimm dir was zu Essen und was zu Trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Sind das nicht schöne Erinnerungen an dein Leben? Dein Studium? Du hattest so viele Pläne ... Und dann die Musik. Deine Leidenschaft. Was ist ein Leben ohne Musik? Ein guter Grund, um als erstes beim Fahrstuhl anzukommen. Aber so leicht lässt die Tür sich nicht öffnen ..."
+                            "text": "Hallo Alex! Willkommen in deinem Zimmer! Nimm dir was zu Essen und was zu Trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Sind das nicht schöne Erinnerungen an dein Leben? Dein Studium? Du hattest so viele Pläne ... Und dann die Musik! Deine Leidenschaft. Was ist ein Leben ohne Musik? Ein guter Grund, um als erstes beim Fahrstuhl anzukommen. Aber so leicht lässt die Tür sich nicht öffnen ..."
                         },
                         {
                             "type": "play_audio",
@@ -674,7 +674,7 @@
                     "first_entry_actions": [
                         {
                             "type": "show_text",
-                            "text": "Yeah. Dufte Mucke!"
+                            "text": "Die Melodie is sooo funky! Aber wie war nochmal die genaue Reihenfolge der Töne?"
                         }
                     ],
                     "interactive": {
