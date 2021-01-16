@@ -29,14 +29,14 @@
             "hints": [
                 "Für dieses Rätsel brauchst du zunächst nur diesen Zettel und später noch etwas anderes ...",
                 "Die beiden freien Kästen mit den zwei Strichen stellen die beiden Absätze auf diesem Zettel dar. In jedem Absatz sind zwei Zahlen versteckt. Die Ergebnisse müssen dann noch übersetzt werden.",
-                "Absatz 1: ver<b>zwei</b>feln und oben<b>drei</b>n ergibt 23<br>Absatz 2: <b>fünf</b> und <b>drei</b> ergibt 53<br>Die 68 ist die dritte Zahl. Übersetzt du die Zahlen im Periodensystem ergibt sich: 23 = V, 35 = I, 68 = Er. Die Lösung lautet also 4. Merke dir diese Lösung von Rätsel 1 gut!"
+                "Absatz 1: ver<b>zwei</b>feln und oben<b>drei</b>n ergibt 23<br>Absatz 2: <b>fünf</b> und <b>drei</b> ergibt 53<br>Die 68 ist die dritte Zahl. Übersetzt du die Zahlen im Periodensystem, ergibt sich: 23 = V, 35 = I, 68 = Er. Die Lösung lautet also 4. Merke dir diese Lösung von Rätsel 1 gut!"
             ]
         },
         "valentine2": {
             "code": "9",
             "stage": "valentine2_solved",
             "hints": [
-                "Hier geht es nicht noch einmal um den Satz des Pythagoras sondern darum, die Werte von Y und Z zu ermitteln. Erkennst du den Bildausschnitt mit dem Kasten und den beiden Pfeilen aus dem ersten Rätsel wieder?",
+                "Hier geht es nicht noch einmal um den Satz des Pythagoras, sondern darum, die Werte von Y und Z zu ermitteln. Erkennst du den Bildausschnitt mit dem Kasten und den beiden Pfeilen aus dem ersten Rätsel wieder?",
                 "Der Kasten mit den beiden Pfeilen lässt sich auf Zettel 1 wiederfinden. Das bedeutet X = 68. Jetzt musst du nur noch rausfinden, welche Zahlen für Y und Z eingesetzt werden müssen. Auch hier wird dir das Periodensystem helfen.",
                 "Die Grafik zeigt dir an, wie man zu Y und Z gelangt. Y bekommst du, wenn du im Periodensystem von der 68 aus 6 Felder nach oben geht. Du gelangst zur 7, also dem „N“. Für Z musst du von der 68 5 Felder nach links gehen. Hier landest du bei der 63, also „Eu“. Die Lösung lautet Y, Z, Y, also N Eu N. Merke dir die 9 als zweite Lösungszahl!"
             ]
@@ -113,7 +113,7 @@
             "stage": "emma_solved_private_room",
             "hints": [
                 "Gesucht werden fünf Buchstaben. Hast du die Tonspur schon entdeckt?",
-                "Der Satz ist gleich. Aber die Betonung ändert sich. Höre nochmal genau hin welche Worte jeweils betont werden.",
+                "Der Satz ist gleich. Aber die Betonung ändert sich. Höre nochmal genau hin, welche Worte jeweils betont werden.",
                 "Beim ersten Mal wird das 1. Wort betont. Beim zweiten Mal das 5. Wort. Beim dritten Mal das 4. Wort, beim vierten Mal das 2. Wort und beim fünften Mal das 3. Wort. Gezählt wird immer der Anfangsbuchstabe der betonten Wörter. Der Code lautet also: ESMDF."
             ]
         }
@@ -858,7 +858,7 @@
             "load_actions": [
                 {
                     "type": "show_text",
-                    "text": "Es ist schon recht warm geworden, in deinem Raum. Da bist du gerade noch mal mit heiler Haut davongekommen. Aber die anderen auch – und sie waren schon wieder einen Tick schneller als du. Es ist auch schon über die Hälfte des Weges geschafft, also leg nochmal einen Zahn zu!"
+                    "text": "Es ist schon recht warm geworden in deinem Raum. Da bist du gerade noch mal mit heiler Haut davongekommen. Aber die anderen auch – und sie waren schon wieder einen Tick schneller als du. Es ist auch schon über die Hälfte des Weges geschafft, also leg nochmal einen Zahn zu!"
                 }
             ],
             "scenes": [
