@@ -1488,10 +1488,6 @@
             "id": "pillars_room",
             "load_actions": [
                 {
-                    "type": "set_background_music",
-                    "audio": "background_indoor"
-                },
-                {
                     "type": "go_to_scene",
                     "scene": "pillars"
                 }

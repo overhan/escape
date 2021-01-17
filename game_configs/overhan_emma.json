@@ -99,9 +99,9 @@
                 "Wenn man alles richtig übersetzt lautet das Codewort OVERHAN CITY<br>(2=O 9=V 5=E 5=R 8=H A=A A=N, 3=C 9=I 7=T D=Y)"
             ]
         },
-        "bells": {
+        "doorbells": {
             "code": "9241",
-            "stage": "bells_solved",
+            "stage": "doorbells_solved",
             "hints": [
                 "Du brauchst vier Ziffern für den Türcode. Und es gibt vier Papierknöllchen. In jedem Knöllchen verstecken sich die Hinweise für eine der Ziffern. Und dann gibt es ja noch dieses Klingelschild ...",
                 "Manche Nachnamen auf dem Klingelschild sind mit Wörtern aus dem Text identisch. Zufall? Wohl kaum. Schau dir an, wo genau sich die Namen auf dem Klingelschild befinden. Es kann hilfreich sein, die Positionen abzuzeichnen.",
@@ -978,91 +978,87 @@
             "load_actions": [
                 {
                     "type": "go_to_scene",
-                    "scene": "door_with_bells"
-                },
-                {
-                    "type": "set_background_music",
-                    "audio": "background_outdoor"
+                    "scene": "doorbells"
                 }
             ],
             "scenes": [
                 {
-                    "id": "door_with_bells",
-                    "background": "door_with_bells.jpeg",
-                    "puzzle": "bells",
+                    "id": "doorbells",
+                    "background": "doorbells.jpeg",
+                    "puzzle": "doorbells",
                     "objects": [
                         {
                             "id": "door_with_bells_letter1",
-                            "x": 0.1400,
-                            "y": 0.8611,
-                            "width": 0.0161,
-                            "height": 0.0248
+                            "x": 0.5758,
+                            "y": 0.8119,
+                            "width": 0.0374,
+                            "height": 0.0559
                         },
                         {
                             "id": "door_with_bells_letter2",
-                            "x": 0.3790,
-                            "y": 0.7947,
-                            "width": 0.0161,
-                            "height": 0.0274
+                            "x": 0.7100,
+                            "y": 0.9653,
+                            "width": 0.0425,
+                            "height": 0.0332
                         },
                         {
                             "id": "door_with_bells_letter3",
-                            "x": 0.5256,
-                            "y": 0.7295,
-                            "width": 0.0161,
-                            "height": 0.0196
+                            "x": 0.8956,
+                            "y": 0.9018,
+                            "width": 0.0314,
+                            "height": 0.0544
                         },
                         {
                             "id": "door_with_bells_letter4",
-                            "x": 0.7213,
-                            "y": 0.8344,
-                            "width": 0.0191,
-                            "height": 0.0235
+                            "x": 0.9113,
+                            "y": 0.7409,
+                            "width": 0.0323,
+                            "height": 0.0529
                         },
                         {
                             "id": "door_with_bells_door",
-                            "x": 0.3874,
-                            "y": 0.3801,
-                            "width": 0.1444,
-                            "height": 0.5280
+                            "x": 0.6964,
+                            "y": 0.3822,
+                            "width": 0.1953,
+                            "height": 0.7069
                         },
                         {
-                            "id": "doorbells",
-                            "x": 0.5479,
-                            "y": 0.2764,
-                            "width": 0.1166,
-                            "height": 0.1356
+                            "id": "doorbells_zoom",
+                            "x": 0.9024,
+                            "y": 0.2024,
+                            "width": 0.1826,
+                            "height": 0.2145
                         }
                     ],
                     "interactive": {
                         "door_with_bells_letter1": [
                             {
                                 "type": "go_to_scene",
-                                "scene": "letter1"
+                                "scene": "doorbells_letter1"
                             }
                         ],
                         "door_with_bells_letter2": [
                             {
                                 "type": "go_to_scene",
-                                "scene": "letter2"
+                                "scene": "doorbells_letter2"
                             }
                         ],
                         "door_with_bells_letter3": [
                             {
                                 "type": "go_to_scene",
-                                "scene": "letter3"
+                                "scene": "doorbells_letter3"
                             }
                         ],
                         "door_with_bells_letter4": [
                             {
                                 "type": "go_to_scene",
-                                "scene": "letter4"
+                                "scene": "doorbells_letter4"
                             }
                         ],
-                        "doorbells": [
+                        "doorbells_zoom": [
                             {
                                 "type": "go_to_scene",
-                                "scene": "ringing_bells"
+                                "scene": "doorbells_zoom"
                             }
                         ],
                         "door_with_bells_door": [
@@ -1074,61 +1070,61 @@
                     }
                 },
                 {
-                    "id": "letter1",
-                    "background": "letter1.jpeg",
+                    "id": "doorbells_letter1",
+                    "background": "doorbells_letter1.jpeg",
                     "interactive": {
                         "left": [
                             {
                                 "type": "go_to_scene",
-                                "scene": "door_with_bells"
+                                "scene": "doorbells"
                             }
                         ]
                     }
                 },
                 {
-                    "id": "letter2",
-                    "background": "letter2.jpeg",
+                    "id": "doorbells_letter2",
+                    "background": "doorbells_letter2.jpeg",
                     "interactive": {
                         "left": [
                             {
                                 "type": "go_to_scene",
-                                "scene": "door_with_bells"
+                                "scene": "doorbells"
                             }
                         ]
                     }
                 },
                 {
-                    "id": "letter3",
-                    "background": "letter3.jpeg",
+                    "id": "doorbells_letter3",
+                    "background": "doorbells_letter3.jpeg",
                     "interactive": {
                         "left": [
                             {
                                 "type": "go_to_scene",
-                                "scene": "door_with_bells"
+                                "scene": "doorbells"
                             }
                         ]
                     }
                 },
                 {
-                    "id": "letter4",
-                    "background": "letter4.jpeg",
+                    "id": "doorbells_letter4",
+                    "background": "doorbells_letter4.jpeg",
                     "interactive": {
                         "left": [
                             {
                                 "type": "go_to_scene",
-                                "scene": "door_with_bells"
+                                "scene": "doorbells"
                             }
                         ]
                     }
                 },
                 {
-                    "id": "ringing_bells",
-                    "background": "ringing_bells.jpeg",
+                    "id": "doorbells_zoom",
+                    "background": "doorbells_zoom.jpeg",
                     "interactive": {
                         "left": [
                             {
                                 "type": "go_to_scene",
-                                "scene": "door_with_bells"
+                                "scene": "doorbells"
                             }
                         ]
                     }
@@ -1136,7 +1132,7 @@
             ]
         },
         {
-            "id": "bells_solved",
+            "id": "doorbells_solved",
             "load_actions": [
                 {
                     "type": "blocking_text",
