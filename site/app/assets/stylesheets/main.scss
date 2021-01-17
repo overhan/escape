@@ -7,7 +7,7 @@ https://templatemo.com/tm-550-diagoona
 */
 
 body {
-  font-family: 'Open Sans', Arial, sans-serif;
+  font-family: Georgia, serif, 'Open Sans', Arial, sans-serif;
   font-size: 17px;
   font-weight: 300;
   overflow-x: hidden;
@@ -134,7 +134,7 @@ p { line-height: 1.9; }
 
 .tm-content {
   max-width: 660px;
-  margin-top: 50px;
+  margin-top: 20px;
   padding-right: 20px;
 }
 
@@ -216,7 +216,7 @@ textarea {
   border-radius: 0;
   transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
   padding: 10px 0;
-  font-family: 'Open Sans', Arial, sans-serif;
+  font-family: Georgia, serif, 'Open Sans', Arial, sans-serif;
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;
@@ -394,6 +394,12 @@ section {
       p {
         padding: 5px;
       }
+      .character-name {
+        padding: 5px;
+        padding-left: 20px;
+        position: absolute;
+        font-weight: bold;
+      }
     }
   }
 
@@ -402,5 +408,32 @@ section {
     background-color: white;
     border-radius: 5px;
     padding: 20px;
+  }
+}
+
+#story-section {
+  .characters {
+    display: flex;
+    .character {
+      flex-grow: 1;
+      background: none;
+      img {
+        width: 100%;
+        border: 1px solid black;
+      }
+      .character-name {
+        padding: 5px;
+        padding-left: 20px;
+        position: absolute;
+        font-weight: bold;
+      }
+    }
+  }
+
+  p {
+    strong {
+      font-weight: bold;
+      font-size: 20px;
+    }
   }
 }

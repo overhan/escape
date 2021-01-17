@@ -4,7 +4,7 @@ Rails.application.routes.draw do
   
   root 'home#home'
   get '/about', to: 'home#about'
-  get '/contact', to: 'home#contact'
+  get '/story', to: 'home#story'
   get '/agb', to: 'home#agb'
   get '/data_protection', to: 'home#data_protection'
   get '/imprint', to: 'home#imprint'
@@ -12,7 +12,6 @@ Rails.application.routes.draw do
   # Game
   get '/code', to: 'access_codes#new'
   post '/enter_code', to: 'access_codes#enter'
-  get '/choose_game', to: 'games#choose_game'
   get '/intro', to: 'games#intro'
 
   # Payment

@@ -5,7 +5,7 @@ class HomeController < ApplicationController
   def about
   end
 
-  def contact
+  def story
   end
 
   def agb
