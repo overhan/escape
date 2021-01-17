@@ -1,0 +1,308 @@
+{
+    "id": "demo",
+    "puzzles": {
+        "start": {
+            "code": "start",
+            "stage": "initial"
+        },
+        "demo_paper": {
+            "code": "Versteckter Hinweis",
+            "stage": "demo_paper_solved",
+            "hints": [
+                "Das Rätsel besteht aus zwei Wörtern, die sich aus den drei Bildern ergeben.",
+                "Die Wurst + der Becher ergeben das erste Wort, der Wein das Zweite. Du musst nur die Buchstaben richtig verwalten.",
+                "Bei „Wurst“ wird das „WU“ durch ein „VE“ ersetzt. Bei Becher wird das „B“ weggenommen und das „H“ durch ein „KT“ ersetzt. Es ergibt sich das Wort „Versteckter“.<br>Vor Wein werden die Buchstaben „HIN“ gesetzt und das „N“ wird durch ein „S“ ersetzt. Es ergibt sich das Wort „Hinweis“.<br>Der Code lautet also „Versteckter Hinweis“."
+            ]
+        },
+        "demo_map": {
+            "code": "6789",
+            "stage": "demo_map_solved",
+            "hints": [
+                "Du startest oben rechts im Raum „MSF“.",
+                "Wenn du im Foyer angekommen bist, ist die rechte Hälfte bereits komplett verschlossen.",
+                "Der letzten Raum, den du betrittst, ist der Raum „Schaltkästen“. Der Code lautet also 6789."
+            ]
+        }
+    },
+    "stages": [
+        {
+            "id": "initial",
+            "audio": {
+                "background_indoor": [
+                    "background_indoor.ogg",
+                    "background_indoor.mp3"
+                ]
+            },
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "demo_closed"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "demo_closed",
+                    "background": "demo/demo_closed.jpeg",
+                    "objects": [
+                        {
+                            "id": "demo_room_paper",
+                            "x": 0.67,
+                            "y": 0.6,
+                            "width": 0.3,
+                            "height": 0.5
+                        },
+                        {
+                            "id": "demo_room_box",
+                            "x": 0.67,
+                            "y": 0.6,
+                            "width": 0.3,
+                            "height": 0.5
+                        },
+                        {
+                            "id": "demo_room_map",
+                            "x": 0.67,
+                            "y": 0.6,
+                            "width": 0.3,
+                            "height": 0.5
+                        }
+                    ],
+                    "interactive": {
+                        "demo_room_paper": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "demo_paper"
+                            }
+                        ],
+                        "demo_room_box": [
+                            {
+                                "guard": {
+                                    "type": "puzzle_solved",
+                                    "puzzle": "demo_paper"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "demo_box_closed"
+                            }
+                        ],
+                        "demo_room_map": [
+                            {
+                                "guard": {
+                                    "type": "puzzle_solved",
+                                    "puzzle": "demo_paper"
+                                },
+                                "type": "show_text",
+                                "text": "Du must erst noch den Schlüssel finden."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "demo_paper",
+                    "background": "demo/demo_paper.jpeg",
+                    "puzzle": "demo_paper",
+                    "interactive": {
+                        "left": [
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "demo_box_empty"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "demo_empty"
+                            },
+                            {
+                                "guard": {
+                                    "and": [
+                                        {
+                                            "type": "scene_visited",
+                                            "scene": "demo_box_open"
+                                        },
+                                        {
+                                            "type": "scene_visited",
+                                            "scene": "demo_box_empty",
+                                            "not": true
+                                        }
+                                    ]
+                                },
+                                "type": "go_to_scene",
+                                "scene": "demo_open"
+                            },
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "demo_box_open",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "demo_closed"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "demo_paper_solved",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Sehr gut! Nun sollst du deinen versteckten Hinweis auch bekommen: In diesem Raum ist ein Schlüssel versteckt. Wenn du den gefunden hast, kannst du einen Blick auf den Plan werfen."
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "demo_box_closed",
+                    "background": "demo/demo_box_closed.jpeg",
+                    "objects": [
+                        {
+                            "id": "demo_box_box",
+                            "x": 0.67,
+                            "y": 0.6,
+                            "width": 0.3,
+                            "height": 0.5
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "demo_closed"
+                            }
+                        ],
+                        "demo_box_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "demo_box_open"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "demo_box_open",
+                    "background": "demo/demo_box_open.jpeg",
+                    "objects": [
+                        {
+                            "id": "demo_box_key",
+                            "x": 0.67,
+                            "y": 0.6,
+                            "width": 0.3,
+                            "height": 0.5
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "demo_open"
+                            }
+                        ],
+                        "demo_box_key": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "demo_box_empty"
+                            },
+                            {
+                                "type": "show_text",
+                                "text": "Und nun wirf einen Blick auf den Lageplan."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "demo_box_empty",
+                    "background": "demo/demo_box_empty.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "demo_empty"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "demo_open",
+                    "background": "demo/demo_open.jpeg",
+                    "interactive": {
+                        "demo_room_paper": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "demo_paper"
+                            }
+                        ],
+                        "demo_room_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "demo_box_open"
+                            }
+                        ],
+                        "demo_room_map": [
+                            {
+                                "type": "show_text",
+                                "text": "Du must erst noch den Schlüssel finden."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "demo_empty",
+                    "background": "demo/demo_empty.jpeg",
+                    "interactive": {
+                        "demo_room_paper": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "demo_paper"
+                            }
+                        ],
+                        "demo_room_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "demo_box_empty"
+                            }
+                        ],
+                        "demo_room_map": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "demo_map"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "demo_map",
+                    "background": "demo/demo_map.jpeg",
+                    "puzzle": "demo_map",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Du befindest dich in dem Bereich „Overhan Factory Underground“. Du hast hier die Möglichkeit, dich in Ruhe umzusehen. Du gehst einmal durch alle Türen. Damit die anderen dir nicht so leicht folgen können, musst du jede Tür hinter dir mit dem Schlüssel verschließen. Damit du am Ende selber wieder rauskommst, musst du dir die Nummer des letzten Raumes merken, in dem du landest."
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "demo_empty"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "demo_map_solved",
+            "load_actions": [
+                {
+                    "type": "blocking_text",
+                    "text": "TODO write text",
+                    "next": [
+                        {
+                            "type": "redirect",
+                            "url": "/"
+                        }
+                    ]
+                }
+            ],
+            "scenes": []
+        }
+    ]
+}
