@@ -271,7 +271,7 @@
                     "id": "demo_map",
                     "background": "demo/demo_map.jpeg",
                     "puzzle": "demo_map",
-                    "first_entry_actions": [
+                    "entry_actions": [
                         {
                             "type": "show_text",
                             "text": "Du befindest dich in dem Bereich „Overhan Factory Underground“. Du hast hier die Möglichkeit, dich in Ruhe umzusehen. Du gehst einmal durch alle Türen. Damit die anderen dir nicht so leicht folgen können, musst du jede Tür hinter dir mit dem Schlüssel verschließen. Damit du am Ende selber wieder rauskommst, musst du dir die Nummer des letzten Raumes merken, in dem du landest."
