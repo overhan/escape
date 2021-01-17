@@ -33,15 +33,15 @@
                                 <li class="nav-item <%= params[:action] == 'home' ? 'active' : '' %>">
                                     <a class="nav-link tm-nav-link" href="/">Spielregeln</a>
                                 </li>
-                                <li class="nav-item <%= params[:action] == 'about' ? 'active' : '' %>">
-                                    <a class="nav-link tm-nav-link" href="/about">Über&nbsp;Uns</a>
+                                <li class="nav-item <%= params[:action] == 'story' ? 'active' : '' %>">
+                                    <a class="nav-link tm-nav-link" href="/story">Die Story</a>
                                 </li>
                                 <li class="nav-item <%= params[:controller] == 'access_codes' ? 'active' : '' %>">
-                                    <a class="nav-link tm-nav-link" href="/code">Code</a>
-                                </li>                            
-                                <li class="nav-item <%= params[:action] == 'contact' ? 'active' : '' %>">
-                                    <a class="nav-link tm-nav-link" href="/contact">Kontakt</a>
-                                </li>
+                                    <a class="nav-link tm-nav-link" href="/code">Zugangscode</a>
+                                </li>   
+                                <li class="nav-item <%= params[:action] == 'about' ? 'active' : '' %>">
+                                    <a class="nav-link tm-nav-link" href="/about">Über&nbsp;Uns</a>
+                                </li>                         
                             </ul>                            
                         </div>                        
                     </nav>
@@ -92,7 +92,7 @@
                       <a href="<%= imprint_path %>" data-toggle="tooltip" data-placement="top" title="Impressum" target="_blank" class="mr-2">
                         <i class="fas fa-balance-scale"></i>
                       </a>
-                      <a href="<%= contact_path %>" data-toggle="tooltip" data-placement="top" title="Mail" target="_blank" class="mr-2">
+                      <a href="<%= about_path %>" data-toggle="tooltip" data-placement="top" title="Mail" target="_blank" class="mr-2">
                         <i class="fas fa-envelope"></i>
                       </a>
                     </p>

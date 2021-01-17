@@ -1,14 +1,104 @@
-<section class="tm-content">
-  <h2 class="mb-5 tm-content-title">Code</h2>
-
+<section class="tm-content" id="choose-game-section">
+  <h2 class="mb-3 tm-content-title">Zugangscode</h2>
+  <p>Aktiviere hier deinen Zugangscode oder erwirb einen Code weiter unten.</p>
   <%= form_with(url: "/enter_code", method: "post") do %>
-    <div class="form-group mb-4">
+    <div class="form-group mb-5">
       <input type="text" name="access_code" class="form-control" value="<%= session[:access_code] %>" placeholder="Code" required="required" />
-      <input type="submit" class="btn btn-primary mt-4" value="Spielen">
+      <input type="submit" class="btn btn-primary mt-4" value="SPIELEN">
     </div>
   <% end %>
+  <h2 class="tm-content-title">Zugangscode kaufen</h2>
   <p class="mb-5">
-    Als erstes musst du einen Zugangscode für das Spiel kaufen. Der Code kostet 10 € pro Spiel und du kannst ihn an beliebig viele Freunde verschicken, damit ihr zusammen spielen könnt. Wir empfehlen eine Teilnahme ab 12 Jahren. Der Code berechtigt zum einmaligen Spielen und seine Gültigkeit erlischt eine Stunde nach Beendigung des Spiels.
+    Wähle einen der drei möglichen Charaktere durch einen Klick auf das Bild. Unten erscheint dann das
+    Zahlungssystem. Nach Zahlung erhältst du per Mail den Link mit deinem persönlichen Zugangscode
+    und allen weiteren Details. Du kannst den Code an beliebig viele Freundinnen und Freunde
+    verschicken, damit ihr zusammen spielen könnt. Der Code berechtigt zum einmaligen Spielen und
+    seine Gültigkeit erlischt eine halbe Stunde nach Beendigung des Spiels, spätestens aber drei Monate
+    nach Kaufdatum. Wir empfehlen eine Teilnahme ab 12 Jahren.
   </p>
-  <a href="/choose_game" class="btn btn-primary">Zugangscode kaufen</a>
+  <div class="characters">
+      <div class="character" data-char="overhan_alex">
+        <p class="character-name">Alex</p>
+        <%= image_tag("alex.jpg") %>
+        <p>
+          Schwierigkeitsgrad: leicht<br />
+          Dauer: 60-90 Minuten<br />
+          Kosten: <%= Setting.code_price_easy %> €
+        </p>
+      </div>
+      <div class="character" data-char="overhan_john">
+        <p class="character-name">John</p>
+        <%= image_tag("john.jpg") %>
+        <p>
+          Schwierigkeitsgrad: mittel<br />
+          Dauer: 90-120 Minuten<br />
+          Kosten: <%= Setting.code_price %> €
+        </p>
+      </div>
+      <div class="character" data-char="overhan_emma">
+        <p class="character-name">Emma</p>
+        <%= image_tag("emma.jpg") %>
+        <p>
+          Schwierigkeitsgrad: schwer<br />
+          Dauer: 120+ Minuten<br />
+          Kosten: <%= Setting.code_price_difficult %> €
+        </p>
+      </div>
+  </div>
+  <div id="paypal-button-container"></div>
 </section>
+<% content_for :javascript do %>
+<script src="https://www.paypal.com/sdk/js?client-id=<%= ENV['PAYPAL_CLIENT_ID'] %>&currency=EUR&locale=de_DE"></script>
+  <script>
+  $(function() {
+    $('.character').click(function(e) {
+      e.preventDefault();
+      $('.character').removeClass('active');
+      $('#paypal-button-container').html('');
+      $('#paypal-button-container').show();
+      $(e.currentTarget).addClass('active');
+      showPayPalButton($(e.currentTarget).attr('data-char'))
+    });
+
+    function showPayPalButton(game_id) {
+      paypal.Buttons({
+        createOrder: function() {
+          return fetch('/create_order?game_id=' + game_id, {
+            method: 'get',
+            headers: {
+              'content-type': 'application/json'
+            }
+          }).then(function(res) {
+            return res.json();
+          }).then(function(data) {
+            return data.table.result.table.id;
+          });
+        },
+        onApprove: function(data, actions) {
+          return fetch('/capture_order?approved_order_id=' + data.orderID, {
+            method: 'get',
+            headers: {
+              'content-type': 'application/json'
+            }
+          }).then(function(res) {
+            return res.json();
+          }).then(function(data) {
+            if (data.error) {
+              alert(data.error);
+            } else {
+              window.scrollTo(0, 0);
+              alert('Vielen Dank für deinen Kauf. Eine E-Mail mit allen wichtigen Details zum Spiel wurde auf die von dir genannte Adresse zugeschickt.');
+              //window.location.href = data.redirect_url
+            }
+            return true;
+          })
+        }
+      }).render('#paypal-button-container');
+
+      setInterval(() => {
+        setBgOverlay();
+      }, 500);
+    }
+  });
+  </script>
+<% end %>
