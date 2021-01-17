@@ -868,100 +868,38 @@
                     "puzzle": "cards",
                     "objects": [
                         {
-                            "id": "cards_room_alphabet1",
-                            "x": 0.1350,
-                            "y": 0.4977,
-                            "width": 0.2378,
-                            "height": 0.1495
+                            "id": "cards_room_zoom",
+                            "x": 0.6964,
+                            "y": 0.2477,
+                            "width": 0.1868,
+                            "height": 0.1239
                         },
                         {
-                            "id": "cards_room_alphabet2",
-                            "x": 0.8926,
-                            "y": 0.3731,
-                            "width": 0.1970,
-                            "height": 0.1329
-                        },
-                        {
-                            "id": "cards_room_door1",
-                            "x": 0.4013,
-                            "y": 0.3240,
-                            "width": 0.1011,
-                            "height": 0.0710
-                        },
-                        {
-                            "id": "cards_room_door2",
-                            "x": 0.5711,
-                            "y": 0.3172,
-                            "width": 0.0824,
-                            "height": 0.0574
+                            "id": "cards_room_door",
+                            "x": 0.7762,
+                            "y": 0.4434,
+                            "width": 0.0391,
+                            "height": 0.0952
                         }
                     ],
                     "interactive": {
-                        "cards_room_alphabet1": [
+                        "cards_room_zoom": [
                             {
                                 "type": "go_to_scene",
-                                "scene": "cards_alphabet1"
+                                "scene": "cards_zoom"
                             }
                         ],
-                        "cards_room_alphabet2": [
+                        "cards_room_door": [
                             {
-                                "type": "go_to_scene",
-                                "scene": "cards_alphabet2"
-                            }
-                        ],
-                        "cards_room_door1": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "cards_door1"
-                            }
-                        ],
-                        "cards_room_door2": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "cards_door2"
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
                             }
                         ]
                     }
                 },
                 {
-                    "id": "cards_alphabet1",
-                    "background": "cards_alphabet1.jpeg",
-                    "interactive": {
-                        "left": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "cards_room"
-                            }
-                        ]
-                    }
-                },
-                {
-                    "id": "cards_alphabet2",
-                    "background": "cards_alphabet2.jpeg",
-                    "interactive": {
-                        "left": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "cards_room"
-                            }
-                        ]
-                    }
-                },
-                {
-                    "id": "cards_door1",
-                    "background": "cards_door1.jpeg",
-                    "interactive": {
-                        "left": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "cards_room"
-                            }
-                        ]
-                    }
-                },
-                {
-                    "id": "cards_door2",
-                    "background": "cards_door2.jpeg",
+                    "id": "cards_zoom",
+                    "background": "cards_zoom.jpeg",
                     "interactive": {
                         "left": [
                             {
