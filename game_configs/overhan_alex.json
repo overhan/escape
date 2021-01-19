@@ -656,7 +656,7 @@
                     "first_entry_actions": [
                         {
                             "type": "show_text",
-                            "text": "Roarrrr. Was für ein Sound!"
+                            "text": "Was für ein Sound!"
                         }
                     ],
                     "interactive": {
