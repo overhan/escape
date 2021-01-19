@@ -881,11 +881,52 @@
                 {
                     "id": "john_death_wall2",
                     "background": "john_death_wall2.jpeg",
+                    "objects": [
+                        {
+                            "id": "john_death_room_wall2_duck",
+                            "x": 0.2998,
+                            "y": 0.3127,
+                            "width": 0.0578,
+                            "height": 0.3746
+                        },
+                        {
+                            "id": "john_death_room_wall2_book",
+                            "x": 0.7818,
+                            "y": 0.9011,
+                            "width": 0.0875,
+                            "height": 0.0831
+                        }
+                    ],
                     "interactive": {
                         "left": [
                             {
                                 "type": "go_to_scene",
                                 "scene": "john_death_room"
+                            }
+                        ],
+                        "john_death_room_wall2_duck": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "john_death_duck"
+                            }
+                        ],
+                        "john_death_room_wall2_book": [
+                            {
+                                "guard": {
+                                    "type": "puzzle_solved",
+                                    "puzzle": "john_death_book",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "john_death_book"
+                            },
+                            {
+                                "guard": {
+                                    "type": "puzzle_solved",
+                                    "puzzle": "john_death_book"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "john_death_book_open"
                             }
                         ]
                     }
