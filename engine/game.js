@@ -174,7 +174,6 @@ function create_message_box(phaser_scene) {
 function style_message_box(message_box) {
     var message_box_style = message_box.node.style;
     message_box_style.width = (0.8 * X) + 'px';
-    message_box.updateSize();
     message_box.setDepth(100);
     message_box.setVisible(false);
 }
@@ -640,8 +639,14 @@ function show_current_interactive_elements(phaser_scene) {
 function show_code_input(phaser_scene) {
     const scene = phaser_scene.scenes[phaser_scene.game_state.current_scene];
     const puzzle = scene.puzzle;
-    phaser_scene.ui['input'].setVisible(true);
+
     let code_input = document.getElementById('code_input');
+    code_input.hidden = scene['hide_code_input'];
+
+    phaser_scene.ui['input'].node.style.display = 'block';
+    phaser_scene.ui['input'].updateSize();
+    phaser_scene.ui['input'].setVisible(true);
+
     if (puzzle in phaser_scene.game_state.correct_codes) {
         set_code_input_elements_disabled(true);
         code_input.value = phaser_scene.game_state.correct_codes[puzzle];
