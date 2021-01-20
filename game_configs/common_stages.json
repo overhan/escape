@@ -60,19 +60,14 @@
             "code": "SERVICE_PRIVATE_ROOM_TO_ELEVATORS",
             "stage": "elevators"
         },
-        "SERVICE_TO_ELEVATOR1": {
-            "code": "SERVICE_TO_ELEVATOR1",
-            "stage": "elevator"
-        },
-        "SERVICE_TO_ELEVATOR2": {
-            "code": "SERVICE_TO_ELEVATOR2",
-            "ending": "Wrong Elevator",
-            "stage": "game_over"
-        },
-        "SERVICE_TO_ELEVATOR3": {
-            "code": "SERVICE_TO_ELEVATOR3",
-            "ending": "Wrong Elevator",
-            "stage": "game_over"
+        "elevators": {
+            "code": "1",
+            "stage": "elevator",
+            "hints": [
+                "Denk daran: Du brauchst die Lösung, bei der nur ein Fahrstuhl die Wahrheit sagt. Auf Fahrstuhl 2 steht eine Lüge.",
+                "Was auf Fahrstuhl 3 steht ist korrekt.",
+                "Auch auf Fahrstuhl 1 steht eine Lüge. Dennoch ist es der Fahrstuhl, der dich in die Freiheit bringt, denn es ist die einzige Variante, bei der nur ein Fahrstuhl die Wahrheit sagt (3 stimmt, 1 und 2 stimmen nicht. Wenn 2 nicht stimmt, ist es also nicht die 3 und wenn auf 1 eine Lüge steht, dann ist es die richtige Tür). Klicke also auf den ersten Fahrstuhl."
+            ]
         },
         "SERVICE_ELEVATOR_FLOOR_1": {
             "code": "SERVICE_ELEVATOR_FLOOR_1",
@@ -1700,10 +1695,12 @@
                 {
                     "id": "elevators",
                     "background": "elevators.jpeg",
+                    "puzzle": "elevators",
+                    "hide_code_input": true,
                     "first_entry_actions": [
                         {
                             "type": "blocking_text",
-                            "text": "ACHTUNG: Nur ein Fahrstuhl bringt dich in die Freiheit, die beiden anderen direkt wieder zurück in eine Gefängniszelle. Du hast nur <b>einen Versuch</b>!!!<br><br>Ein Fahrstuhl von drei sagt die Wahrheit.",
+                            "text": "Nur ein Fahrstuhl bringt dich in die Freiheit, die beiden anderen direkt wieder zurück in eine Gefängniszelle.",
                             "next": []
                         },
                         {
@@ -1737,32 +1734,23 @@
                     "interactive": {
                         "elevator1": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
                                 "type": "enter_code",
-                                "puzzle": "SERVICE_TO_ELEVATOR1",
-                                "code": "SERVICE_TO_ELEVATOR1"
+                                "puzzle": "elevators",
+                                "code": "1"
                             }
                         ],
                         "elevator2": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
                                 "type": "enter_code",
-                                "puzzle": "SERVICE_TO_ELEVATOR2",
-                                "code": "SERVICE_TO_ELEVATOR2"
+                                "puzzle": "elevators",
+                                "code": "2"
                             }
                         ],
                         "elevator3": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
                                 "type": "enter_code",
-                                "puzzle": "SERVICE_TO_ELEVATOR3",
-                                "code": "SERVICE_TO_ELEVATOR3"
+                                "puzzle": "elevators",
+                                "code": "3"
                             }
                         ]
                     }
