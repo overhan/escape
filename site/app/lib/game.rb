@@ -15,7 +15,7 @@ class Game
     return if puzzle['code'].downcase != code.downcase && !puzzle['alternative_codes'].include?(code.downcase)
 
     stage = get_stage(puzzle['stage'])
-    if stage.present? && puzzle['ending'].present? && @access_code.ended_at.nil?
+    if stage.present? && puzzle['ending'].present? && @access_code.ended_at.nil? && @access_code.token != 'demo'
       @access_code.update(ended_at: Time.now, ending_stage: puzzle['stage'])
     end
     stage
