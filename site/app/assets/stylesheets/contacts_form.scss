@@ -1,0 +1,18 @@
+.tm-col-left {
+  #enter-code-cont {
+    width: 50%;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.5);
+    margin-top: 100px;
+    h3 {
+      font-size: 18px;
+    }
+    #new-code-mainform {
+      input {
+        &::placeholder {
+          color: #ccc;
+        }
+      }
+    }
+  }
+}

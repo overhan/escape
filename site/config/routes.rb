@@ -13,6 +13,7 @@ Rails.application.routes.draw do
   get '/code', to: 'access_codes#new'
   post '/enter_code', to: 'access_codes#enter'
   get '/intro', to: 'games#intro'
+  get '/demo', to: 'games#demo'
 
   # Payment
   get '/create_order', to: 'payments#create_order'

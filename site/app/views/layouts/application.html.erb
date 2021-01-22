@@ -34,7 +34,7 @@
                                     <a class="nav-link tm-nav-link" href="/">Spielregeln</a>
                                 </li>
                                 <li class="nav-item <%= params[:action] == 'story' ? 'active' : '' %>">
-                                    <a class="nav-link tm-nav-link" href="/story">Die Story</a>
+                                    <a class="nav-link tm-nav-link" href="/story">Die&nbsp;Story</a>
                                 </li>
                                 <li class="nav-item <%= params[:controller] == 'access_codes' ? 'active' : '' %>">
                                     <a class="nav-link tm-nav-link" href="/code">Zugangscode</a>
@@ -49,7 +49,17 @@
             </div>
             
             <div class="tm-row">
-                <div class="tm-col-left"></div>
+                <div class="tm-col-left">
+                  <div id="enter-code-cont">
+                    <h3>Zugangscode bitte hier eingeben<h3>
+                    <%= form_with(url: "/enter_code", method: "post", html: { id: 'new-code-mainform' }) do %>
+                      <div class="form-group">
+                        <input type="text" name="access_code" class="form-control" value="<%= session[:access_code] != 'demo' ? session[:access_code] : '' %>" placeholder="Zugangscode" required="required" />
+                        <input type="submit" class="btn btn-primary mt-4" value="SPIELEN">
+                      </div>
+                    <% end %>
+                  </div>
+                </div>
                 <main class="tm-col-right">
                   <% if flash[:notice] %>
                   <div class="alert alert-info alert-dismissible fade show" role="alert">
