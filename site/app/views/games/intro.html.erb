@@ -1,12 +1,7 @@
 <div id="intro-audio-cont">
     <audio id="intro-voice-audio" controls="controls">
-      <source src="<%= audio_path('intro.ogg') %>" type="audio/ogg">
-      <source src="<%= audio_path('intro.mp3') %>" type="audio/mpeg">
-      Your browser does not support the audio element.
-    </audio>
-    <audio id="intro-bg-audio"">
-      <source src="<%= audio_path('intro_bg.ogg') %>" type="audio/ogg">
-      <source src="<%= audio_path('intro_bg.mp3') %>" type="audio/mpeg">
+      <source src="<%= audio_path('intro_with_bg.ogg') %>" type="audio/ogg">
+      <source src="<%= audio_path('intro_with_bg.mp3') %>" type="audio/mpeg">
       Your browser does not support the audio element.
     </audio>
 </div>
@@ -80,16 +75,5 @@
 
 <% content_for :javascript do %>
   <script>
-  $(function() {
-    var introVoiceAudio = document.getElementById("intro-voice-audio");
-    var introBgAudio = document.getElementById("intro-bg-audio");
-
-    introVoiceAudio.addEventListener("pause", function() {
-      introBgAudio.pause();
-    });
-    introVoiceAudio.addEventListener("play", function() {
-      introBgAudio.play();
-    });
-  });
   </script>
 <% end %>
