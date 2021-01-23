@@ -614,7 +614,9 @@ function set_current_background_highlights_visibility(phaser_scene, visibility) 
     if ('interactive' in scene) {
         for (const obj_name in scene.interactive) {
             const obj = phaser_scene.objects[obj_name];
-            if (obj.object_type !== 'arrow') {
+            const interactions = scene.interactive[obj_name];
+
+            if (obj.object_type !== 'arrow' && check_active_interaction(phaser_scene, interactions)) {
                 obj.setVisible(visibility);
             }
         }
@@ -624,10 +626,11 @@ function set_current_background_highlights_visibility(phaser_scene, visibility) 
 function show_current_interactive_elements(phaser_scene) {
     const scene = phaser_scene.scenes[phaser_scene.game_state.current_scene];
     if ('interactive' in scene) {
-        for (const obj in scene.interactive) {
-            const interactions = scene.interactive[obj];
+        for (const obj_name in scene.interactive) {
+            const obj = phaser_scene.objects[obj_name];
+            const interactions = scene.interactive[obj_name];
             if (check_active_interaction(phaser_scene, interactions)) {
-                phaser_scene.objects[obj].setVisible(true);
+                obj.setVisible(true);
             }
         }
     }

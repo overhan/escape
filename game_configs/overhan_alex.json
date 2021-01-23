@@ -19,6 +19,19 @@
                 "9 X 7 = 63 + 6 = 69. Puh, könnte richtig hart werden, die anderen beiden einzuholen ;)"
             ]
         },
+        "SERVICE_TO_COLORS": {
+            "code": "SERVICE_TO_COLORS",
+            "stage": "colors"
+        },
+        "colors": {
+            "code": "5423",
+            "stage": "colors_solved",
+            "hints": [
+                "Hast du schon die Klappe geöffnet?",
+                "Ist es nicht seltsam, dass manche Steine bunt angemalt sind? Und die Farben finden sich in dem Kasten wieder ...",
+                "Es sind 5 rote Steine, 4 blaue, 2 gelbe und 3 grüne. Kombiniert mit der angezeigten Reihenfolge in dem Kasten ergibt sich der Code 5423."
+            ]
+        },
         "SERVICE_TO_ALEX_DEATH_ROOM": {
             "code": "SERVICE_TO_ALEX_DEATH_ROOM",
             "stage": "alex_in_death_room"
@@ -326,6 +339,176 @@
                     }
                 }
             ]
+        },
+        {
+            "id": "colors",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "room_with_colors"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "room_with_colors",
+                    "background": "room_with_colors.jpeg",
+                    "objects": [
+                        {
+                            "id": "colored_wall",
+                            "x": 0.2149,
+                            "y": 0.4517,
+                            "width": 0.1019,
+                            "height": 0.6375
+                        },
+                        {
+                            "id": "room_with_colors_box_door",
+                            "x": 0.6013,
+                            "y": 0.3187,
+                            "width": 0.1631,
+                            "height": 0.2840
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors_left"
+                            }
+                        ],
+                        "colored_wall": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors_wall"
+                            }
+                        ],
+                        "room_with_colors_box_door": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors_open"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "room_with_colors_open",
+                    "background": "room_with_colors_open.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors_left"
+                            }
+                        ],
+                        "colored_wall": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors_wall"
+                            }
+                        ],
+                        "room_with_colors_box_door": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors_box"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "room_with_colors_wall",
+                    "background": "room_with_colors_wall.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "room_with_colors_open"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors_open"
+                            },
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "room_with_colors_open",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "room_with_colors_box",
+                    "background": "room_with_colors_box.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors_open"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "room_with_colors_left",
+                    "background": "room_with_colors_left.jpeg",
+                    "puzzle": "colors",
+                    "objects": [
+                        {
+                            "id": "room_with_colors_door",
+                            "x": 0.4297,
+                            "y": 0.4977,
+                            "width": 0.2174,
+                            "height": 0.7205
+                        }
+                    ],
+                    "interactive": {
+                        "right": [
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "room_with_colors_open"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors_open"
+                            },
+                            {
+                                "guard": {
+                                    "type": "scene_visited",
+                                    "scene": "room_with_colors_open",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "room_with_colors"
+                            }
+                        ],
+                        "room_with_colors_door": [
+                            {
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "colors_solved",
+            "load_actions": [
+                {
+                    "type": "blocking_text",
+                    "text": "Sehr gut! Aber die anderen beiden sind noch immer vor dir. Du solltest also langsam mal einen Zahn zulegen!",
+                    "next": [
+                        {
+                            "type": "enter_code",
+                            "puzzle": "SERVICE_TO_COURTYARD",
+                            "code": "SERVICE_TO_COURTYARD"
+                        }
+                    ]
+                }
+            ],
+            "scenes": []
         },
         {
             "id": "alex_in_death_room",
