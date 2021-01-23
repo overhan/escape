@@ -1,5 +1,5 @@
 class GamesController < ApplicationController
-  before_action :entered_code?
+  before_action :entered_code?, only: [:intro]
 
   def intro
     render layout: "intro"
