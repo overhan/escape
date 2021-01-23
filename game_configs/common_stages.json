@@ -19,20 +19,11 @@
         },
         "gears": {
             "code": "582",
-            "stage": "colors",
+            "stage": "fanout",
             "hints": [
                 "Auf den Zahnrädern sind die Zahlen und Buchtstaben natürlich nicht willkürlich angeordnet.",
                 "Jedem Buchstaben liegt eine bestimmte Zahl gegenüber. Erkennst du den Zusammenhang?",
                 "Es handelt sich immer um den Anfangsbuchstaben der jeweiligen Zahl. Es fehlen also die Zahlen zu den Buchstaben „F“, „A“ und „Z“. Die Lösung lautet 582."
-            ]
-        },
-        "colors": {
-            "code": "5423",
-            "stage": "fanout",
-            "hints": [
-                "Hast du schon die Klappe geöffnet?",
-                "Ist es nicht seltsam, dass manche Steine bunt angemalt sind? Und die Farben finden sich in dem Kasten wieder ...",
-                "Es sind 5 rote Steine, 4 blaue, 2 gelbe und 3 grüne. Kombiniert mit der angezeigten Reihenfolge in dem Kasten ergibt sich der Code 5423."
             ]
         },
         "SERVICE_TO_COURTYARD": {
@@ -686,7 +677,7 @@
             ]
         },
         {
-            "id": "colors",
+            "id": "fanout",
             "load_actions": [
                 {
                     "type": "blocking_text",
@@ -694,203 +685,112 @@
                     "next": [
                         {
                             "type": "go_to_scene",
-                            "scene": "room_with_colors"
+                            "scene": "fanout_doors"
+                        },
+                        {
+                            "type": "set_background_music",
+                            "audio": "background_indoor"
                         }
                     ]
                 }
             ],
             "scenes": [
                 {
-                    "id": "room_with_colors",
-                    "background": "room_with_colors.jpeg",
-                    "first_entry_actions": [
-                        {
-                            "type": "set_background_music",
-                            "audio": "background_indoor"
-                        }
-                    ],
+                    "id": "fanout_doors",
+                    "background": "fanout_doors.jpeg",
                     "objects": [
                         {
-                            "id": "colored_wall",
-                            "x": 0.2149,
-                            "y": 0.4517,
-                            "width": 0.1019,
-                            "height": 0.6375
+                            "id": "fanout_doors_alex",
+                            "x": 0.2093,
+                            "y": 0.4381,
+                            "width": 0.1673,
+                            "height": 0.5650
                         },
                         {
-                            "id": "room_with_colors_box_door",
-                            "x": 0.6013,
-                            "y": 0.3187,
-                            "width": 0.1631,
-                            "height": 0.2840
-                        }
-                    ],
-                    "interactive": {
-                        "left": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "room_with_colors_left"
-                            }
-                        ],
-                        "colored_wall": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "room_with_colors_wall"
-                            }
-                        ],
-                        "room_with_colors_box_door": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "room_with_colors_open"
-                            }
-                        ]
-                    }
-                },
-                {
-                    "id": "room_with_colors_open",
-                    "background": "room_with_colors_open.jpeg",
-                    "interactive": {
-                        "left": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "room_with_colors_left"
-                            }
-                        ],
-                        "colored_wall": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "room_with_colors_wall"
-                            }
-                        ],
-                        "room_with_colors_box_door": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "room_with_colors_box"
-                            }
-                        ]
-                    }
-                },
-                {
-                    "id": "room_with_colors_wall",
-                    "background": "room_with_colors_wall.jpeg",
-                    "interactive": {
-                        "left": [
-                            {
-                                "guard": {
-                                    "type": "scene_visited",
-                                    "scene": "room_with_colors_open"
-                                },
-                                "type": "go_to_scene",
-                                "scene": "room_with_colors_open"
-                            },
-                            {
-                                "guard": {
-                                    "type": "scene_visited",
-                                    "scene": "room_with_colors_open",
-                                    "not": true
-                                },
-                                "type": "go_to_scene",
-                                "scene": "room_with_colors"
-                            }
-                        ]
-                    }
-                },
-                {
-                    "id": "room_with_colors_box",
-                    "background": "room_with_colors_box.jpeg",
-                    "interactive": {
-                        "left": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "room_with_colors_open"
-                            }
-                        ]
-                    }
-                },
-                {
-                    "id": "room_with_colors_left",
-                    "background": "room_with_colors_left.jpeg",
-                    "puzzle": "colors",
-                    "objects": [
+                            "id": "fanout_doors_john",
+                            "x": 0.4561,
+                            "y": 0.4562,
+                            "width": 0.1070,
+                            "height": 0.6344
+                        },
                         {
-                            "id": "room_with_colors_door",
-                            "x": 0.4297,
-                            "y": 0.4977,
-                            "width": 0.2174,
-                            "height": 0.7205
+                            "id": "fanout_doors_emma",
+                            "x": 0.7041,
+                            "y": 0.5053,
+                            "width": 0.1885,
+                            "height": 0.8112
                         }
                     ],
                     "interactive": {
-                        "right": [
+                        "fanout_doors_alex": [
                             {
                                 "guard": {
-                                    "type": "scene_visited",
-                                    "scene": "room_with_colors_open"
-                                },
-                                "type": "go_to_scene",
-                                "scene": "room_with_colors_open"
-                            },
-                            {
-                                "guard": {
-                                    "type": "scene_visited",
-                                    "scene": "room_with_colors_open",
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "alex",
                                     "not": true
                                 },
-                                "type": "go_to_scene",
-                                "scene": "room_with_colors"
-                            }
-                        ],
-                        "room_with_colors_door": [
-                            {
                                 "type": "show_text",
                                 "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "alex"
+                                },
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_TO_COLORS",
+                                "code": "SERVICE_TO_COLORS"
+                            }
+                        ],
+                        "fanout_doors_john": [
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "john",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "john"
+                                },
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_TO_DARK_ROOM",
+                                "code": "SERVICE_TO_DARK_ROOM"
+                            }
+                        ],
+                        "fanout_doors_emma": [
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "emma",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "character",
+                                    "value": "emma"
+                                },
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_TO_VALENTINE_ROOM",
+                                "code": "SERVICE_TO_VALENTINE_ROOM"
                             }
                         ]
                     }
                 }
             ]
-        },
-        {
-            "id": "fanout",
-            "load_actions": [
-                {
-                    "type": "blocking_text",
-                    "text": "Sehr gut! Aber die anderen beiden sind noch immer vor dir. Du solltest also langsam mal einen Zahn zulegen!",
-                    "next": [
-                        {
-                            "guard": {
-                                "type": "variable",
-                                "variable": "character",
-                                "value": "alex"
-                            },
-                            "type": "enter_code",
-                            "puzzle": "SERVICE_TO_COURTYARD",
-                            "code": "SERVICE_TO_COURTYARD"
-                        },
-                        {
-                            "guard": {
-                                "type": "variable",
-                                "variable": "character",
-                                "value": "john"
-                            },
-                            "type": "enter_code",
-                            "puzzle": "SERVICE_TO_DARK_ROOM",
-                            "code": "SERVICE_TO_DARK_ROOM"
-                        },
-                        {
-                            "guard": {
-                                "type": "variable",
-                                "variable": "character",
-                                "value": "emma"
-                            },
-                            "type": "enter_code",
-                            "puzzle": "SERVICE_TO_VALENTINE_ROOM",
-                            "code": "SERVICE_TO_VALENTINE_ROOM"
-                        }
-                    ]
-                }
-            ],
-            "scenes": []
         },
         {
             "id": "courtyard",
