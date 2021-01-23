@@ -37,6 +37,10 @@
                 {
                     "type": "go_to_scene",
                     "scene": "demo_closed"
+                },
+                {
+                    "type": "set_background_music",
+                    "audio": "background_indoor"
                 }
             ],
             "scenes": [
@@ -46,24 +50,31 @@
                     "objects": [
                         {
                             "id": "demo_room_paper",
-                            "x": 0.67,
-                            "y": 0.6,
-                            "width": 0.3,
-                            "height": 0.5
+                            "x": 0.7317,
+                            "y": 0.4026,
+                            "width": 0.0824,
+                            "height": 0.1073
                         },
                         {
                             "id": "demo_room_box",
-                            "x": 0.67,
-                            "y": 0.6,
-                            "width": 0.3,
-                            "height": 0.5
+                            "x": 0.5533,
+                            "y": 0.1594,
+                            "width": 0.0433,
+                            "height": 0.1224
                         },
                         {
                             "id": "demo_room_map",
-                            "x": 0.67,
-                            "y": 0.6,
-                            "width": 0.3,
-                            "height": 0.5
+                            "x": 0.2896,
+                            "y": 0.3973,
+                            "width": 0.0730,
+                            "height": 0.0967
+                        },
+                        {
+                            "id": "demo_room_door",
+                            "x": 0.4285,
+                            "y": 0.5411,
+                            "width": 0.1605,
+                            "height": 0.5971
                         }
                     ],
                     "interactive": {
@@ -91,6 +102,12 @@
                                 },
                                 "type": "show_text",
                                 "text": "Du must erst noch den Schlüssel finden."
+                            }
+                        ],
+                        "demo_room_door": [
+                            {
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
                             }
                         ]
                     }
@@ -155,10 +172,10 @@
                     "objects": [
                         {
                             "id": "demo_box_box",
-                            "x": 0.67,
-                            "y": 0.6,
-                            "width": 0.3,
-                            "height": 0.5
+                            "x": 0.5307,
+                            "y": 0.4849,
+                            "width": 0.2110,
+                            "height": 0.5096
                         }
                     ],
                     "interactive": {
@@ -182,10 +199,10 @@
                     "objects": [
                         {
                             "id": "demo_box_key",
-                            "x": 0.67,
-                            "y": 0.6,
-                            "width": 0.3,
-                            "height": 0.5
+                            "x": 0.5299,
+                            "y": 0.4603,
+                            "width": 0.0400,
+                            "height": 0.0219
                         }
                     ],
                     "interactive": {
@@ -240,6 +257,12 @@
                                 "type": "show_text",
                                 "text": "Du must erst noch den Schlüssel finden."
                             }
+                        ],
+                        "demo_room_door": [
+                            {
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            }
                         ]
                     }
                 },
@@ -263,6 +286,12 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "demo_map"
+                            }
+                        ],
+                        "demo_room_door": [
+                            {
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
                             }
                         ]
                     }
