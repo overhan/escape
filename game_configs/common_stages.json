@@ -60,6 +60,15 @@
                 "Auch auf Fahrstuhl 1 steht eine Lüge. Dennoch ist es der Fahrstuhl, der dich in die Freiheit bringt, denn es ist die einzige Variante, bei der nur ein Fahrstuhl die Wahrheit sagt (3 stimmt, 1 und 2 stimmen nicht. Wenn 2 nicht stimmt, ist es also nicht die 3 und wenn auf 1 eine Lüge steht, dann ist es die richtige Tür). Klicke also auf den ersten Fahrstuhl."
             ]
         },
+        "elevator_hints": {
+            "code": "not a real puzzle, only for hints",
+            "stage": "elevator",
+            "hints": [
+                "Hast du den Zettel genau angeguckt? Und auch schon den Knopf mit der Glocke gedrückt?",
+                "Du musst den Hinweis, den der Tyrann dir gibt mit dem Zettel kombinieren. Die Sätze sind nicht ohne Grund so angeordnet. Bei der Schriftgröße geht es dabei nicht um Wichtigkeit.",
+                "Der Tyrann hat es ganz klar betont: Von unten nach oben! Guck dir doch mal die Anfangsbuchstaben der Sätze an. Von unten nach oben. Na? Die ergeben das Wort „sieben“. In Etage 7 geht es also in die Freiheit!"
+            ]
+        },
         "SERVICE_ELEVATOR_FLOOR_1": {
             "code": "SERVICE_ELEVATOR_FLOOR_1",
             "ending": "Wrong Floor",
@@ -1679,6 +1688,8 @@
                 {
                     "id": "elevator_closed",
                     "background": "elevator_closed.jpeg",
+                    "puzzle": "elevator_hints",
+                    "hide_code_input": true,
                     "first_entry_actions": [
                         {
                             "type": "blocking_text",
@@ -1835,142 +1846,352 @@
                         ],
                         "elevator_floor1": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_1",
-                                "code": "SERVICE_ELEVATOR_FLOOR_1"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_1",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_1"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor2": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_2",
-                                "code": "SERVICE_ELEVATOR_FLOOR_2"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_2",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_2"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor3": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_3",
-                                "code": "SERVICE_ELEVATOR_FLOOR_3"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_3",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_3"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor4": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_4",
-                                "code": "SERVICE_ELEVATOR_FLOOR_4"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_4",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_4"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor5": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_5",
-                                "code": "SERVICE_ELEVATOR_FLOOR_5"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_5",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_5"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor6": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_6",
-                                "code": "SERVICE_ELEVATOR_FLOOR_6"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_6",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_6"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor7": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_7",
-                                "code": "SERVICE_ELEVATOR_FLOOR_7"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_7",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_7"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor8": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_8",
-                                "code": "SERVICE_ELEVATOR_FLOOR_8"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_8",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_8"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor9": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_9",
-                                "code": "SERVICE_ELEVATOR_FLOOR_9"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_9",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_9"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor10": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_10",
-                                "code": "SERVICE_ELEVATOR_FLOOR_10"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_10",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_10"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor11": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_11",
-                                "code": "SERVICE_ELEVATOR_FLOOR_11"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_11",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_11"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor12": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_12",
-                                "code": "SERVICE_ELEVATOR_FLOOR_12"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_12",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_12"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor13": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_13",
-                                "code": "SERVICE_ELEVATOR_FLOOR_13"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_13",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_13"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor14": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_14",
-                                "code": "SERVICE_ELEVATOR_FLOOR_14"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_14",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_14"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ]
                     }
@@ -1978,6 +2199,8 @@
                 {
                     "id": "elevator_open",
                     "background": "elevator_open.jpeg",
+                    "puzzle": "elevator_hints",
+                    "hide_code_input": true,
                     "interactive": {
                         "elevator_note": [
                             {
@@ -1993,142 +2216,352 @@
                         ],
                         "elevator_floor1": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_1",
-                                "code": "SERVICE_ELEVATOR_FLOOR_1"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_1",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_1"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor2": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_2",
-                                "code": "SERVICE_ELEVATOR_FLOOR_2"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_2",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_2"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor3": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_3",
-                                "code": "SERVICE_ELEVATOR_FLOOR_3"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_3",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_3"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor4": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_4",
-                                "code": "SERVICE_ELEVATOR_FLOOR_4"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_4",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_4"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor5": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_5",
-                                "code": "SERVICE_ELEVATOR_FLOOR_5"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_5",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_5"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor6": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_6",
-                                "code": "SERVICE_ELEVATOR_FLOOR_6"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_6",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_6"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor7": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_7",
-                                "code": "SERVICE_ELEVATOR_FLOOR_7"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_7",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_7"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor8": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_8",
-                                "code": "SERVICE_ELEVATOR_FLOOR_8"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_8",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_8"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor9": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_9",
-                                "code": "SERVICE_ELEVATOR_FLOOR_9"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_9",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_9"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor10": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_10",
-                                "code": "SERVICE_ELEVATOR_FLOOR_10"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_10",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_10"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor11": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_11",
-                                "code": "SERVICE_ELEVATOR_FLOOR_11"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_11",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_11"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor12": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_12",
-                                "code": "SERVICE_ELEVATOR_FLOOR_12"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_12",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_12"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor13": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_13",
-                                "code": "SERVICE_ELEVATOR_FLOOR_13"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_13",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_13"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
                         "elevator_floor14": [
                             {
-                                "type": "hide_interactive_elements"
-                            },
-                            {
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_ELEVATOR_FLOOR_14",
-                                "code": "SERVICE_ELEVATOR_FLOOR_14"
+                                "type": "alternative",
+                                "text": "Bist du sicher?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "type": "hide_interactive_elements"
+                                            },
+                                            {
+                                                "type": "enter_code",
+                                                "puzzle": "SERVICE_ELEVATOR_FLOOR_14",
+                                                "code": "SERVICE_ELEVATOR_FLOOR_14"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ]
                     }
@@ -2162,6 +2595,12 @@
         },
         {
             "id": "game_over",
+            "audio": {
+                "wrong_code": [
+                    "wrong_code.ogg",
+                    "wrong_code.mp3"
+                ]
+            },
             "load_actions": [
                 {
                     "guard": {
@@ -2172,6 +2611,10 @@
                     "next": [
                         {
                             "type": "hide_interactive_elements"
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "wrong_code"
                         },
                         {
                             "guard": {
