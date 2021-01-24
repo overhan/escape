@@ -188,7 +188,7 @@ function show_text(phaser_scene, message) {
     message_box.updateSize();
     message_box.setVisible(true);
 
-    set_current_background_highlights_visibility(phaser_scene, false);
+    set_interactive_objects_visibility(phaser_scene, false, false);
 
     phaser_scene.input.on('pointerdown', () => {
         hide_message(phaser_scene);
@@ -199,7 +199,7 @@ function hide_message(phaser_scene) {
     phaser_scene.ui['message'].setVisible(false);
     phaser_scene.input.removeListener('pointerdown');
 
-    set_current_background_highlights_visibility(phaser_scene, true);
+    set_interactive_objects_visibility(phaser_scene, true, false);
 }
 
 function hide_message_if_open(phaser_scene) {
@@ -237,7 +237,8 @@ function show_blocking_text(phaser_scene, message, next_actions) {
     message_box.updateSize();
     message_box.setVisible(true);
 
-    hide_current_interactive_elements(phaser_scene);
+    set_interactive_objects_visibility(phaser_scene, false)
+    set_code_input_elements_disabled(true);
 
     phaser_scene.game_state.next_actions = next_actions;
 }
@@ -249,7 +250,8 @@ function show_alternative(phaser_scene, message, alternatives) {
     message_box.updateSize();
     message_box.setVisible(true);
 
-    hide_current_interactive_elements(phaser_scene);
+    set_interactive_objects_visibility(phaser_scene, false)
+    set_code_input_elements_disabled(true);
 
     document.getElementById('alternative0_button').innerHTML = alternatives[0].caption;
     document.getElementById('alternative1_button').innerHTML = alternatives[1].caption;
@@ -259,13 +261,17 @@ function show_alternative(phaser_scene, message, alternatives) {
 
 function continue_button_pressed(phaser_scene) {
     phaser_scene.ui['blocking_message'].setVisible(false);
+
     show_current_interactive_elements(phaser_scene);
+
     process_next_actions(phaser_scene);
 }
 
 function alternative_button_pressed(phaser_scene, chosen_alternative) {
     phaser_scene.ui['alternative_message'].setVisible(false);
+
     show_current_interactive_elements(phaser_scene);
+
     phaser_scene.game_state.next_actions = phaser_scene.game_state.next_alternatives[chosen_alternative];
     phaser_scene.game_state.next_alternatives = null;
     process_next_actions(phaser_scene);
@@ -640,43 +646,32 @@ function leave_current_scene(phaser_scene) {
     phaser_scene.game_state.current_scene = null;
 }
 
-function hide_current_interactive_elements(phaser_scene) {
+function set_interactive_objects_visibility(phaser_scene, visibility, apply_to_arrows = true) {
     const scene = phaser_scene.scenes[phaser_scene.game_state.current_scene];
     if ('interactive' in scene) {
-        for (const obj in scene.interactive) {
-            phaser_scene.objects[obj].setVisible(false);
+        for (const obj_name in scene.interactive) {
+            const obj = phaser_scene.objects[obj_name];
+            const interactions = scene.interactive[obj_name];
+            if (!visibility || check_active_interaction(phaser_scene, interactions)) {
+                if (obj.object_type !== 'arrow' || apply_to_arrows) {
+                    obj.setVisible(visibility);
+                }
+            }
         }
     }
+}
+
+function hide_current_interactive_elements(phaser_scene) {
+    const scene = phaser_scene.scenes[phaser_scene.game_state.current_scene];
+    set_interactive_objects_visibility(phaser_scene, false)
     if ('puzzle' in scene) {
         phaser_scene.ui['input'].setVisible(false);
     }
 }
 
-function set_current_background_highlights_visibility(phaser_scene, visibility) {
-    const scene = phaser_scene.scenes[phaser_scene.game_state.current_scene];
-    if ('interactive' in scene) {
-        for (const obj_name in scene.interactive) {
-            const obj = phaser_scene.objects[obj_name];
-            const interactions = scene.interactive[obj_name];
-
-            if (obj.object_type !== 'arrow' && check_active_interaction(phaser_scene, interactions)) {
-                obj.setVisible(visibility);
-            }
-        }
-    }
-}
-
 function show_current_interactive_elements(phaser_scene) {
     const scene = phaser_scene.scenes[phaser_scene.game_state.current_scene];
-    if ('interactive' in scene) {
-        for (const obj_name in scene.interactive) {
-            const obj = phaser_scene.objects[obj_name];
-            const interactions = scene.interactive[obj_name];
-            if (check_active_interaction(phaser_scene, interactions)) {
-                obj.setVisible(true);
-            }
-        }
-    }
+    set_interactive_objects_visibility(phaser_scene, true)
     if ('puzzle' in scene) {
         show_code_input(phaser_scene);
     }
