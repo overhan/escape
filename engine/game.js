@@ -46,6 +46,7 @@ function preload() {
     this.game_state.loaded_stages = {};
     this.game_state.visited_scenes = {};
     this.game_state.next_actions = null;  // Temporary storage of the actions after a blocking message or delay
+    this.game_state.next_alternatives = null;  // Temporary storage for alternative actions
     this.game_state.correct_codes = {};
 
     load_general_ui(this);
@@ -59,6 +60,7 @@ function load_general_ui(phaser_scene) {
     phaser_scene.load.svg('loading', '/game/assets/svg/gear.svg');
     phaser_scene.load.html('message', '/game/assets/html/message.html');
     phaser_scene.load.html('blocking_message', '/game/assets/html/blocking_message.html');
+    phaser_scene.load.html('alternative_message', '/game/assets/html/alternative_message.html');
     phaser_scene.load.audio('wrong_code', ['/game/assets/audio/wrong_code.mp3', '/game/assets/audio/wrong_code.ogg']);
 }
 
@@ -124,6 +126,7 @@ function create_general_ui(phaser_scene) {
     create_code_input(phaser_scene);
     create_message_box(phaser_scene);
     create_blocking_message_box(phaser_scene);
+    create_alternative_message_box(phaser_scene);
 
     create_fade_rectangle(phaser_scene);
     create_loading_indicator(phaser_scene);
@@ -214,6 +217,19 @@ function create_blocking_message_box(phaser_scene) {
     });
 }
 
+function create_alternative_message_box(phaser_scene) {
+    phaser_scene.ui['alternative_message'] = phaser_scene.add.dom(0.5 * X, 0.5 * Y).createFromCache('alternative_message');
+    style_message_box(phaser_scene.ui['alternative_message']);
+    document.getElementById('alternative0_button').addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        alternative_button_pressed(phaser_scene, 0);
+    });
+    document.getElementById('alternative1_button').addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        alternative_button_pressed(phaser_scene, 1);
+    });
+}
+
 function show_blocking_text(phaser_scene, message, next_actions) {
     const message_box = phaser_scene.ui['blocking_message'];
     document.getElementById('blocking_message').innerHTML = message;
@@ -226,11 +242,35 @@ function show_blocking_text(phaser_scene, message, next_actions) {
     phaser_scene.game_state.next_actions = next_actions;
 }
 
+function show_alternative(phaser_scene, message, alternatives) {
+    const message_box = phaser_scene.ui['alternative_message'];
+    document.getElementById('alternative_message').innerHTML = message;
+    message_box.node.style.display = 'block';
+    message_box.updateSize();
+    message_box.setVisible(true);
+
+    hide_current_interactive_elements(phaser_scene);
+
+    document.getElementById('alternative0_button').innerHTML = alternatives[0].caption;
+    document.getElementById('alternative1_button').innerHTML = alternatives[1].caption;
+
+    phaser_scene.game_state.next_alternatives = [alternatives[0].actions, alternatives[1].actions];
+}
+
 function continue_button_pressed(phaser_scene) {
     phaser_scene.ui['blocking_message'].setVisible(false);
     show_current_interactive_elements(phaser_scene);
     process_next_actions(phaser_scene);
 }
+
+function alternative_button_pressed(phaser_scene, chosen_alternative) {
+    phaser_scene.ui['alternative_message'].setVisible(false);
+    show_current_interactive_elements(phaser_scene);
+    phaser_scene.game_state.next_actions = phaser_scene.game_state.next_alternatives[chosen_alternative];
+    phaser_scene.game_state.next_alternatives = null;
+    process_next_actions(phaser_scene);
+}
+
 
 function process_next_actions(phaser_scene) {
     const next_actions = phaser_scene.game_state.next_actions;
@@ -545,6 +585,9 @@ function process_action(phaser_scene, action) {
     }
     else if (action.type === 'blocking_text') {
         show_blocking_text(phaser_scene, action.text, action.next);
+    }
+    else if (action.type === 'alternative') {
+        show_alternative(phaser_scene, action.text, action.alternatives);
     }
     else if (action.type === 'background_fade_tween') {
         background_fade_tween(phaser_scene, action.tween, action.color);

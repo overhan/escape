@@ -27,8 +27,10 @@ body {
   padding: 20px;
 }
 
-#continue_button {
+.message_box_button_container {
+  text-align: center;
+}
+
+.message_box_button {
   font-size: 32px;
-  display: block;
-  margin: 0 auto;
 }
