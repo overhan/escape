@@ -6,6 +6,7 @@
     <%= csp_meta_tag %>
 
     <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+    <%= favicon_link_tag asset_path('favicon.png') %>
   </head>
 
   <body>
@@ -14,10 +15,11 @@
             <div class="tm-row pt-4">
                 <div class="tm-col-left">
                     <div class="tm-site-header media">
-                        <i class="fas fa-running fa-3x mt-1 tm-logo"></i>
+                        <!--<i class="fas fa-running fa-3x mt-1 tm-logo"></i>-->
                         <div class="media-body">
-                            <h1 class="tm-sitename text-uppercase">Overhan<br/> Escape</h1>
-                            <!--<p class="tm-slogon">virtual quest</p>-->
+                            <%= image_tag("logo.png", class: 'logo') %>
+                            <!--<h1 class="tm-sitename text-uppercase">Overhan<br/> Escape</h1>
+                            <p class="tm-slogon">virtual quest</p>-->
                         </div>        
                     </div>
                 </div>
