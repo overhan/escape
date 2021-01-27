@@ -16,6 +16,9 @@
         },
         "demo_map": {
             "code": "6789",
+            "alternative_codes": [
+                "Schaltkästen"
+            ],
             "stage": "demo_map_solved",
             "hints": [
                 "Du startest oben rechts im Raum „MSF“.",
