@@ -1235,6 +1235,13 @@
                             "y": 0.4033,
                             "width": 0.2327,
                             "height": 0.5680
+                        },
+                        {
+                            "id": "john_private_wall_drawing",
+                            "x": 0.5325,
+                            "y": 0.6412,
+                            "width": 0.0934,
+                            "height": 0.2462
                         }
                     ],
                     "interactive": {
@@ -1248,6 +1255,12 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "john_private_certificate"
+                            }
+                        ],
+                        "john_private_wall_drawing": [
+                            {
+                                "type": "show_text",
+                                "text": "Weißt du noch, als dein Kind seine ersten Buchstaben gemalt hat?"
                             }
                         ]
                     }
