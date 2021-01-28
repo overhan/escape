@@ -13,5 +13,7 @@ overhan-escape.de:443 {
   }
 	log stdout
 	errors stdout
-  tls fr_co1900@yahoo.com
+  tls fr_co1900@yahoo.com {
+    protocols tls1.2 tls1.3
+  }
 }
