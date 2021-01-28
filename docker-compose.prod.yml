@@ -3,7 +3,7 @@ version: '3.5'
 services:
   caddy:
     container_name: escape_caddy
-    image: abiosoft/caddy:0.10.14
+    image: abiosoft/caddy:0.11.5
     volumes:
       - ./caddy/Caddyfile.prod:/etc/Caddyfile:cached
       - ./.caddy:/root/.caddy

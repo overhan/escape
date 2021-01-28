@@ -2,7 +2,7 @@ version: '3.5'
 
 services:
   caddy:
-    image: abiosoft/caddy:0.10.14
+    image: abiosoft/caddy:0.11.5
     volumes:
       - ./caddy/Caddyfile:/etc/Caddyfile:cached
     ports:
