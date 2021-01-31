@@ -8,7 +8,14 @@
                 "Die Frage bezieht sich nur auf das Kreidebild. Gesucht werden drei Ziffern.",
                 "Was ist das für ein Fabelwesen? Und wie viele?",
                 "Man sieht genau einen Elf. Versuchs mal mit 111."
-            ]
+            ],
+            "statistics": {
+                "group": "cell",
+                "caption": "Cell door",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/emma_cell.jpeg"
+                }
+            }
         },
         "emma_box": {
             "code": "3",
@@ -17,7 +24,11 @@
                 "Es ist eine mathematische Formel. Der Wert für „a“ ist die Lösung.",
                 "Das Dreieck hat einen rechten Winkel. Der Satz des Pythagoras führt dich zur Lösung.",
                 "a² + b² = c²<br>a² + 4² = 5²<br>a² + 16 = 25<br>a² = 25 - 16<br>a² = 9<br>a = 3"
-            ]
+            ],
+            "statistics": {
+                "group": "cell",
+                "caption": "Cell box"
+            }
         },
         "SERVICE_TO_VALENTINE_ROOM": {
             "code": "SERVICE_TO_VALENTINE_ROOM",
@@ -30,7 +41,11 @@
                 "Für dieses Rätsel brauchst du zunächst nur diesen Zettel und später noch etwas anderes ...",
                 "Die beiden freien Kästen mit den zwei Strichen stellen die beiden Absätze auf diesem Zettel dar. In jedem Absatz sind zwei Zahlen versteckt. Die Ergebnisse müssen dann noch übersetzt werden.",
                 "Absatz 1: ver<b>zwei</b>feln und oben<b>drei</b>n ergibt 23<br>Absatz 2: <b>fünf</b> und <b>drei</b> ergibt 53<br>Die 68 ist die dritte Zahl. Übersetzt du die Zahlen im Periodensystem, ergibt sich: 23 = V, 35 = I, 68 = Er. Die Lösung lautet also 4. Merke dir diese Lösung von Rätsel 1 gut!"
-            ]
+            ],
+            "statistics": {
+                "group": "valentine",
+                "caption": "Chemical 1"
+            }
         },
         "valentine2": {
             "code": "9",
@@ -39,7 +54,11 @@
                 "Hier geht es nicht noch einmal um den Satz des Pythagoras, sondern darum, die Werte von Y und Z zu ermitteln. Erkennst du den Bildausschnitt mit dem Kasten und den beiden Pfeilen aus dem ersten Rätsel wieder?",
                 "Der Kasten mit den beiden Pfeilen lässt sich auf Zettel 1 wiederfinden. Das bedeutet X = 68. Jetzt musst du nur noch rausfinden, welche Zahlen für Y und Z eingesetzt werden müssen. Auch hier wird dir das Periodensystem helfen.",
                 "Die Grafik zeigt dir an, wie man zu Y und Z gelangt. Y bekommst du, wenn du im Periodensystem von der 68 aus 6 Felder nach oben geht. Du gelangst zur 7, also dem „N“. Für Z musst du von der 68 5 Felder nach links gehen. Hier landest du bei der 63, also „Eu“. Die Lösung lautet Y, Z, Y, also N Eu N. Merke dir die 9 als zweite Lösungszahl!"
-            ]
+            ],
+            "statistics": {
+                "group": "valentine",
+                "caption": "Chemical 2"
+            }
         },
         "valentine3": {
             "code": "9",
@@ -48,7 +67,11 @@
                 "Dass der Wecker auf dem Kopf steht, ist dir sicherlich schon aufgefallen, oder? Und auch das Y aus dem zweiten Rätsel lässt sich hier wiederfinden.",
                 "Drehst du den Wecker um, ergeben sich die Zahlenwerte 10, 92 und Y. Du musst nur noch kombinieren.",
                 "Y steht für 7, also „N“. Das hast du beim zweiten Rätsel bereits rausgefunden. Die 10 steht im Periodensystem für „Ne“ und die 92 für „U“. Daraus lässt sich die Zahl Ne U N bilden. Also ist 9 deine dritte Lösungszahl. Hast du jetzt alle drei Zahlen zusammen? Dann geh rüber zur Tür."
-            ]
+            ],
+            "statistics": {
+                "group": "valentine",
+                "caption": "Chemical 3"
+            }
         },
         "valentine": {
             "code": "499",
@@ -57,11 +80,25 @@
                 "Gesucht werden drei Zahlen. Um die Tür öffnen zu können, musst du die Lösungen von den drei hier versteckten Rätseln kombinieren.",
                 "Die Reihenfolge der Rätsellösungen ist 1, 2, 3. Die Lösung von Rätsel 1 ist also die erste gesuchte Zahl, die Lösung von Rätsel 2 die zweite und die Lösung von Rätsel 3 ist die dritte gesuchte Zahl für den Türcode.",
                 "Die gesuchte Zahl lautet 499."
-            ]
+            ],
+            "statistics": {
+                "group": "valentine",
+                "caption": "Door",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/valentine_room.jpeg"
+                }
+            }
         },
         "SERVICE_TO_EMMA_DEATH_ROOM": {
             "code": "SERVICE_TO_EMMA_DEATH_ROOM",
-            "stage": "emma_in_death_room"
+            "stage": "emma_in_death_room",
+            "statistics": {
+                "group": "courtyard",
+                "caption": "Courtyard",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/courtyard.jpeg"
+                }
+            }
         },
         "emma_death_trapdoor": {
             "code": "Ziegelstein",
@@ -70,7 +107,11 @@
                 "Gesucht wird ein Wort, das sich in dem Bild versteckt.",
                 "Das Bild besteht aus drei Teilen: Ziege, Igel und Stein.",
                 "Das Lösungswort lautet „Ziegelstein“."
-            ]
+            ],
+            "statistics": {
+                "group": "death_room",
+                "caption": "Death room trapdoor"
+            }
         },
         "emma_death_valves": {
             "code": "9013",
@@ -79,7 +120,11 @@
                 "In der ersten Zeile werden bereits vier Räder ausgeschlossen. Daraus ergibt sich in der dritten Zeile, dass dunkelgrün und hellblau korrekt sind und laut vierter Zeile entweder rot oder schwarz.",
                 "Wenn in der vierten Zeile schwarz richtig wäre, dann wüsstest du bereits drei Räder, nämlich dunkelgrün, hellblau und schwarz. Aber dann könnten in der letzten Zeile nicht zwei Räder richtig sein. Also muss rot richtig sein und entweder gelb oder dunkelblau, da hellgrün laut der ersten Zeile nicht korrekt ist.",
                 "Laut der vierten Zeile steht rot an der richtigen Stelle. In der fünften Zeile ist rot somit an der falschen Stelle und an der richtigen Stelle muss dunkelblau sein. Da hellblau in der dritten Zeile an der falschen Stelle steht, muss das Rad als letztes gedreht werden und somit kommt hellgrün an dritter Stelle. Du musst die Räder also in folgender Reihenfolge drehen: rot, dunkelblau, dunkelgrün und hellblau. Übersetzt du die Farben in der Legende, ergibt das folgenden Code: 9013."
-            ]
+            ],
+            "statistics": {
+                "group": "death_room",
+                "caption": "Death room valves"
+            }
         },
         "emma_death_door": {
             "code": "8981",
@@ -88,7 +133,14 @@
                 "Gesucht wird eine 4-stellige Zahl. Nutze die Lösung aus dem Räder-Rätsel.",
                 "Die gesuchten Räder im Rätsel gehören zu den Zahlen 0, 1, 3 und 9. Übrig sind also noch 2, 4, 5, 6, 7 und 8. Die Lösung vom Räder-Rätsel lautete ja 9013. Nun nutze dieses Wissen für die Rechenaufgabe.",
                 "Gerechnet werden muss die Lösungszahl - die Summe der übrigen Räder. Also: 9013 - (2+4+5+6+7+8) = 8981"
-            ]
+            ],
+            "statistics": {
+                "group": "death_room",
+                "caption": "Death room exit",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/emma_death_room_open.jpeg"
+                }
+            }
         },
         "cards": {
             "code": "OVERHAN CITY",
@@ -97,7 +149,14 @@
                 "Die Kartenfarbe und das Alphabet stehen miteinander in Verbindung.",
                 "Du musst auf beiden Seiten jeweils das richtige Herz und das richtige Karo abzählen, beginnend mit Ass=A, 2=B, 3=C usw.",
                 "Wenn man alles richtig übersetzt lautet das Codewort OVERHAN CITY<br>(2=O 9=V 5=E 5=R 8=H A=A A=N, 3=C 9=I 7=T D=Y)"
-            ]
+            ],
+            "statistics": {
+                "group": "cards_room",
+                "caption": "Cards",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/cards_zoom.jpeg"
+                }
+            }
         },
         "doorbells": {
             "code": "9241",
@@ -106,7 +165,14 @@
                 "Du brauchst vier Ziffern für den Türcode. Und es gibt vier Papierknöllchen. In jedem Knöllchen verstecken sich die Hinweise für eine der Ziffern. Und dann gibt es ja noch dieses Klingelschild ...",
                 "Manche Nachnamen auf dem Klingelschild sind mit Wörtern aus dem Text identisch. Zufall? Wohl kaum. Schau dir an, wo genau sich die Namen auf dem Klingelschild befinden. Es kann hilfreich sein, die Positionen abzuzeichnen.",
                 "Die Wörter/Namen, die du finden musstest, lauten:<br>Zettel 1: Schuster, Frische, Rot, Zeit, Güter<br>Zettel 2: Ehrlich, Höfe, Winkel, Muse, Glück, Klar<br>Zettel 3: Parat, Hauch, Kurz, Kühn, Großer<br>Zettel 4: Dreier, Richter, Henker<br>Verbindest du sie jeweils in der angegebenen Reihenfolge auf dem Klingelschild, dann ergeben sich folgende Zahlen: 9, 2, 4 und 1. Und damit hast du den Türcode! Und nun: Hereinspaziert!"
-            ]
+            ],
+            "statistics": {
+                "group": "doorbells",
+                "caption": "Doorbells",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/doorbells_zoom.jpeg"
+                }
+            }
         },
         "emma_private_room": {
             "code": "ESMDF",
@@ -115,7 +181,14 @@
                 "Gesucht werden fünf Buchstaben. Hast du die Tonspur schon entdeckt?",
                 "Der Satz ist gleich. Aber die Betonung ändert sich. Höre nochmal genau hin, welche Worte jeweils betont werden.",
                 "Beim ersten Mal wird das 1. Wort betont. Beim zweiten Mal das 5. Wort. Beim dritten Mal das 4. Wort, beim vierten Mal das 2. Wort und beim fünften Mal das 3. Wort. Gezählt wird immer der Anfangsbuchstabe der betonten Wörter. Der Code lautet also: ESMDF."
-            ]
+            ],
+            "statistics": {
+                "group": "private_room",
+                "caption": "Private room",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/emma_private_room.jpeg"
+                }
+            }
         }
     },
     "includes": [

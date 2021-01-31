@@ -8,7 +8,14 @@
                 "Zähle die Dreiecke.",
                 "Zähle ALLE Dreiecke! Die Dreiecke in den Dreiecken und die Dreiecke um die Dreiecke und die Dreiecke um die Dreiecke herum.",
                 "Ok, zählen gehört wohl nicht zu deinen Stärken. Auch das Dreieck aus der Frage gehört dazu. Zusammen sind es 14."
-            ]
+            ],
+            "statistics": {
+                "group": "cell",
+                "caption": "Cell door",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/alex_cell.jpeg"
+                }
+            }
         },
         "alex_box": {
             "code": "69",
@@ -17,7 +24,11 @@
                 "Die Lösung besteht aus zwei Ziffern.",
                 "Multiplikation vor Addition!",
                 "9 X 7 = 63 + 6 = 69. Puh, könnte richtig hart werden, die anderen beiden einzuholen ;)"
-            ]
+            ],
+            "statistics": {
+                "group": "cell",
+                "caption": "Cell box"
+            }
         },
         "SERVICE_TO_COLORS": {
             "code": "SERVICE_TO_COLORS",
@@ -30,11 +41,25 @@
                 "Hast du schon die Klappe geöffnet?",
                 "Ist es nicht seltsam, dass manche Steine bunt angemalt sind? Und die Farben finden sich in dem Kasten wieder ...",
                 "Es sind 5 rote Steine, 4 blaue, 2 gelbe und 3 grüne. Kombiniert mit der angezeigten Reihenfolge in dem Kasten ergibt sich der Code 5423."
-            ]
+            ],
+            "statistics": {
+                "group": "color_bricks",
+                "caption": "Color bricks",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/room_with_colors_wall.jpeg"
+                }
+            }
         },
         "SERVICE_TO_ALEX_DEATH_ROOM": {
             "code": "SERVICE_TO_ALEX_DEATH_ROOM",
-            "stage": "alex_in_death_room"
+            "stage": "alex_in_death_room",
+            "statistics": {
+                "group": "courtyard",
+                "caption": "Courtyard",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/courtyard.jpeg"
+                }
+            }
         },
         "alex_death_valves": {
             "code": "23679",
@@ -43,7 +68,14 @@
                 "Jede Farbe erhält eine Zahl zwischen 1-9 nach den Vorgaben auf dem grauen Kasten. Die beiden Kreise mit Fragezeichen stehen jeweils für eine der Farben.",
                 "Die 5 weißen Striche werden immer größer. Vielleicht musst du die Zahlen der Reihenfolge nach ordnen?",
                 "Lila = 6, Grün = 9, Grau = 7, Rot = 2, Gelb = 3; in aufsteigender Reihenfolge ergibt das dann die Lösung 23679."
-            ]
+            ],
+            "statistics": {
+                "group": "death_room",
+                "caption": "Death room",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/alex_death_box.jpeg"
+                }
+            }
         },
         "alex_private_room": {
             "code": "423546",
@@ -52,7 +84,14 @@
                 "Hast du die Tonspur auf der Gitarre schon entdeckt? Auch die Saiten lassen sich anspielen ...",
                 "Ein Klick auf die einzelnen Saiten erzeugt Töne, die auch in der Melodie der Tonspur zu hören sind. Hör genau hin und ordne die Saiten der Melodie nach.",
                 "Um die richtige Melodie zu erzeugen, müssen die Saiten in dieser Reihenfolge gespielt werden: 423546. Das ist die Lösung."
-            ]
+            ],
+            "statistics": {
+                "group": "private_room",
+                "caption": "Private room",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/alex_private_room.jpeg"
+                }
+            }
         }
     },
     "includes": [

@@ -24,7 +24,14 @@
                 "Auf den Zahnrädern sind die Zahlen und Buchtstaben natürlich nicht willkürlich angeordnet.",
                 "Jedem Buchstaben liegt eine bestimmte Zahl gegenüber. Erkennst du den Zusammenhang?",
                 "Es handelt sich immer um den Anfangsbuchstaben der jeweiligen Zahl. Es fehlen also die Zahlen zu den Buchstaben „F“, „A“ und „Z“. Die Lösung lautet 582."
-            ]
+            ],
+            "statistics": {
+                "group": "entrance",
+                "caption": "Entrance",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/gears.jpeg"
+                }
+            }
         },
         "SERVICE_TO_COURTYARD": {
             "code": "SERVICE_TO_COURTYARD",
@@ -41,7 +48,14 @@
                 "Erkennst du die Zahlen auf den Säulen? Von links nach rechts zusammen ergeben sie eine lange Zahlenreihe.",
                 "Von den Zahlen scheinen nicht alle wichtig zu sein. Die roten Kreuze deuten darauf hin, welche du streichen kannst. Neben den Zahlen stehen ein Alpha und ein Beta. Kann man daraus nicht ein Wort formen?",
                 "Die Zahlenreihe lautet: 8510812612810410712. Streichen kann man: 0, 1, 8 und 2. Es bleiben nur vier Zahlen übrig: 5647. Übersetzt man diese in die entsprechende Position im Alphabet, wird daraus die Lösung: EFDG."
-            ]
+            ],
+            "statistics": {
+                "group": "pillars",
+                "caption": "Parking",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/pillars.jpeg"
+                }
+            }
         },
         "SERVICE_TO_PRIVATE_ROOM": {
             "code": "SERVICE_TO_PRIVATE_ROOM",
@@ -61,13 +75,21 @@
             ]
         },
         "elevator_hints": {
-            "code": "not a real puzzle, only for hints",
-            "stage": "elevator",
+            "code": "elevator_finished",
+            "stage": "elevator_finished",
+            "valid_after_ending": true,
             "hints": [
                 "Hast du den Zettel genau angeguckt? Und auch schon den Knopf mit der Glocke gedrückt?",
                 "Du musst den Hinweis, den der Tyrann dir gibt mit dem Zettel kombinieren. Die Sätze sind nicht ohne Grund so angeordnet. Bei der Schriftgröße geht es dabei nicht um Wichtigkeit.",
                 "Der Tyrann hat es ganz klar betont: Von unten nach oben! Guck dir doch mal die Anfangsbuchstaben der Sätze an. Von unten nach oben. Na? Die ergeben das Wort „sieben“. In Etage 7 geht es also in die Freiheit!"
-            ]
+            ],
+            "statistics": {
+                "group": "elevator",
+                "caption": "Elevator",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/elevator_open.jpeg"
+                }
+            }
         },
         "SERVICE_ELEVATOR_FLOOR_1": {
             "code": "SERVICE_ELEVATOR_FLOOR_1",
@@ -2594,6 +2616,10 @@
             ]
         },
         {
+            "id": "elevator_finished",
+            "scenes": []
+        },
+        {
             "id": "game_over",
             "audio": {
                 "wrong_code": [
@@ -2605,7 +2631,7 @@
                 {
                     "guard": {
                         "type": "scene_visited",
-                        "scene": "elevators"
+                        "scene": "elevator_closed"
                     },
                     "type": "grouped_actions",
                     "next": [
@@ -2617,12 +2643,13 @@
                             "audio": "wrong_code"
                         },
                         {
-                            "guard": {
-                                "type": "scene_visited",
-                                "scene": "elevator_closed"
-                            },
                             "type": "stop_audio",
                             "audio": "elevator_help"
+                        },
+                        {
+                            "type": "enter_code",
+                            "puzzle": "elevator_hints",
+                            "code": "elevator_finished"
                         },
                         {
                             "type": "background_fade_tween",
@@ -2750,6 +2777,11 @@
                 {
                     "type": "stop_audio",
                     "audio": "elevator_help"
+                },
+                {
+                    "type": "enter_code",
+                    "puzzle": "elevator_hints",
+                    "code": "elevator_finished"
                 },
                 {
                     "type": "background_fade_tween",
