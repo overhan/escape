@@ -18,6 +18,7 @@ class Game
     if stage.present? && puzzle['ending'].present? && @access_code.ended_at.nil? && @access_code.token != 'demo'
       @access_code.update(ended_at: Time.now, ending_stage: puzzle['stage'])
     end
+    save_game_event(puzzle)
     stage
   end
 
@@ -25,10 +26,53 @@ class Game
     puzzle = get_puzzle(puzzle)
     return if puzzle.nil?
 
+    save_hint_event(puzzle, n)
     puzzle['hints'][n.to_i]
   end
 
   private
+
+  def save_game_event(puzzle)
+    if puzzle['code'].downcase == 'start'
+      GameEvent.find_or_create_by(
+        event_name: 'close_group',
+        caption: 'Start',
+        group_name: 'start',
+        access_code_id: @access_code.id
+      )
+      return
+    end
+
+    if puzzle['statistics'].present?
+      GameEvent.find_or_create_by(
+        event_name: 'puzzle_solved',
+        caption: puzzle['statistics']['caption'],
+        group_name: puzzle['statistics']['group'],
+        access_code_id: @access_code.id
+      )
+      if puzzle['statistics']['close_group'].present?
+        GameEvent.find_or_create_by(
+          event_name: 'close_group',
+          caption: puzzle['statistics']['caption'],
+          group_name: puzzle['statistics']['group'],
+          thumbnail: puzzle['statistics']['close_group']['thumbnail'],
+          access_code_id: @access_code.id
+        )
+      end
+    end
+  end
+
+  def save_hint_event(puzzle, hint)
+    if puzzle['statistics'].present?
+      GameEvent.find_or_create_by(
+        event_name: 'hint_taken',
+        caption: puzzle['statistics']['caption'],
+        group_name: puzzle['statistics']['group'],
+        hint_name: hint,
+        access_code_id: @access_code.id
+      )
+    end
+  end
 
   def read_game
     game_file_path = "#{Rails.root.join(ENV['GAME_CONFIGS_PATH'])}/#{@game_id}.json"

@@ -4,4 +4,8 @@ module ApplicationHelper
 
     (price.to_f - price.to_f / 100.0 * Setting.discount_percent.to_f).round(2)
   end
+
+  def format_stat_seconds(t)
+    Time.at(t).utc.strftime("%H:%M:%S")
+  end
 end

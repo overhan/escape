@@ -18,4 +18,5 @@ class AccessCode < ApplicationRecord
   validates :token, presence: true
   belongs_to :generated_discount, class_name: 'Discount', required: false
   belongs_to :used_discount, class_name: 'Discount', required: false
+  has_many :game_events
 end

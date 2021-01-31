@@ -9,4 +9,49 @@
   <p>
     Mit diesem Code erhältst du beim nächsten Spiel <%= Setting.discount_percent %>% Rabatt.
   </p>
+  <h2 class="tm-content-title">Ihre Statistiken</h2>
+  <% @stat_groups.each_with_index do |group, index|
+      next if group.group_name == 'start'
+  %>
+    <div class="row stat-row mb-4">
+      <div class="col">
+        <h5><%= group.caption %> <small>(Dauer: <%= format_stat_seconds(group.created_at - @stat_groups[index-1].created_at) %>)</small></h5>
+        <img src="<%= group.thumbnail %>">
+      </div>
+      <div class="col">
+        <table class="table table-dark">
+          <thead>
+            <tr>
+              <th scope="col">Rätsel</th>
+              <th scope="col">Tipp</th>
+            </tr>
+          </thead>
+          <tbody>
+          <%
+            puzzles = GameEvent.where(
+              access_code_id: group.access_code_id,
+              event_name: 'puzzle_solved',
+              group_name: group.group_name
+            ).all.each do |puzzle|
+              hints = GameEvent.where(
+                access_code_id: group.access_code_id,
+                event_name: 'hint_taken',
+                group_name: group.group_name,
+                caption: puzzle.caption
+              ).pluck(:hint_name)
+          %>
+            <tr>
+              <td><%= puzzle.caption %></td>
+              <td>
+                <span class="badge badge-pill badge-light <%= hints.include?('0') ? 'active' : '' %>">1</span>
+                <span class="badge badge-pill badge-light <%= hints.include?('1') ? 'active' : '' %>">2</span>
+                <span class="badge badge-pill badge-light <%= hints.include?('2') ? 'active' : '' %>">3</span>
+              </td>
+            </tr>
+          <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% end %>
 </section>
