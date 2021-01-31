@@ -11,7 +11,7 @@
     nach Kaufdatum. Wir empfehlen eine Teilnahme ab 12 Jahren.
   </p>
   <% if @discount.nil? %>
-    <h2 class="tm-content-title">Rabattcode eingeben</h2>
+    <h2 class="tm-content-title">Deinen Rabattcode bitte hier eingeben</h2>
     <%= form_with(url: "/enter_discount", method: "post") do %>
       <input type="text" name="discount_token" class="form-control" value="" placeholder="Rabattcode" required="required" />
       <input type="submit" class="btn btn-primary mt-4 mb-4" value="EINGEBEN">

@@ -1,7 +1,12 @@
 <section class="tm-content">
-  <h2 class="tm-content-title">Spiel ist beendet</h2>
+  <h2 class="tm-content-title">Vielen Dank</h2>
   <p>
-    Hier ist dein <%= Setting.discount_percent %>% Rabatt für das <a href="/code" class="link">nächste Spiel!</a>
+    Vielen Dank, dass du einen Escape Room von Overhan Escape gespielt hast!
+    Wir hoffen, es hat dir gefallen.
+    Als Dankeschön bekommst du für dein nächstes Abenteuer von uns einen Rabattcode:
   </p>
   <h3><%= @discount.token.upcase %></h3>
+  <p>
+    Mit diesem Code erhältst du beim nächsten Spiel <%= Setting.discount_percent %>% Rabatt.
+  </p>
 </section>
