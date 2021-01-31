@@ -1,5 +1,20 @@
 class AccessCodesController < ApplicationController
   def new
+    @discount = nil
+    if session[:discount_id].present?
+      @discount = Discount.find(session[:discount_id])
+      @discount = nil if @discount.used_at.present?
+    end
+  end
+
+  def enter_discount
+    discount = Discount.where(token: params[:discount_token].downcase).first
+    if discount.used_at.present?
+      discount = nil
+      flash[:error] = "Entschuldigung, dieser Rabatt wird bereits verwendet"
+    end
+    session[:discount_id] = discount.id if discount.present?
+    redirect_to '/code'
   end
 
   def enter

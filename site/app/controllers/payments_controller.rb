@@ -2,6 +2,7 @@ include PayPalCheckoutSdk::Orders
 
 class PaymentsController < ApplicationController
   before_action :entered_code?, only: [:success]
+  before_action :find_discount
 
   def create_order
     game_id = params[:game_id]
@@ -17,6 +18,7 @@ class PaymentsController < ApplicationController
               Setting.code_price
             end
     payment_token = UserFriendlySecureRandom.friendly_urlsafe_base64(20)
+    price = (price.to_f - price.to_f / 100.0 * Setting.discount_percent.to_f).round(2).to_s if @discount.present?
 
     body = {
       application_context: {
@@ -67,11 +69,16 @@ class PaymentsController < ApplicationController
           status: order.status,
           sum: order.amount.value.to_f
         )
+        if @discount.present?
+          @discount.update(used_at: Time.now)
+          @access_code.update(used_discount_id: @discount.id)
+          session[:discount_id] = nil
+        end
         send_code_email(response)
         session[:payment_token] = nil
         session[:payment_game_id] = nil
         session[:access_code] = @access_code.token
-        render json: {redirect_url: '/payment_success'}
+        render json: {redirect_url: '/code'}
       else
         render json: error_hash
       end
@@ -84,6 +91,14 @@ class PaymentsController < ApplicationController
   end
 
   private
+
+  def find_discount
+    @discount = nil
+    if session[:discount_id].present?
+      @discount = Discount.find(session[:discount_id])
+      @discount = nil if @discount.used_at.present?
+    end
+  end
 
   def send_code_email(response)
     email = response.result.payer.email_address

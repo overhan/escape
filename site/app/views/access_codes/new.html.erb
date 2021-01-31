@@ -10,6 +10,15 @@
     seine Gültigkeit erlischt eine halbe Stunde nach Beendigung des Spiels, spätestens aber drei Monate
     nach Kaufdatum. Wir empfehlen eine Teilnahme ab 12 Jahren.
   </p>
+  <% if @discount.nil? %>
+    <h2 class="tm-content-title">Rabattcode eingeben</h2>
+    <%= form_with(url: "/enter_discount", method: "post") do %>
+      <input type="text" name="discount_token" class="form-control" value="" placeholder="Rabattcode" required="required" />
+      <input type="submit" class="btn btn-primary mt-4 mb-4" value="EINGEBEN">
+    <% end %>
+  <% else %>
+    <h2 class="tm-content-title mb-4"><%= Setting.discount_percent %>% Rabatt</h2>
+  <% end %>
   <div class="characters">
       <div class="character" data-char="overhan_alex">
         <p class="character-name">Alex</p>
@@ -17,7 +26,7 @@
         <p>
           Schwierigkeitsgrad: leicht <small>(du hast noch nie einen Escape Room gespielt und möchtest das ändern)</small><br />
           Dauer: 60-90 Minuten<br />
-          Kosten: <%= Setting.code_price_easy %> €
+          Kosten: <%= price_with_discount(Setting.code_price_easy, @discount) %> €
         </p>
       </div>
       <div class="character" data-char="overhan_john">
@@ -26,7 +35,7 @@
         <p>
           Schwierigkeitsgrad: mittel <small>(du hast bereits Escape Room Erfahrung und bist auf den Geschmack gekommen)</small><br />
           Dauer: 90-120 Minuten<br />
-          Kosten: <%= Setting.code_price %> €
+          Kosten: <%= price_with_discount(Setting.code_price, @discount) %> €
         </p>
       </div>
       <div class="character" data-char="overhan_emma">
@@ -35,7 +44,7 @@
         <p>
           Schwierigkeitsgrad: schwer <small>(du bist bereits Escape Room Expertin und kriegst einfach nicht genug)</small><br />
           Dauer: 120+ Minuten<br />
-          Kosten: <%= Setting.code_price_difficult %> €
+          Kosten: <%= price_with_discount(Setting.code_price_difficult, @discount) %> €
         </p>
       </div>
   </div>
@@ -82,7 +91,7 @@
             } else {
               window.scrollTo(0, 0);
               alert('Vielen Dank für deinen Kauf. Eine E-Mail mit allen wichtigen Details zum Spiel wurde auf die von dir genannte Adresse zugeschickt.');
-              //window.location.href = data.redirect_url
+              window.location.href = data.redirect_url
             }
             return true;
           })
