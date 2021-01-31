@@ -11,7 +11,14 @@
                 "Gesucht wird ein 3-stelliger Zahlencode.",
                 "Auf der rechten Seite muss ein Strich weggenommen werden und in eine der Zahlen auf der linken Seite eingebaut werden.",
                 "Aus der 8 wird eine 9 (Strich von der 8 entfernen). Aus der 1 wird eine 7 (Strich bei der 1 hinzufügen). Die Rechnung lautet dann: 7 + 2 = 9. Der Code ist: 729."
-            ]
+            ],
+            "statistics": {
+                "group": "cell",
+                "caption": "Cell door",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/john_cell.jpeg"
+                }
+            }
         },
         "john_box": {
             "code": "251",
@@ -20,7 +27,11 @@
                 "Die Lösung besteht aus drei Ziffern.",
                 "16 im Quadrat heißt 16 X 16. Das andere Zeichen meint die Quadratwurzel von 25.",
                 "16 X 16 = 256. Die Quadratwurzel von 25 = 5. Die Lösung ist also 256 - 5 = 251"
-            ]
+            ],
+            "statistics": {
+                "group": "cell",
+                "caption": "Cell box"
+            }
         },
         "SERVICE_TO_DARK_ROOM": {
             "code": "SERVICE_TO_DARK_ROOM",
@@ -33,7 +44,11 @@
                 "Die Kreise mit den merkwürdig angeordneten Strichen haben jeweils einen kleinen Kreis mit Himmelsrichtungsangaben als Äquivalent.",
                 "Bei jedem Kreis musst du den Punkt als Ausgangspunkt für die jeweiligen Himmelsrichtungen nehmen und dir die entsprechenden Linien dazu denken - oder aufmalen.",
                 "In den sechs Kreisen stehen dann folgende Zahlen: 591362"
-            ]
+            ],
+            "statistics": {
+                "group": "dark_room",
+                "caption": "Electric box"
+            }
         },
         "map": {
             "code": "Innenhof",
@@ -42,11 +57,25 @@
                 "Tja, wozu hast du wohl die Zahlen aus der Box herausgefunden? Allerdings wird hier am Ende ein Wort gesucht.",
                 "Die Zahlen lassen sich in der Legende in Himmelsrichtungen übersetzen, die du für den Lageplan brauchst.",
                 "Die Zahlen ergeben die Richtungen: 5=N, 9=W, 1=W, 3=W, 6=S, 2=E. Folgst du diesen Richtungsanweisungen auf dem Lageplan, ausgehend von dem angegebenen Standpunkt, landest du im Innenhof. Das Lösungswort lautet also „Innenhof“."
-            ]
+            ],
+            "statistics": {
+                "group": "dark_room",
+                "caption": "Map",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/map_room_open.jpeg"
+                }
+            }
         },
         "SERVICE_TO_JOHN_DEATH_ROOM": {
             "code": "SERVICE_TO_JOHN_DEATH_ROOM",
-            "stage": "john_in_death_room"
+            "stage": "john_in_death_room",
+            "statistics": {
+                "group": "courtyard",
+                "caption": "Courtyard",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/courtyard.jpeg"
+                }
+            }
         },
         "john_death1": {
             "code": "414",
@@ -55,7 +84,11 @@
                 "Jedes Zeichen steht für eine Zahl.",
                 "Welche Zahlen müssen eingesetzt werden, damit die Gleichung stimmt?",
                 "Das Quadrat steht für 1, der Kreis für 2, das Herz für 3 und der Stern für 4. Aus den fehlenden Symbolden ergibt sich der Code 414. Merk dir die Lösung für die Legende."
-            ]
+            ],
+            "statistics": {
+                "group": "death_room",
+                "caption": "Death room square with sums"
+            }
         },
         "john_death2": {
             "code": "aber",
@@ -64,7 +97,11 @@
                 "In diesem Bilderrätsel versteckt sich ein Wort.",
                 "Um das Wort herauszufinden, musst du den Anweisungen für „Schnabel“ folgen.",
                 "Kürzt man das „Schn“ von Schnabel bleibt noch „abel“.  Ersetzt man das „L“ durch ein „R“ ergibt sich das Lösungswort „aber“. Merk dir dieses zweite Lösungswort für später."
-            ]
+            ],
+            "statistics": {
+                "group": "death_room",
+                "caption": "Death room duck"
+            }
         },
         "john_death_book": {
             "code": "686",
@@ -73,7 +110,11 @@
                 "Hier ist logisches Denken gefragt. Kannst du die Zahlenreihen logisch ergänzen?",
                 "Die ersten beiden Reihen werden dir nicht so schwer gefallen sein. Die letzte Reihe steht nicht ohne Grund in Buchstaben ausgeschrieben da. Fällt dir was auf?",
                 "Die erste Reihe wird aufsteigend gezählt. Es fehlt die 6.<br><br>Die zweite Reihe löst sich durch abwechselnd +3 und -2. Es fehlt die 8.<br><br>Die letzte Reihe ist alphabethisch geordnet: acht, drei, eins, fünf, neun und als nächstes kommt die sechs. Die Lösung ist also 686."
-            ]
+            ],
+            "statistics": {
+                "group": "death_room",
+                "caption": "Death room book"
+            }
         },
         "john_death3": {
             "code": "5296",
@@ -82,7 +123,11 @@
                 "Für dieses Rätsel musst du das Buch öffnen.",
                 "Die Zeichen im Buch lassen sich so auch an der Wand wiederfinden.",
                 "Die Zeichen im Buch verraten dir, in welcher Reihenfolge du die Zeichen an der Wand miteinander verbinden musst. Dadurch ergeben sich in den vier Blöcken folgende Zahlen: 5296. Merk dir auch diese Zahlen für die Legende."
-            ]
+            ],
+            "statistics": {
+                "group": "death_room",
+                "caption": "Death room symbols on the wall"
+            }
         },
         "john_death_door": {
             "code": "nun aber raus",
@@ -91,7 +136,14 @@
                 "Der Code besteht aus drei Wörtern. Hast du schon alle Rätsel geknackt und auch die Legende genutzt?",
                 "Für den Türcode musst du die Lösungen aus Rätsel 1, 2 und 3 aneinander hängen und die Lösungen von Rätsel 1 und 3 noch in der Legende übersetzen.",
                 "Lösung 1 war 414. Die 4 steht laut Legende für „N“ und die 1 für „U“. Daraus ergibt sich das Wort „nun“. Wort zwei hast du aus dem Schnabel generiert, das war „aber“. Und aus den Zahlen 5296 aus Rätsel 3 wird nach der Legende das Wort „raus“. Der Türcode lautet also: „Nun aber raus“"
-            ]
+            ],
+            "statistics": {
+                "group": "death_room",
+                "caption": "Death room exit",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/john_death_room.jpeg"
+                }
+            }
         },
         "open_room": {
             "code": "",
@@ -106,7 +158,14 @@
                 "Wie du ja weißt (und auch sehen kannst) waren die anderen beiden schon vor dir da.",
                 "<i>Das</i> Türschloss ist offen! „Das“ hat übrigens auch 3 Buchstaben ...",
                 "Das Rätsel kann man ganz einfach mit „Ja“ beantworten, denn „was“ hat 3 Buchstaben, „manchmal“ 8 und „niemals“ 7. Genau, wie es an den Türen steht. Zähle ruhig nach. Aber hast du gesehen, dass deine Mitbewerber die Tür offengelassen haben? Du kannst also auch ganz einfach „Enter“ klicken und hindurchgehen."
-            ]
+            ],
+            "statistics": {
+                "group": "open_room",
+                "caption": "Open room",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/open_room.jpeg"
+                }
+            }
         },
         "john_private_room": {
             "code": "PKBNH",
@@ -115,7 +174,14 @@
                 "Gesucht werden fünf Buchstaben. Hast du die Tonspur schon entdeckt?",
                 "Der Satz besteht aus fünf Wörtern. Lausche ihnen gut.",
                 "Für den Code musst du die jeweiligen Anfangsbuchstaben der Wörter aneinanderreihen. Daraus ergibt sich das Codewort PKBNH."
-            ]
+            ],
+            "statistics": {
+                "group": "private_room",
+                "caption": "Private room",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/john_private_room.jpeg"
+                }
+            }
         }
     },
     "includes": [
