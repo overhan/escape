@@ -4,6 +4,7 @@ defaults: &defaults
   code_price: 12.99
   code_price_difficult: 14.99
   info_email: info.overhan.escape@gmail.com
+  discount_percent: 30
 
 development:
   <<: *defaults
