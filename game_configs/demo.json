@@ -17,7 +17,7 @@
         "demo_map": {
             "code": "6789",
             "alternative_codes": [
-                "Schaltkästen"
+                "schaltkästen"
             ],
             "stage": "demo_map_solved",
             "hints": [
@@ -329,7 +329,7 @@
                     "next": [
                         {
                             "type": "redirect",
-                            "url": "/"
+                            "url": "/code"
                         }
                     ]
                 }
