@@ -21,6 +21,7 @@ class GamesController < ApplicationController
       @discount = Discount.create(token: random_token)
       @access_code.update(generated_discount_id: @discount.id)
     end
+    @stat_groups = @access_code.game_events.where(event_name: 'close_group')
   end
 
   private

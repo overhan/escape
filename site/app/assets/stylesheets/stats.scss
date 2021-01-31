@@ -1,0 +1,16 @@
+.stat-row {
+  img {
+    width: 200px;
+  }
+  h5 {
+    small {
+      color: #ccc;
+    }
+  }
+  .badge {
+    opacity: 0.3;
+    &.active {
+      opacity: 1;
+    }
+  }
+}

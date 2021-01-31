@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_01_31_122516) do
+ActiveRecord::Schema.define(version: 2021_01_31_170838) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -61,6 +61,19 @@ ActiveRecord::Schema.define(version: 2021_01_31_122516) do
     t.datetime "updated_at", precision: 6, null: false
   end
 
+  create_table "game_events", force: :cascade do |t|
+    t.bigint "access_code_id"
+    t.string "event_name"
+    t.string "group_name"
+    t.string "caption"
+    t.string "thumbnail"
+    t.string "hint_name"
+    t.string "puzzle_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["access_code_id"], name: "index_game_events_on_access_code_id"
+  end
+
   create_table "payments", force: :cascade do |t|
     t.string "paypal_order_id", null: false
     t.integer "access_code_id"
@@ -80,4 +93,5 @@ ActiveRecord::Schema.define(version: 2021_01_31_122516) do
     t.index ["thing_type", "thing_id", "var"], name: "index_settings_on_thing_type_and_thing_id_and_var", unique: true
   end
 
+  add_foreign_key "game_events", "access_codes"
 end
