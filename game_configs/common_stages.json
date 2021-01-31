@@ -2699,7 +2699,7 @@
                             "next": [
                                 {
                                     "type": "redirect",
-                                    "url": "/"
+                                    "url": "/finish_game"
                                 }
                             ]
                         },
@@ -2964,7 +2964,7 @@
                     "next": [
                         {
                             "type": "redirect",
-                            "url": "/"
+                            "url": "/finish_game"
                         }
                     ]
                 }
@@ -3007,7 +3007,7 @@
                     "next": [
                         {
                             "type": "redirect",
-                            "url": "/"
+                            "url": "/finish_game"
                         }
                     ]
                 }
