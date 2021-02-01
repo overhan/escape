@@ -12,7 +12,7 @@ class Game
     return if puzzle.nil?
     return get_stage(@access_code.ending_stage) if @access_code.ended_at.present? && puzzle['valid_after_ending'].nil?
     return if puzzle['code'].downcase != code.downcase && puzzle['alternative_codes'].nil?
-    return if puzzle['code'].downcase != code.downcase && !puzzle['alternative_codes'].include?(code.downcase)
+    return if puzzle['code'].downcase != code.downcase && !puzzle['alternative_codes'].map(&:downcase).include?(code.downcase)
 
     stage = get_stage(puzzle['stage'])
     if stage.present? && puzzle['ending'].present? && @access_code.ended_at.nil? && @access_code.token != 'demo'
