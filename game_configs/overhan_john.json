@@ -89,7 +89,7 @@
             ],
             "statistics": {
                 "group": "death_room",
-                "caption": "Quadratsummen"
+                "caption": "Rechenrätsel"
             }
         },
         "john_death2": {
@@ -128,7 +128,7 @@
             ],
             "statistics": {
                 "group": "death_room",
-                "caption": "Symbole"
+                "caption": "Mystische Zeichen"
             }
         },
         "john_death_door": {
