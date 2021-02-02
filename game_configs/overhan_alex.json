@@ -11,8 +11,9 @@
             ],
             "statistics": {
                 "group": "cell",
-                "caption": "Cell door",
+                "caption": "Tür",
                 "close_group": {
+                    "caption": "Zelle",
                     "thumbnail": "/game/assets/background/alex_cell.jpeg"
                 }
             }
@@ -27,7 +28,7 @@
             ],
             "statistics": {
                 "group": "cell",
-                "caption": "Cell box"
+                "caption": "Box"
             }
         },
         "SERVICE_TO_COLORS": {
@@ -44,7 +45,7 @@
             ],
             "statistics": {
                 "group": "color_bricks",
-                "caption": "Color bricks",
+                "caption": "Bunte Steine",
                 "close_group": {
                     "thumbnail": "/game/assets/background/room_with_colors_wall.jpeg"
                 }
@@ -55,7 +56,7 @@
             "stage": "alex_in_death_room",
             "statistics": {
                 "group": "courtyard",
-                "caption": "Courtyard",
+                "caption": "Innenhof",
                 "close_group": {
                     "thumbnail": "/game/assets/background/courtyard.jpeg"
                 }
@@ -71,7 +72,7 @@
             ],
             "statistics": {
                 "group": "death_room",
-                "caption": "Death room",
+                "caption": "Todesraum",
                 "close_group": {
                     "thumbnail": "/game/assets/background/alex_death_box.jpeg"
                 }
@@ -87,7 +88,7 @@
             ],
             "statistics": {
                 "group": "private_room",
-                "caption": "Private room",
+                "caption": "Privatzimmer",
                 "close_group": {
                     "thumbnail": "/game/assets/background/alex_private_room.jpeg"
                 }

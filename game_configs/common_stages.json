@@ -27,7 +27,7 @@
             ],
             "statistics": {
                 "group": "entrance",
-                "caption": "Entrance",
+                "caption": "Eingang",
                 "close_group": {
                     "thumbnail": "/game/assets/background/gears.jpeg"
                 }
@@ -51,7 +51,7 @@
             ],
             "statistics": {
                 "group": "pillars",
-                "caption": "Parking",
+                "caption": "Säulen",
                 "close_group": {
                     "thumbnail": "/game/assets/background/pillars.jpeg"
                 }
@@ -85,7 +85,7 @@
             ],
             "statistics": {
                 "group": "elevator",
-                "caption": "Elevator",
+                "caption": "Fahrstuhl",
                 "close_group": {
                     "thumbnail": "/game/assets/background/elevator_open.jpeg"
                 }
