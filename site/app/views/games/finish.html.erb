@@ -10,22 +10,26 @@
     Mit diesem Code erhältst du beim nächsten Spiel <%= Setting.discount_percent %>% Rabatt.
   </p>
   <h2 class="tm-content-title">Ihre Statistiken</h2>
-  <% @stat_groups.each_with_index do |group, index|
+  <%
+    total_time = 0 
+    @stat_groups.each_with_index do |group, index|
       next if group.group_name == 'start'
+      group_time = group.created_at - @stat_groups[index-1].created_at
+      total_time = total_time + group_time
   %>
     <div class="row stat-row mb-4">
       <div class="col">
-        <h5><%= group.caption %> <small>(Dauer: <%= format_stat_seconds(group.created_at - @stat_groups[index-1].created_at) %>)</small></h5>
+        <h5><%= group.caption %> <small>(Dauer: <%= format_stat_seconds(group_time) %>)</small></h5>
         <img src="<%= group.thumbnail %>">
       </div>
       <div class="col">
         <table class="table table-dark">
-          <thead>
+          <!--<thead>
             <tr>
               <th scope="col">Rätsel</th>
               <th scope="col">Tipp</th>
             </tr>
-          </thead>
+          </thead>-->
           <tbody>
           <%
             puzzles = GameEvent.where(
@@ -43,9 +47,9 @@
             <tr>
               <td><%= puzzle.caption %></td>
               <td>
-                <span class="badge badge-pill badge-light <%= hints.include?('0') ? 'active' : '' %>">1</span>
-                <span class="badge badge-pill badge-light <%= hints.include?('1') ? 'active' : '' %>">2</span>
-                <span class="badge badge-pill badge-light <%= hints.include?('2') ? 'active' : '' %>">3</span>
+                <span class="badge badge-pill badge-light <%= hints.include?('0') ? 'active' : '' %>">?</span>
+                <span class="badge badge-pill badge-light <%= hints.include?('1') ? 'active' : '' %>">??</span>
+                <span class="badge badge-pill badge-light <%= hints.include?('2') ? 'active' : '' %>">!</span>
               </td>
             </tr>
           <% end %>
@@ -54,4 +58,5 @@
       </div>
     </div>
   <% end %>
+  <h2 class="tm-content-title">Gesamtdauer: <%= format_stat_seconds(total_time) %></h2>
 </section>

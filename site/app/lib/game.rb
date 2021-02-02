@@ -53,7 +53,7 @@ class Game
       if puzzle['statistics']['close_group'].present?
         GameEvent.find_or_create_by(
           event_name: 'close_group',
-          caption: puzzle['statistics']['caption'],
+          caption: puzzle['statistics']['close_group']['caption'] || puzzle['statistics']['caption'],
           group_name: puzzle['statistics']['group'],
           thumbnail: puzzle['statistics']['close_group']['thumbnail'],
           access_code_id: @access_code.id
