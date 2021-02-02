@@ -14,8 +14,9 @@
             ],
             "statistics": {
                 "group": "cell",
-                "caption": "Cell door",
+                "caption": "Tür",
                 "close_group": {
+                    "caption": "Zelle",
                     "thumbnail": "/game/assets/background/john_cell.jpeg"
                 }
             }
@@ -30,7 +31,7 @@
             ],
             "statistics": {
                 "group": "cell",
-                "caption": "Cell box"
+                "caption": "Box"
             }
         },
         "SERVICE_TO_DARK_ROOM": {
@@ -47,7 +48,7 @@
             ],
             "statistics": {
                 "group": "dark_room",
-                "caption": "Electric box"
+                "caption": "Metallkasten"
             }
         },
         "map": {
@@ -60,8 +61,9 @@
             ],
             "statistics": {
                 "group": "dark_room",
-                "caption": "Map",
+                "caption": "Lageplan",
                 "close_group": {
+                    "caption": "Dunkler Raum",
                     "thumbnail": "/game/assets/background/map_room_open.jpeg"
                 }
             }
@@ -71,7 +73,7 @@
             "stage": "john_in_death_room",
             "statistics": {
                 "group": "courtyard",
-                "caption": "Courtyard",
+                "caption": "Innenhof",
                 "close_group": {
                     "thumbnail": "/game/assets/background/courtyard.jpeg"
                 }
@@ -87,7 +89,7 @@
             ],
             "statistics": {
                 "group": "death_room",
-                "caption": "Death room square with sums"
+                "caption": "Quadratsummen"
             }
         },
         "john_death2": {
@@ -100,7 +102,7 @@
             ],
             "statistics": {
                 "group": "death_room",
-                "caption": "Death room duck"
+                "caption": "Schnabel"
             }
         },
         "john_death_book": {
@@ -113,7 +115,7 @@
             ],
             "statistics": {
                 "group": "death_room",
-                "caption": "Death room book"
+                "caption": "Buch"
             }
         },
         "john_death3": {
@@ -126,7 +128,7 @@
             ],
             "statistics": {
                 "group": "death_room",
-                "caption": "Death room symbols on the wall"
+                "caption": "Symbole"
             }
         },
         "john_death_door": {
@@ -139,8 +141,9 @@
             ],
             "statistics": {
                 "group": "death_room",
-                "caption": "Death room exit",
+                "caption": "Tür",
                 "close_group": {
+                    "caption": "Todesraum",
                     "thumbnail": "/game/assets/background/john_death_room.jpeg"
                 }
             }
@@ -161,7 +164,7 @@
             ],
             "statistics": {
                 "group": "open_room",
-                "caption": "Open room",
+                "caption": "Offen Raum",
                 "close_group": {
                     "thumbnail": "/game/assets/background/open_room.jpeg"
                 }
@@ -177,7 +180,7 @@
             ],
             "statistics": {
                 "group": "private_room",
-                "caption": "Private room",
+                "caption": "Privatzimmer",
                 "close_group": {
                     "thumbnail": "/game/assets/background/john_private_room.jpeg"
                 }
