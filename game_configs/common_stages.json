@@ -42,12 +42,12 @@
             "stage": "pillars_room"
         },
         "pillars": {
-            "code": "EFDG",
+            "code": "5647",
             "stage": "private_doors",
             "hints": [
-                "Erkennst du die Zahlen auf den Säulen? Von links nach rechts zusammen ergeben sie eine lange Zahlenreihe.",
-                "Von den Zahlen scheinen nicht alle wichtig zu sein. Die roten Kreuze deuten darauf hin, welche du streichen kannst. Neben den Zahlen stehen ein Alpha und ein Beta. Kann man daraus nicht ein Wort formen?",
-                "Die Zahlenreihe lautet: 8510812612810410712. Streichen kann man: 0, 1, 8 und 2. Es bleiben nur vier Zahlen übrig: 5647. Übersetzt man diese in die entsprechende Position im Alphabet, wird daraus die Lösung: EFDG."
+                "Erkennst du die Zahlen auf den Säulen? Von links nach rechts ergibt sich eine lange Zahlenreihe. Über einer der Säulen sind weitere Hinweise versteckt.",
+                "Von den Zahlen scheinen nicht alle wichtig zu sein. Die roten Kreuze über einer der Säulen zeigen, welche du streichen kannst.",
+                "Die Zahlenreihe lautet: 8510812612810410712. Streichen lassen sich: 1, 0, 8 und 2. Es bleiben nur vier Zahlen übrig: 5647. Das ist die Lösung!"
             ],
             "statistics": {
                 "group": "pillars",
