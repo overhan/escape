@@ -2,31 +2,105 @@ ActiveAdmin.register_page "Dashboard" do
   menu priority: 1, label: proc { I18n.t("active_admin.dashboard") }
 
   content title: proc { I18n.t("active_admin.dashboard") } do
-    div class: "blank_slate_container", id: "dashboard_default_message" do
-      span class: "blank_slate" do
-        span I18n.t("active_admin.dashboard_welcome.welcome")
-        small I18n.t("active_admin.dashboard_welcome.call_to_action")
+
+    columns do
+      column do
+        panel "Codes" do
+          table do
+            tr do
+              td do
+                "Total:"
+              end
+              td do
+                AccessCode.count
+              end
+            end
+            tr do
+              td do
+                "Finished:"
+              end
+              td do
+                AccessCode.where('ended_at IS NOT NULL').count
+              end
+            end
+            tr do
+              td do
+                "Not Finished:"
+              end
+              td do
+                AccessCode.where('ended_at IS NULL').count
+              end
+            end
+          end
+        end
+      end
+    
+      column do
+        panel "Characters" do
+          table do
+            tr do
+              td do
+                "John:"
+              end
+              td do
+                AccessCode.where(game_id: 'overhan_john').count
+              end
+            end
+            tr do
+              td do
+                "Alex:"
+              end
+              td do
+                AccessCode.where(game_id: 'overhan_alex').count
+              end
+            end
+            tr do
+              td do
+                "Emma:"
+              end
+              td do
+                AccessCode.where(game_id: 'overhan_emma').count
+              end
+            end
+          end
+        end
+      end
+
+      column do
+        panel "Payments" do
+          table do
+            tr do
+              td do
+                "Total Income:"
+              end
+              td do
+                Payment.where(status: 'COMPLETED').sum(:sum)
+              end
+            end
+            tr do
+              td do
+                "Discounts used:"
+              end
+              td do
+                Discount.where('used_at IS NOT NULL').count
+              end
+            end
+            tr do
+              td do
+                "Discounts not used:"
+              end
+              td do
+                Discount.where('used_at IS NULL').count
+              end
+            end
+          end
+        end
       end
     end
 
-    # Here is an example of a simple dashboard with columns and panels.
-    #
-    # columns do
-    #   column do
-    #     panel "Recent Posts" do
-    #       ul do
-    #         Post.recent(5).map do |post|
-    #           li link_to(post.title, admin_post_path(post))
-    #         end
-    #       end
-    #     end
-    #   end
+    panel "Codes by month" do
+      column_chart AccessCode.group("DATE_TRUNC('month', created_at)::date").count
+    end
 
-    #   column do
-    #     panel "Info" do
-    #       para "Welcome to ActiveAdmin."
-    #     end
-    #   end
-    # end
   end # content
 end
