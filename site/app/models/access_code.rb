@@ -19,4 +19,6 @@ class AccessCode < ApplicationRecord
   belongs_to :generated_discount, class_name: 'Discount', required: false
   belongs_to :used_discount, class_name: 'Discount', required: false
   has_many :game_events
+  has_many :puzzle_feedbacks
+  has_one :game_feedback
 end

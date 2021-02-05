@@ -31,6 +31,14 @@ ActiveAdmin.register_page "Dashboard" do
                 AccessCode.where('ended_at IS NULL').count
               end
             end
+            tr do
+              td do
+                "Stars Avg:"
+              end
+              td do
+                GameFeedback.average(:mark)
+              end
+            end
           end
         end
       end
@@ -100,6 +108,10 @@ ActiveAdmin.register_page "Dashboard" do
 
     panel "Codes by month" do
       column_chart AccessCode.group("DATE_TRUNC('month', created_at)::date").count
+    end
+
+    panel "Stars Avg by month" do
+      column_chart GameFeedback.group("DATE_TRUNC('month', created_at)::date").average(:mark)
     end
 
   end # content
