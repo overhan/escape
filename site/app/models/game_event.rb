@@ -24,4 +24,5 @@
 class GameEvent < ApplicationRecord
   validates :event_name, presence: true
   belongs_to :access_code
+  has_one :puzzle_feedback
 end

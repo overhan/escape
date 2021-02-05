@@ -16,6 +16,9 @@ Rails.application.routes.draw do
   get '/demo', to: 'games#demo'
   get '/finish_game', to: 'games#finish'
   post '/enter_discount', to: 'access_codes#enter_discount'
+  get '/rate_game', to: 'game_feedbacks#create'
+  get '/like_puzzle', to: 'puzzle_feedbacks#like'
+  get '/dislike_puzzle', to: 'puzzle_feedbacks#dislike'
 
   # Payment
   get '/create_order', to: 'payments#create_order'

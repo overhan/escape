@@ -14,3 +14,32 @@
     }
   }
 }
+#rate-stars {
+  text-align: center;
+  font-size: 40px;
+  a {
+    color: white;
+    opacity: 0.3;
+    &.active {
+      opacity: 1;
+    }
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+.rate-puzzle {
+  color: white;
+    opacity: 0.3;
+    &.active {
+      opacity: 1;
+    }
+    &.dislike {
+      position: relative;
+      top: 5px;
+    }
+    &:hover {
+      opacity: 1;
+    }
+}

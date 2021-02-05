@@ -9,6 +9,18 @@
   <p>
     Mit diesem Code erhältst du beim nächsten Spiel <%= Setting.discount_percent %>% Rabatt.
   </p>
+  <h2 class="tm-content-title">Bitte bewerten Sie das Spiel</h2>
+  <p class="mb-4" id="rate-stars">
+    <%
+      (1..5).each do |i| 
+        star_class = ''
+        star_class = 'active' if @access_code.game_feedback.present? && @access_code.game_feedback.mark >= i
+    %>
+    <a href="/rate_game?mark=<%= i %>" id="rate-star-<%= i %>" class="rate-star <%= star_class %>" data-remote="true">
+      <i class="fas fa-star"></i>
+    </a>
+    <% end %>
+  </p>
   <h2 class="tm-content-title">Ihre Statistiken</h2>
   <%
     total_time = 0 
@@ -43,6 +55,10 @@
                 group_name: group.group_name,
                 caption: puzzle.caption
               ).pluck(:hint_name)
+              puzzle_like_class = ''
+              puzzle_dislike_class = ''
+              puzzle_like_class = 'active' if puzzle.puzzle_feedback.present? && puzzle.puzzle_feedback.mark == 1
+              puzzle_dislike_class = 'active' if puzzle.puzzle_feedback.present? && puzzle.puzzle_feedback.mark == -1
           %>
             <tr>
               <td><%= puzzle.caption %></td>
@@ -50,6 +66,14 @@
                 <span class="badge badge-pill badge-light <%= hints.include?('0') ? 'active' : '' %>">?</span>
                 <span class="badge badge-pill badge-light <%= hints.include?('1') ? 'active' : '' %>">??</span>
                 <span class="badge badge-pill badge-light <%= hints.include?('2') ? 'active' : '' %>">!</span>
+              </td>
+              <td>
+              <a href="/like_puzzle?game_event_id=<%= puzzle.id %>" id="like-puzzle-<%= puzzle.id %>" class="rate-puzzle <%= puzzle_like_class %>" data-remote="true">
+                <i class="fas fa-thumbs-up"></i>
+              </a>
+              <a href="/dislike_puzzle?game_event_id=<%= puzzle.id %>" id="dislike-puzzle-<%= puzzle.id %>" class="rate-puzzle dislike <%= puzzle_dislike_class %>" data-remote="true">
+                <i class="fas fa-thumbs-down"></i>
+              </a>
               </td>
             </tr>
           <% end %>
