@@ -36,7 +36,7 @@ ActiveAdmin.register_page "Dashboard" do
                 "Stars Avg:"
               end
               td do
-                GameFeedback.average(:mark)
+                "#{GameFeedback.average(:mark)} (#{GameFeedback.count})"
               end
             end
           end

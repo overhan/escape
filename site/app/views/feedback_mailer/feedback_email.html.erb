@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  </head>
+  <body>
+    <h3>Feedback:</h3>
+    <p><pre><%= @text %></pre></p>
+
+    <% if @email.present? %>
+    <h3>User email:</h3>
+    <p><%= @email %></p>
+    <% end %>
+    
+    <% if @code.game_feedback.present? %>
+    <h3>Stars:</h3>
+    <p><%= @code.game_feedback.mark %></p>
+    <% end %>
+
+    <% if @code.puzzle_feedbacks.where(mark: 1).count > 0 %>
+    <h3>Liked puzzles:</h3>
+    <p>
+    <% @code.puzzle_feedbacks.where(mark: 1).each do |pf| %>
+      <%= pf.game_event.caption %><br />
+    <% end %>
+    </p>
+    <% end %>
+
+    <% if @code.puzzle_feedbacks.where(mark: -1).count > 0 %>
+    <h3>Disliked puzzles:</h3>
+    <p>
+    <% @code.puzzle_feedbacks.where(mark: -1).each do |pf| %>
+      <%= pf.game_event.caption %><br />
+    <% end %>
+    </p>
+    <% end %>
+  </body>
+</html>
