@@ -43,7 +43,7 @@
         },
         "pillars": {
             "code": "5647",
-            "stage": "private_doors",
+            "stage": "pillars_solved",
             "hints": [
                 "Erkennst du die Zahlen auf den Säulen? Von links nach rechts ergibt sich eine lange Zahlenreihe. Über einer der Säulen sind weitere Hinweise versteckt.",
                 "Von den Zahlen scheinen nicht alle wichtig zu sein. Die roten Kreuze über einer der Säulen zeigen, welche du streichen kannst.",
@@ -56,6 +56,10 @@
                     "thumbnail": "/game/assets/background/pillars.jpeg"
                 }
             }
+        },
+        "SERVICE_TO_PRIVATE_DOORS": {
+            "code": "SERVICE_TO_PRIVATE_DOORS",
+            "stage": "private_doors"
         },
         "SERVICE_TO_PRIVATE_ROOM": {
             "code": "SERVICE_TO_PRIVATE_ROOM",
@@ -1487,21 +1491,8 @@
                         ],
                         "pillars_door_door": [
                             {
-                                "guard": {
-                                    "type": "puzzle_solved",
-                                    "puzzle": "pillars",
-                                    "not": true
-                                },
                                 "type": "show_text",
                                 "text": "Die Tür ist verschlossen!"
-                            },
-                            {
-                                "guard": {
-                                    "type": "puzzle_solved",
-                                    "puzzle": "pillars"
-                                },
-                                "type": "go_to_scene",
-                                "scene": "private_doors"
                             }
                         ]
                     }
@@ -1509,11 +1500,28 @@
             ]
         },
         {
+            "id": "pillars_solved",
+            "load_actions": [
+                {
+                    "type": "blocking_text",
+                    "text": "Respekt! Das war gar nicht so einfach. Jetzt schnell weiter, wenn du die anderen noch überholen willst ...",
+                    "next": [
+                        {
+                            "type": "enter_code",
+                            "puzzle": "SERVICE_TO_PRIVATE_DOORS",
+                            "code": "SERVICE_TO_PRIVATE_DOORS"
+                        }
+                    ]
+                }
+            ],
+            "scenes": []
+        },
+        {
             "id": "private_doors",
             "load_actions": [
                 {
-                    "type": "show_text",
-                    "text": "Respekt! Das war gar nicht so einfach. Jetzt schnell weiter, wenn du die anderen noch überholen willst ..."
+                    "type": "go_to_scene",
+                    "scene": "private_doors"
                 }
             ],
             "scenes": [
