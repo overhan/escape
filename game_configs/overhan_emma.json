@@ -1154,8 +1154,8 @@
                     "next": [
                         {
                             "type": "enter_code",
-                            "puzzle": "SERVICE_TO_PILLARS",
-                            "code": "SERVICE_TO_PILLARS"
+                            "puzzle": "SERVICE_TO_PRIVATE_DOORS",
+                            "code": "SERVICE_TO_PRIVATE_DOORS"
                         }
                     ]
                 }
