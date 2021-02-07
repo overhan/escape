@@ -1,5 +1,5 @@
 class GamesController < ApplicationController
-  before_action :entered_code?, only: [:intro, :finish]
+  before_action :entered_code?, only: [:intro, :finish, :send_feedback]
 
   def intro
     render layout: "intro"
@@ -22,6 +22,14 @@ class GamesController < ApplicationController
       @access_code.update(generated_discount_id: @discount.id)
     end
     @stat_groups = @access_code.game_events.where(event_name: 'close_group')
+  end
+
+  def send_feedback
+    if params[:feedback_text].present?
+      FeedbackMailer.feedback_email(@access_code, params[:feedback_text], params[:feedback_email]).deliver_now
+      flash[:notice] = 'Vielen Dank für dein Feedback'
+    end
+    redirect_to '/finish_game'
   end
 
   private

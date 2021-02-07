@@ -17,5 +17,6 @@ module Site
     # the framework and any gems in your application.
 
     config.i18n.default_locale = :de
+    config.action_view.form_with_generates_remote_forms = false
   end
 end

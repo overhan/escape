@@ -9,10 +9,11 @@ class AccessCodesController < ApplicationController
 
   def enter_discount
     discount = Discount.where(token: params[:discount_token].downcase).first
-    if discount.used_at.present?
+    if discount&.used_at.present?
       discount = nil
       flash[:error] = "Entschuldigung, dieser Rabatt wird bereits verwendet"
     end
+    flash[:error] = "Ihr Rabatt wurde leider nicht gefunden" if discount.blank?
     session[:discount_id] = discount.id if discount.present?
     redirect_to '/code'
   end

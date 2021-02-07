@@ -82,5 +82,13 @@
       </div>
     </div>
   <% end %>
-  <h2 class="tm-content-title">Gesamtdauer: <%= format_stat_seconds(total_time) %></h2>
+  <h2 class="tm-content-title mb-5">Gesamtdauer: <%= format_stat_seconds(total_time) %></h2>
+  <h2 class="tm-content-title">Feedback</h2>
+  <%= form_with(url: "/send_feedback", method: "post", html: { id: 'feedback-form' }) do %>
+    <div class="form-group">
+      <textarea name="feedback_text" class="form-control" placeholder="Feedback" required="required"></textarea>
+      <input type="email" name="feedback_email" class="form-control" value="" placeholder="E-Mail (nicht erforderlich)" />
+      <input type="submit" class="btn btn-primary mt-4" value="SENDEN">
+    </div>
+  <% end %>
 </section>

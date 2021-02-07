@@ -19,6 +19,7 @@ Rails.application.routes.draw do
   get '/rate_game', to: 'game_feedbacks#create'
   get '/like_puzzle', to: 'puzzle_feedbacks#like'
   get '/dislike_puzzle', to: 'puzzle_feedbacks#dislike'
+  post '/send_feedback', to: 'games#send_feedback'
 
   # Payment
   get '/create_order', to: 'payments#create_order'
