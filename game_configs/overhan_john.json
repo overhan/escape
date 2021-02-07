@@ -133,7 +133,7 @@
         },
         "john_death_door": {
             "code": "nun aber raus",
-            "stage": "open_room",
+            "stage": "john_solved_death_room",
             "hints": [
                 "Der Code besteht aus drei Wörtern. Hast du schon alle Rätsel geknackt und auch die Legende genutzt?",
                 "Für den Türcode musst du die Lösungen aus Rätsel 1, 2 und 3 aneinander hängen und die Lösungen von Rätsel 1 und 3 noch in der Legende übersetzen.",
@@ -145,28 +145,6 @@
                 "close_group": {
                     "caption": "Todesraum",
                     "thumbnail": "/game/assets/background/john_death_room.jpeg"
-                }
-            }
-        },
-        "open_room": {
-            "code": "",
-            "alternative_codes": [
-                "ja",
-                "richtig",
-                "stimmt",
-                "korrekt"
-            ],
-            "stage": "pillars_room",
-            "hints": [
-                "Wie du ja weißt (und auch sehen kannst) waren die anderen beiden schon vor dir da.",
-                "<i>Das</i> Türschloss ist offen! „Das“ hat übrigens auch 3 Buchstaben ...",
-                "Das Rätsel kann man ganz einfach mit „Ja“ beantworten, denn „was“ hat 3 Buchstaben, „manchmal“ 8 und „niemals“ 7. Genau, wie es an den Türen steht. Zähle ruhig nach. Aber hast du gesehen, dass deine Mitbewerber die Tür offengelassen haben? Du kannst also auch ganz einfach „Enter“ klicken und hindurchgehen."
-            ],
-            "statistics": {
-                "group": "open_room",
-                "caption": "Offen Raum",
-                "close_group": {
-                    "thumbnail": "/game/assets/background/open_room.jpeg"
                 }
             }
         },
@@ -902,8 +880,9 @@
                                     "type": "puzzle_solved",
                                     "puzzle": "john_death_door"
                                 },
-                                "type": "go_to_scene",
-                                "scene": "open_room"
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_TO_PILLARS",
+                                "code": "SERVICE_TO_PILLARS"
                             }
                         ]
                     }
@@ -1076,105 +1055,14 @@
             ]
         },
         {
-            "id": "open_room",
+            "id": "john_solved_death_room",
             "load_actions": [
                 {
                     "type": "show_text",
                     "text": "Die Luft ist schon ganz schön dünn geworden. Da bist du gerade noch mal mit heiler Haut davongekommen. Aber die anderen auch – und sie waren schon wieder einen Tick schneller als du. Es ist auch schon über die Hälfte des Weges geschafft, also leg nochmal einen Zahn zu!"
                 }
             ],
-            "scenes": [
-                {
-                    "id": "open_room",
-                    "background": "open_room.jpeg",
-                    "puzzle": "open_room",
-                    "wrong_code_actions": [
-                        {
-                            "type": "show_text",
-                            "text": "Du kannst ruhig weiter raten, aber die Tür ist offen."
-                        }
-                    ],
-                    "objects": [
-                        {
-                            "id": "open_room_door1",
-                            "x": 0.2883,
-                            "y": 0.4426,
-                            "width": 0.2353,
-                            "height": 0.7704
-                        },
-                        {
-                            "id": "open_room_door2",
-                            "x": 0.7571,
-                            "y": 0.4615,
-                            "width": 0.2437,
-                            "height": 0.7477
-                        },
-                        {
-                            "id": "open_room_lock",
-                            "x": 0.7881,
-                            "y": 0.9630,
-                            "width": 0.0527,
-                            "height": 0.0650
-                        }
-                    ],
-                    "interactive": {
-                        "open_room_door1": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "open_door1"
-                            }
-                        ],
-                        "open_room_door2": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "open_door2"
-                            }
-                        ],
-                        "open_room_lock": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "open_lock"
-                            }
-                        ]
-                    }
-                },
-                {
-                    "id": "open_door1",
-                    "background": "open_door1.jpeg",
-                    "interactive": {
-                        "left": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "open_room"
-                            }
-                        ]
-                    }
-                },
-                {
-                    "id": "open_door2",
-                    "background": "open_door2.jpeg",
-                    "interactive": {
-                        "left": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "open_room"
-                            }
-                        ]
-                    }
-                },
-                {
-                    "id": "open_lock",
-                    "background": "open_lock.jpeg",
-                    "interactive": {
-                        "left": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "open_room"
-                            }
-                        ]
-                    }
-                }
-            ]
+            "scenes": []
         },
         {
             "id": "private_room",
