@@ -1,4 +1,4 @@
-overhan-escape.de:443 {
+Overhan Escape.de:443 {
   proxy /api site:3000 {
     transparent
   }
@@ -18,7 +18,7 @@ overhan-escape.de:443 {
   }
 }
 
-www.overhan-escape.de:443 {
+www.Overhan Escape.de:443 {
   proxy /api site:3000 {
     transparent
   }

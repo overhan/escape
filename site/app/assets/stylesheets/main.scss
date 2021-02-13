@@ -185,6 +185,7 @@ hr { border-top: 1px solid white; }
   display: flex;
   justify-content: space-between;
   .legals {
+    font-size: 20px;
     a {
       color: white;
       opacity: 0.5;
@@ -359,8 +360,7 @@ textarea {
 
 section {
   .link {
-    color: white;
-    opacity: 0.6;
+    color: #ffac04;
     text-decoration: none;
     &:hover {
       opacity: 1;
@@ -454,5 +454,11 @@ section {
   opacity: 0.8;
   &:hover {
     opacity: 1;
+  }
+}
+
+.tm-agb, .tm-data-protection, .tm-imprint {
+  li {
+    margin-left: 30px;
   }
 }

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Overhan-Escape</title>
+    <title>Overhan Escape</title>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -17,7 +17,9 @@
                     <div class="tm-site-header media">
                         <!--<i class="fas fa-running fa-3x mt-1 tm-logo"></i>-->
                         <div class="media-body">
-                            <%= image_tag("logo.png", class: 'logo') %>
+                            <a href="/">
+                              <%= image_tag("logo_yellow.png", class: 'logo') %>
+                            </a>
                             <!--<h1 class="tm-sitename text-uppercase">Overhan<br/> Escape</h1>
                             <p class="tm-slogon">virtual quest</p>-->
                         </div>        
@@ -39,7 +41,7 @@
                                     <a class="nav-link tm-nav-link" href="/story">Die Story</a>
                                 </li>
                                 <li class="nav-item <%= params[:controller] == 'access_codes' ? 'active' : '' %>">
-                                    <a class="nav-link tm-nav-link" href="/code">Zugangscode</a>
+                                    <a class="nav-link tm-nav-link" href="/code">Spielen</a>
                                 </li>   
                                 <li class="nav-item <%= params[:action] == 'about' ? 'active' : '' %>">
                                     <a class="nav-link tm-nav-link" href="/about">Über Uns</a>
@@ -52,15 +54,15 @@
             
             <div class="tm-row">
                 <div class="tm-col-left">
-                  <div id="enter-code-cont">
+                  <!--<div id="enter-code-cont">
                     <h3>Zugangscode bitte hier eingeben<h3>
                     <%= form_with(url: "/enter_code", method: "post", html: { id: 'new-code-mainform' }) do %>
                       <div class="form-group">
-                        <input type="text" name="access_code" class="form-control" value="<%= session[:access_code] != 'demo' ? session[:access_code] : '' %>" placeholder="Zugangscode" required="required" />
+                        <input type="text" name="access_code" class="form-control" value="" placeholder="Zugangscode" required="required" />
                         <input type="submit" class="btn btn-primary mt-4" value="SPIELEN">
                       </div>
                     <% end %>
-                  </div>
+                  </div>-->
                 </div>
                 <main class="tm-col-right">
                   <% if flash[:notice] %>
@@ -95,20 +97,20 @@
             <div class="tm-col-right tm-col-footer">
                 <footer class="tm-site-footer text-right">
                     <p class="legals">
-                      <a href="<%= agb_path %>" data-toggle="tooltip" data-placement="top" title="AGB" target="_blank" class="mr-2">
+                      <a href="<%= agb_path %>" data-toggle="tooltip" data-placement="top" title="AGB" class="mr-2">
                         <i class="fas fa-scroll"></i>
                       </a>
-                      <a href="<%= data_protection_path %>" data-toggle="tooltip" data-placement="top" title="Datenschutzerklärung" target="_blank" class="mr-2">
+                      <a href="<%= data_protection_path %>" data-toggle="tooltip" data-placement="top" title="Datenschutzerklärung" class="mr-2">
                         <i class="fas fa-user-secret"></i>
                       </a>
-                      <a href="<%= imprint_path %>" data-toggle="tooltip" data-placement="top" title="Impressum" target="_blank" class="mr-2">
+                      <a href="<%= imprint_path %>" data-toggle="tooltip" data-placement="top" title="Impressum" class="mr-2">
                         <i class="fas fa-balance-scale"></i>
                       </a>
-                      <a href="<%= about_path %>" data-toggle="tooltip" data-placement="top" title="Mail" target="_blank" class="mr-2">
+                      <a href="<%= about_path %>" data-toggle="tooltip" data-placement="top" title="Mail" class="mr-2">
                         <i class="fas fa-envelope"></i>
                       </a>
                     </p>
-                    <p class="mb-0">Copyright <%= Time.new.year == 2021 ? '2021' : "2021-#{Time.new.year}" %> Overhan-Escape</p>
+                    <p class="mb-0">Copyright <%= Time.new.year == 2021 ? '2021' : "2021-#{Time.new.year}" %> Overhan Escape</p>
                 </footer>
             </div>  
         </div>
@@ -119,7 +121,7 @@
             <div class="tm-bg-right"></div>
         </div>
     </div>
-    <%= render 'cookies_eu/consent_banner', link: '/data_protection', target: '_blank' %>
+    <%= render 'cookies_eu/consent_banner', link: '/data_protection' %>
 
     <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
     <%= if content_for?(:javascript) then yield(:javascript) end %>
