@@ -1,5 +1,15 @@
 <section class="tm-content" id="choose-game-section">
-  <h2 class="tm-content-title">Zugangscode kaufen</h2>
+  <h2 class="tm-content-title">Zugangscode aktivieren</h2>
+  <p>
+  Aktiviere hier deinen Zugangscode oder erwirb einen Code weiter unten.
+  </p>
+  <%= form_with(url: "/enter_code", method: "post", html: { id: 'new-code-mainform' }) do %>
+                      <div class="form-group">
+                        <input type="text" name="access_code" class="form-control" value="" placeholder="Zugangscode" required="required" />
+                        <input type="submit" class="btn btn-primary mt-4" value="SPIELEN">
+                      </div>
+  <% end %>
+  <h2 class="tm-content-title mt-5">Zugangscode kaufen</h2>
   <p class="mb-5">
     Wähle einen der drei möglichen Charaktere durch einen Klick auf das Bild. Unten erscheint dann das
     Zahlungssystem. Nach Zahlung erhältst du per Mail den Link mit deinem persönlichen Zugangscode
@@ -11,7 +21,10 @@
     nach Kaufdatum. Wir empfehlen eine Teilnahme ab 12 Jahren.
   </p>
   <% if @discount.nil? %>
-    <h2 class="tm-content-title">Deinen Rabattcode bitte hier eingeben</h2>
+    <h2 class="tm-content-title">Rabattcode einlösen</h2>
+    <p>
+      Nach dem erfolgreichen Spiel gibt es <%= Setting.discount_percent %> % Rabatt auf ein Folgespiel (bei freier Charakterwahl; gültig 30 Tage nach Erhalt). Hast du einen solchen Code vorliegen? Dann gib ihn bitte vor dem Zahlvorgang hier ein.
+    </p>
     <%= form_with(url: "/enter_discount", method: "post") do %>
       <input type="text" name="discount_token" class="form-control" value="" placeholder="Rabattcode" required="required" />
       <input type="submit" class="btn btn-primary mt-4 mb-4" value="EINGEBEN">

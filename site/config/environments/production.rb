@@ -61,7 +61,7 @@ Rails.application.configure do
   # config.active_job.queue_name_prefix = "site_production"
 
   config.action_mailer.perform_caching = false
-  config.action_mailer.default_url_options = { host: 'overhan-escape.de', protocol: 'https' }
+  config.action_mailer.default_url_options = { host: 'Overhan Escape.de', protocol: 'https' }
   config.action_mailer.smtp_settings = {
     address: ENV['SMTP_HOST'],
     port: ENV['SMTP_PORT'],

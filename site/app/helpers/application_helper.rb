@@ -8,4 +8,12 @@ module ApplicationHelper
   def format_stat_seconds(t)
     Time.at(t).utc.strftime("%H:%M:%S")
   end
+
+  def render_text_template(text)
+    text = TextTemplate.parse(text)
+    text.gsub!('{images.alex}', image_tag("alex.jpg"))
+    text.gsub!('{images.john}', image_tag("john.jpg"))
+    text.gsub!('{images.emma}', image_tag("emma.jpg"))
+    text
+  end
 end
