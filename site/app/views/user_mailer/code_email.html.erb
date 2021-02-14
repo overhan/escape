@@ -1,23 +1,12 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
-  </head>
-  <body>
-    <p>Hallo<%= @name.present? ? " #{@name}" : '' %>,</p>
-    <p>vielen Dank, dass du dich für das Escape-Room-Abenteuer „Escape Overhan-Factory“ entschieden hast.</p>
-    <p>
-      Du kannst das Spiel direkt in deinem Browser starten und brauchst nichts weiter runterzuladen. Klick einfach auf folgenden Link:
-      <a href="https://Overhan Escape.de/code">https://Overhan Escape.de/code</a><br/>
-      und gebe dort deinen persönlichen Zugangscode ein: <strong><%= @code.upcase %></strong>
-    </p>
-    <p>Wir empfehlen, das Spiel wegen der Bildauflösung auf einem PC, Laptop oder Tablet zu spielen – optimalerweise im Vollbildmodus. Achte bitte darauf, Richtungspfeile aus dem Spiel nicht mit dem "Zurück-Pfeil" aus dem Browser zu verwechseln. Sollte das dennoch einmal passieren, kannst du ganz einfach mit dem "Vorwärts-Pfeil" aus dem Browser wieder an deinen Ausgangspunkt zurückgelangen.</p>
-    <p>Link und Code kannst du mit deinen Rätselfreunden teilen, das Spiel braucht ihr nur einmal kaufen. Beachtet aber, dass der Zugangscode nach der Eingabe der letzten Lösung seine Gültigkeit verliert.</p>
-    <p>Ihr könnt die Rätsel alleine, gemeinsam oder zeitlich gegeneinander lösen. Mit dem Link habt ihr von verschiedenen Standorten Zugriff auf das Spiel. Für die gemeinsame Kommunikation und Interaktion nutzt ihr dann am besten private (Video-)Chats über Zoom, WhatsApp, FaceTime etc. und für gute Soundqualität entweder Kopfhörer oder ihr entscheidet euch für eine Person, die den Ton an hat.</p>
-    <p>Die Rätsel können aus Zahlen, Buchstaben oder Wörtern bestehen. Ist die Lösung richtig, ist es egal ob ihr sie in Groß- oder Kleinbuchstaben eingebt. Wir haben verschiedene Schreibweisen berücksichtigt.</p>
-    <p>Wisst ihr bei einem Rätsel mal nicht weiter, soll das kein Grund sein, das Handtuch werfen zu müssen! Für jedes Rätsel gibt es zwei Hinweise als Hilfestellung (markiert als Symbole: ? und ??). Und wenn das auch nicht helfen sollte, dann findet ihr unter dem Ausrufezeichen (!) des Rätsels Lösung.</p>
-    <p>Alles Weitere erfahrt Ihr beim Start des Spiels.</p>
-    <p>Dein Overhan Escape Team</p>
-    <p>Email: <%= Setting.info_email %></p>
-  </body>
-</html>
+<%
+text = TextTemplate.parse(Setting.code_email_text)
+text.gsub!('{name}', @name.present? ? " #{@name}" : '')
+text.gsub!('{character}', @char)
+text.gsub!('{sum}', @sum)
+text.gsub!('{currency}', @cur)
+utc_offset = 2
+zone = ActiveSupport::TimeZone[utc_offset].name
+text.gsub!('{date_time}', DateTime.now.in_time_zone(zone).to_s)
+text.gsub!('{code}', @code.upcase)
+%>
+<%= raw text %>

@@ -21,4 +21,5 @@ class AccessCode < ApplicationRecord
   has_many :game_events
   has_many :puzzle_feedbacks
   has_one :game_feedback
+  has_one :payment
 end
