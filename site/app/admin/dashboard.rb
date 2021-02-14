@@ -2,15 +2,6 @@ ActiveAdmin.register_page "Dashboard" do
   menu priority: 1, label: proc { I18n.t("active_admin.dashboard") }
 
   content title: proc { I18n.t("active_admin.dashboard") } do
-    tabs do
-      tab 'General' do
-        
-      end
-    
-      tab 'Other' do
-        
-      end
-    end
     columns do
       column do
         panel "Codes" do
@@ -20,7 +11,7 @@ ActiveAdmin.register_page "Dashboard" do
                 "Total:"
               end
               td do
-                AccessCode.count
+                AccessCode.joins(:payment).count
               end
             end
             tr do
@@ -28,7 +19,7 @@ ActiveAdmin.register_page "Dashboard" do
                 "Finished:"
               end
               td do
-                AccessCode.where('ended_at IS NOT NULL').count
+                AccessCode.joins(:payment).where('ended_at IS NOT NULL').count
               end
             end
             tr do
@@ -36,7 +27,7 @@ ActiveAdmin.register_page "Dashboard" do
                 "Not Finished:"
               end
               td do
-                AccessCode.where('ended_at IS NULL').count
+                AccessCode.joins(:payment).where('ended_at IS NULL').count
               end
             end
             tr do
@@ -59,7 +50,7 @@ ActiveAdmin.register_page "Dashboard" do
                 "John:"
               end
               td do
-                AccessCode.where(game_id: 'overhan_john').count
+                AccessCode.joins(:payment).where(game_id: 'overhan_john').count
               end
             end
             tr do
@@ -67,7 +58,7 @@ ActiveAdmin.register_page "Dashboard" do
                 "Alex:"
               end
               td do
-                AccessCode.where(game_id: 'overhan_alex').count
+                AccessCode.joins(:payment).where(game_id: 'overhan_alex').count
               end
             end
             tr do
@@ -75,7 +66,7 @@ ActiveAdmin.register_page "Dashboard" do
                 "Emma:"
               end
               td do
-                AccessCode.where(game_id: 'overhan_emma').count
+                AccessCode.joins(:payment).where(game_id: 'overhan_emma').count
               end
             end
           end
@@ -91,6 +82,14 @@ ActiveAdmin.register_page "Dashboard" do
               end
               td do
                 Payment.where(status: 'COMPLETED').sum(:sum)
+              end
+            end
+            tr do
+              td do
+                "Total Paypal Fee:"
+              end
+              td do
+                Payment.where(status: 'COMPLETED').sum(:fee)
               end
             end
             tr do
@@ -115,7 +114,7 @@ ActiveAdmin.register_page "Dashboard" do
     end
 
     panel "Codes by month" do
-      column_chart AccessCode.group("DATE_TRUNC('month', created_at)::date").count
+      column_chart AccessCode.joins(:payment).group("DATE_TRUNC('month', access_codes.created_at)::date").count
     end
 
     panel "Stars Avg by month" do

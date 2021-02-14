@@ -38,7 +38,7 @@
         <%= image_tag("alex.jpg") %>
         <p>
           Schwierigkeitsgrad: leicht <small>(du hast noch nie einen Escape Room gespielt und möchtest das ändern)</small><br />
-          Dauer: 60-90 Minuten<br />
+          Dauer: etwa 75 Minuten<br />
           Kosten: <%= price_with_discount(Setting.code_price_easy, @discount) %> €
         </p>
       </div>
@@ -47,7 +47,7 @@
         <%= image_tag("john.jpg") %>
         <p>
           Schwierigkeitsgrad: mittel <small>(du hast bereits Escape Room Erfahrung und bist auf den Geschmack gekommen)</small><br />
-          Dauer: 90-120 Minuten<br />
+          Dauer: etwa 100 Minuten<br />
           Kosten: <%= price_with_discount(Setting.code_price, @discount) %> €
         </p>
       </div>
@@ -56,7 +56,7 @@
         <%= image_tag("emma.jpg") %>
         <p>
           Schwierigkeitsgrad: schwer <small>(du bist bereits Escape Room Expertin und kriegst einfach nicht genug)</small><br />
-          Dauer: 120+ Minuten<br />
+          Dauer: etwa 120 Minuten<br />
           Kosten: <%= price_with_discount(Setting.code_price_difficult, @discount) %> €
         </p>
       </div>

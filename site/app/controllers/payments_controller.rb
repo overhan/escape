@@ -67,7 +67,8 @@ class PaymentsController < ApplicationController
           paypal_order_id: order.id,
           access_code_id: @access_code.id,
           status: order.status,
-          sum: order.amount.value.to_f
+          sum: order.amount.value.to_f,
+          fee: order.seller_receivable_breakdown.paypal_fee.value.to_f
         )
         if @discount.present?
           @discount.update(used_at: Time.now)
@@ -101,9 +102,13 @@ class PaymentsController < ApplicationController
   end
 
   def send_code_email(response)
+    order = response.result.purchase_units[0].payments.captures[0]
+    sum = order.amount.value
+    currency = order.amount.currency_code
     email = response.result.payer.email_address
     name = response.result.payer.name.given_name
-    UserMailer.code_email(email, name, @access_code.token).deliver_now
+    character = @access_code.game_id.gsub('overhan_', '').capitalize
+    UserMailer.code_email(email, name, @access_code.token, character, sum, currency).deliver_now
   end
 
   def random_token

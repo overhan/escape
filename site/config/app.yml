@@ -11,6 +11,7 @@ defaults: &defaults
   agb_page_text: ""
   data_protection_page_text: ""
   imprint_page_text: ""
+  code_email_text: ""
 
 development:
   <<: *defaults

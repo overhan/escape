@@ -3,6 +3,7 @@
 # Table name: payments
 #
 #  id              :bigint           not null, primary key
+#  fee             :decimal(, )      default(0.0)
 #  status          :string
 #  sum             :decimal(, )
 #  created_at      :datetime         not null
