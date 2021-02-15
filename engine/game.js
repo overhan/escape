@@ -604,8 +604,8 @@ function process_action(phaser_scene, action) {
     else if (action.type === 'set_background_music') {
         set_background_music(phaser_scene, action.audio, action.audio_config);
     }
-    else if (action.type === 'background_music_fade_out') {
-        background_music_fade_out(phaser_scene, action);
+    else if (action.type === 'background_music_tween') {
+        background_music_tween(phaser_scene, action);
     }
     else if (action.type === 'play_audio') {
         play_audio(phaser_scene, action.audio, action.audio_config);
@@ -741,14 +741,18 @@ function enter_scene(phaser_scene, new_scene_id) {
     }
 }
 
+function clear_tweens_for(phaser_scene, element) {
+    let old_tweens = phaser_scene.tweens.getTweensOf(element);
+    for (let i = 0; i < old_tweens.length; i++) {
+        old_tweens[i].remove();
+    }
+}
+
 function background_fade_tween(phaser_scene, tween, color) {
     let fade_rect = phaser_scene.ui['fade_rectangle'];
     fade_rect.setFillStyle(color)
 
-    let old_tweens = phaser_scene.tweens.getTweensOf(fade_rect);
-    for (let i = 0; i < old_tweens.length; i++) {
-        old_tweens[i].remove();
-    }
+    clear_tweens_for(phaser_scene, fade_rect);
 
     tween.targets = fade_rect;
     phaser_scene.tweens.add(tween);
@@ -766,17 +770,20 @@ function set_background_music(phaser_scene, audio_key, audio_config) {
     }
 }
 
-function background_music_fade_out(phaser_scene, action) {
+function background_music_tween(phaser_scene, action) {
     const current_music_key = phaser_scene.game_state.background_music;
     let music = phaser_scene.audio[current_music_key]
 
-    phaser_scene.tweens.add({
-        targets: music,
-        volume: 0,
-        duration: action.duration,
-        onComplete: music.stop.bind(music)
-    });
+    clear_tweens_for(phaser_scene, music);
 
+    let tween = action.tween;
+    tween.targets = music;
+
+    if (action.stop_on_completion) {
+        tween.onComplete = music.stop.bind(music);
+    }
+
+    phaser_scene.tweens.add(tween);
 }
 
 function play_audio(phaser_scene, audio_key, audio_config) {

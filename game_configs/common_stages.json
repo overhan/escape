@@ -2749,8 +2749,12 @@
                             }
                         },
                         {
-                            "type": "background_music_fade_out",
-                            "duration": 5000
+                            "type": "background_music_tween",
+                            "tween": {
+                                "volume": 0,
+                                "duration": 5000
+                            },
+                            "stop_on_completion": true
                         },
                         {
                             "type": "delayed_actions",
@@ -2881,8 +2885,12 @@
                     }
                 },
                 {
-                    "type": "background_music_fade_out",
-                    "duration": 5000
+                    "type": "background_music_tween",
+                    "tween": {
+                        "volume": 0,
+                        "duration": 5000
+                    },
+                    "stop_on_completion": true
                 },
                 {
                     "type": "delayed_actions",

@@ -1245,6 +1245,13 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "emma_private_table1"
+                            },
+                            {
+                                "type": "background_music_tween",
+                                "tween": {
+                                    "volume": 0.1,
+                                    "duration": 1000
+                                }
                             }
                         ],
                         "emma_private_room_table2": [
@@ -1284,6 +1291,13 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "emma_private_room"
+                            },
+                            {
+                                "type": "background_music_tween",
+                                "tween": {
+                                    "volume": 0.25,
+                                    "duration": 1000
+                                }
                             }
                         ],
                         "emma_private_table1_photo": [
