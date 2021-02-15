@@ -31,8 +31,8 @@
                 "caption": "Box"
             }
         },
-        "SERVICE_TO_VALENTINE_ROOM": {
-            "code": "SERVICE_TO_VALENTINE_ROOM",
+        "SERVICE_AFTER_FANOUT": {
+            "code": "SERVICE_AFTER_FANOUT",
             "stage": "valentine"
         },
         "valentine1": {

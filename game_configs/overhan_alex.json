@@ -31,8 +31,8 @@
                 "caption": "Box"
             }
         },
-        "SERVICE_TO_COLORS": {
-            "code": "SERVICE_TO_COLORS",
+        "SERVICE_AFTER_FANOUT": {
+            "code": "SERVICE_AFTER_FANOUT",
             "stage": "colors"
         },
         "colors": {
