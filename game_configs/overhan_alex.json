@@ -851,6 +851,13 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "alex_private_guitar"
+                            },
+                            {
+                                "type": "background_music_tween",
+                                "tween": {
+                                    "volume": 0.1,
+                                    "duration": 1000
+                                }
                             }
                         ]
                     }
@@ -968,6 +975,13 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "alex_private_room"
+                            },
+                            {
+                                "type": "background_music_tween",
+                                "tween": {
+                                    "volume": 0.2,
+                                    "duration": 1000
+                                }
                             }
                         ],
                         "alex_private_guitar_sticker": [
