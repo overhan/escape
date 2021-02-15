@@ -34,8 +34,8 @@
                 "caption": "Box"
             }
         },
-        "SERVICE_TO_DARK_ROOM": {
-            "code": "SERVICE_TO_DARK_ROOM",
+        "SERVICE_AFTER_FANOUT": {
+            "code": "SERVICE_AFTER_FANOUT",
             "stage": "dark_room"
         },
         "map_box": {

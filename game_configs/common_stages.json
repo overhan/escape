@@ -33,6 +33,22 @@
                 }
             }
         },
+        "fanout_hints": {
+            "code": "fanout_finished",
+            "stage": "fanout_finished",
+            "hints": [
+                "Die Aussage: \"Es ist die __.\" ist jeweils eine Lüge.",
+                "Die Aussage: \"Die __ lügt.\" ist jeweils korrekt.",
+                "Auch die Aussage: \"Ich bin es nicht.\" ist jeweils eine Lüge. Dennoch ist es diese Tür, durch die du hindurchkommst. Denn erinnere dich: Richtig ist nur die Variante, in der genau eine Tür die Wahrheit sagt. \"Die __ lügt.\" stimmt, die anderen beiden Aussagen stimmen nicht. Wenn \"Es ist die __.\" nicht stimmt, ist es also nicht die Tür mit \"Die __ lügt.\", und wenn auf der Tür mit \"Ich bin es nicht.\" eine Lüge steht, dann ist dies die richtige Tür!"
+            ],
+            "statistics": {
+                "group": "fanout",
+                "caption": "Lügende Türen",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/fanout_doors.jpeg"
+                }
+            }
+        },
         "SERVICE_TO_COURTYARD": {
             "code": "SERVICE_TO_COURTYARD",
             "stage": "courtyard"
@@ -181,6 +197,10 @@
                 "gong": [
                     "gong.ogg",
                     "gong.mp3"
+                ],
+                "wrong_code": [
+                    "wrong_code.ogg",
+                    "wrong_code.mp3"
                 ]
             },
             "load_actions": [
@@ -724,99 +744,215 @@
                 {
                     "id": "fanout_doors",
                     "background": "fanout_doors.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Herzlich willkommen in der Overhan Factory. Finde nun deinen persönlichen Weg durch das Fabrikgelände. Welche Hinweise führen dich zu DEINER Tür?"
+                        }
+                    ],
                     "objects": [
                         {
-                            "id": "fanout_doors_alex",
+                            "id": "fanout_doors_1",
                             "x": 0.2093,
                             "y": 0.4381,
                             "width": 0.1673,
                             "height": 0.5650
                         },
                         {
-                            "id": "fanout_doors_john",
+                            "id": "fanout_doors_2",
                             "x": 0.4561,
                             "y": 0.4562,
                             "width": 0.1070,
                             "height": 0.6344
                         },
                         {
-                            "id": "fanout_doors_emma",
+                            "id": "fanout_doors_3",
                             "x": 0.7041,
                             "y": 0.5053,
                             "width": 0.1885,
                             "height": 0.8112
+                        },
+                        {
+                            "id": "fanout_doors_wall",
+                            "x": 0.9066,
+                            "y": 0.4396,
+                            "width": 0.1554,
+                            "height": 0.2779
                         }
                     ],
                     "interactive": {
-                        "fanout_doors_alex": [
+                        "fanout_doors_1": [
                             {
-                                "guard": {
-                                    "type": "variable",
-                                    "variable": "character",
-                                    "value": "alex",
-                                    "not": true
-                                },
-                                "type": "show_text",
-                                "text": "Die Tür ist verschlossen!"
-                            },
-                            {
-                                "guard": {
-                                    "type": "variable",
-                                    "variable": "character",
-                                    "value": "alex"
-                                },
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_TO_COLORS",
-                                "code": "SERVICE_TO_COLORS"
+                                "type": "alternative",
+                                "text": "Bist du sicher? Hast du die Hinweise gut gelesen?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "guard": {
+                                                    "type": "variable",
+                                                    "variable": "character",
+                                                    "value": "alex",
+                                                    "not": true
+                                                },
+                                                "type": "grouped_actions",
+                                                "next": [
+                                                    {
+                                                        "type": "show_text",
+                                                        "text": "Das ist nicht deine Tür ..."
+                                                    },
+                                                    {
+                                                        "type": "play_audio",
+                                                        "audio": "wrong_code"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "guard": {
+                                                    "type": "variable",
+                                                    "variable": "character",
+                                                    "value": "alex"
+                                                },
+                                                "type": "enter_code",
+                                                "puzzle": "fanout_hints",
+                                                "code": "fanout_finished"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
-                        "fanout_doors_john": [
+                        "fanout_doors_2": [
                             {
-                                "guard": {
-                                    "type": "variable",
-                                    "variable": "character",
-                                    "value": "john",
-                                    "not": true
-                                },
-                                "type": "show_text",
-                                "text": "Die Tür ist verschlossen!"
-                            },
-                            {
-                                "guard": {
-                                    "type": "variable",
-                                    "variable": "character",
-                                    "value": "john"
-                                },
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_TO_DARK_ROOM",
-                                "code": "SERVICE_TO_DARK_ROOM"
+                                "type": "alternative",
+                                "text": "Bist du sicher? Hast du die Hinweise gut gelesen?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "guard": {
+                                                    "type": "variable",
+                                                    "variable": "character",
+                                                    "value": "john",
+                                                    "not": true
+                                                },
+                                                "type": "grouped_actions",
+                                                "next": [
+                                                    {
+                                                        "type": "show_text",
+                                                        "text": "Das ist nicht deine Tür ..."
+                                                    },
+                                                    {
+                                                        "type": "play_audio",
+                                                        "audio": "wrong_code"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "guard": {
+                                                    "type": "variable",
+                                                    "variable": "character",
+                                                    "value": "john"
+                                                },
+                                                "type": "enter_code",
+                                                "puzzle": "fanout_hints",
+                                                "code": "fanout_finished"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
                             }
                         ],
-                        "fanout_doors_emma": [
+                        "fanout_doors_3": [
                             {
-                                "guard": {
-                                    "type": "variable",
-                                    "variable": "character",
-                                    "value": "emma",
-                                    "not": true
-                                },
-                                "type": "show_text",
-                                "text": "Die Tür ist verschlossen!"
-                            },
+                                "type": "alternative",
+                                "text": "Bist du sicher? Hast du die Hinweise gut gelesen?",
+                                "alternatives": [
+                                    {
+                                        "caption": "Ja",
+                                        "actions": [
+                                            {
+                                                "guard": {
+                                                    "type": "variable",
+                                                    "variable": "character",
+                                                    "value": "emma",
+                                                    "not": true
+                                                },
+                                                "type": "grouped_actions",
+                                                "next": [
+                                                    {
+                                                        "type": "show_text",
+                                                        "text": "Das ist nicht deine Tür ..."
+                                                    },
+                                                    {
+                                                        "type": "play_audio",
+                                                        "audio": "wrong_code"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "guard": {
+                                                    "type": "variable",
+                                                    "variable": "character",
+                                                    "value": "emma"
+                                                },
+                                                "type": "enter_code",
+                                                "puzzle": "fanout_hints",
+                                                "code": "fanout_finished"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "caption": "Nein",
+                                        "actions": []
+                                    }
+                                ]
+                            }
+                        ],
+                        "fanout_doors_wall": [
                             {
-                                "guard": {
-                                    "type": "variable",
-                                    "variable": "character",
-                                    "value": "emma"
-                                },
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_TO_VALENTINE_ROOM",
-                                "code": "SERVICE_TO_VALENTINE_ROOM"
+                                "type": "go_to_scene",
+                                "scene": "fanout_zoom"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "fanout_zoom",
+                    "background": "fanout_zoom.jpeg",
+                    "puzzle": "fanout_hints",
+                    "hide_code_input": true,
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "fanout_doors"
                             }
                         ]
                     }
                 }
             ]
+        },
+        {
+            "id": "fanout_finished",
+            "load_actions": [
+                {
+                    "type": "enter_code",
+                    "puzzle": "SERVICE_AFTER_FANOUT",
+                    "code": "SERVICE_AFTER_FANOUT"
+                }
+            ],
+            "scenes": []
         },
         {
             "id": "courtyard",
@@ -2577,17 +2713,11 @@
         },
         {
             "id": "game_over",
-            "audio": {
-                "wrong_code": [
-                    "wrong_code.ogg",
-                    "wrong_code.mp3"
-                ]
-            },
             "load_actions": [
                 {
                     "guard": {
                         "type": "scene_visited",
-                        "scene": "elevator_closed"
+                        "scene": "elevator_entrance"
                     },
                     "type": "grouped_actions",
                     "next": [
@@ -2637,7 +2767,7 @@
                 {
                     "guard": {
                         "type": "scene_visited",
-                        "scene": "elevators",
+                        "scene": "elevator_entrance",
                         "not": true
                     },
                     "type": "go_to_scene",
