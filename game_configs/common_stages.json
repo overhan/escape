@@ -39,7 +39,7 @@
             "hints": [
                 "Die Aussage: \"Es ist die __.\" ist jeweils eine Lüge.",
                 "Die Aussage: \"Die __ lügt.\" ist jeweils korrekt.",
-                "Auch die Aussage: \"Ich bin es nicht.\" ist jeweils eine Lüge. Dennoch ist es diese Tür, durch die du hindurchkommst. Denn erinnere dich: Richtig ist nur die Variante, in der genau eine Tür die Wahrheit sagt. \"Die __ lügt.\" stimmt, die anderen beiden Aussagen stimmen nicht. Wenn \"Es ist die __.\" nicht stimmt, ist es also nicht die Tür mit \"Die __ lügt.\", und wenn auf der Tür mit \"Ich bin es nicht.\" eine Lüge steht, dann ist dies die richtige Tür!"
+                "Auch die Aussage: \"Ich bin es nicht.\" ist jeweils eine Lüge. Dennoch ist es diese Tür, durch die du hindurchkommst."
             ],
             "statistics": {
                 "group": "fanout",
