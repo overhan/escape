@@ -63,12 +63,12 @@
             }
         },
         "alex_death_valves": {
-            "code": "23679",
+            "code": "69723",
             "stage": "alex_solved_death_valves",
             "hints": [
                 "Jede Farbe erhält eine Zahl zwischen 1-9 nach den Vorgaben auf dem grauen Kasten. Die beiden Kreise mit Fragezeichen stehen jeweils für eine der Farben.",
-                "Die 5 weißen Striche werden immer größer. Vielleicht musst du die Zahlen der Reihenfolge nach ordnen?",
-                "Lila = 6, Grün = 9, Grau = 7, Rot = 2, Gelb = 3; in aufsteigender Reihenfolge ergibt das dann die Lösung 23679."
+                "Rot ist kleiner als Gelb.",
+                "Lila = 6, Grün = 9, Grau = 7, Rot = 2, Gelb = 3. Die Reihenfolge richtet sich nach den bunten Kreisen an der Wand: 69723."
             ],
             "statistics": {
                 "group": "death_room",
