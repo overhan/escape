@@ -37,7 +37,7 @@
             "code": "fanout_finished",
             "stage": "fanout_finished",
             "hints": [
-                "Die Aussage: \"Es ist die __.\" ist jeweils eine Lüge.",
+                "Nur ein Hinweisblock passt zu dir. Überlege gut, was dich als Person ausmacht! Die Aussage: \"Es ist die __.\" ist jeweils eine Lüge.",
                 "Die Aussage: \"Die __ lügt.\" ist jeweils korrekt.",
                 "Auch die Aussage: \"Ich bin es nicht.\" ist jeweils eine Lüge. Dennoch ist es diese Tür, durch die du hindurchkommst."
             ],
