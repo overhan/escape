@@ -21,9 +21,9 @@
             "code": "582",
             "stage": "fanout",
             "hints": [
-                "Auf den Zahnrädern sind die Zahlen und Buchtstaben natürlich nicht willkürlich angeordnet.",
-                "Jedem Buchstaben liegt eine bestimmte Zahl gegenüber. Erkennst du den Zusammenhang?",
-                "Es handelt sich immer um den Anfangsbuchstaben der jeweiligen Zahl. Es fehlen also die Zahlen zu den Buchstaben „F“, „A“ und „Z“. Die Lösung lautet 582."
+                "Auf den Zahnrädern sind die Zahlen und Buchtstaben natürlich nicht willkürlich angeordnet. Jedem Buchstaben liegt eine bestimmte Zahl gegenüber, der 6 und der 7 sogar beiden das \"S\".",
+                "Die ZahlenNAMEN sind entscheidend. Nur: Welcher Buchstabe ist gemeint?",
+                "Es handelt sich immer um den Anfangsbuchstaben der jeweiligen Zahl. Es fehlen also die Zahlen zu den Buchstaben „F(ünf)“, „A(cht)“ und „Z(wei)“ (von links nach rechts). Die Lösung lautet 582."
             ],
             "statistics": {
                 "group": "entrance",
