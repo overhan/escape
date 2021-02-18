@@ -344,36 +344,12 @@
                     "id": "alex_cell_box_open",
                     "background": "alex_cell_box_open.jpeg",
                     "puzzle": "alex_wall",
+                    "interactive_inherit": "alex_cell",
                     "interactive": {
                         "alex_cell_box": [
                             {
                                 "type": "go_to_scene",
                                 "scene": "alex_box_empty"
-                            }
-                        ],
-                        "alex_cell_door": [
-                            {
-                                "guard": {
-                                    "type": "puzzle_solved",
-                                    "puzzle": "alex_wall",
-                                    "not": true
-                                },
-                                "type": "show_text",
-                                "text": "Die Tür ist verschlossen!"
-                            },
-                            {
-                                "guard": {
-                                    "type": "puzzle_solved",
-                                    "puzzle": "alex_wall"
-                                },
-                                "type": "go_to_scene",
-                                "scene": "floor_cells"
-                            }
-                        ],
-                        "alex_cell_drawing": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "alex_wall_drawing"
                             }
                         ]
                     }
@@ -432,19 +408,8 @@
                 {
                     "id": "room_with_colors_open",
                     "background": "room_with_colors_open.jpeg",
+                    "interactive_inherit": "room_with_colors",
                     "interactive": {
-                        "left": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "room_with_colors_left"
-                            }
-                        ],
-                        "colored_wall": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "room_with_colors_wall"
-                            }
-                        ],
                         "room_with_colors_box_door": [
                             {
                                 "type": "go_to_scene",

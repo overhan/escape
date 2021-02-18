@@ -414,36 +414,12 @@
                     "id": "john_cell_box_open",
                     "background": "john_cell_box_open.jpeg",
                     "puzzle": "john_wall",
+                    "interactive_inherit": "john_cell",
                     "interactive": {
                         "john_cell_box": [
                             {
                                 "type": "go_to_scene",
                                 "scene": "john_box_empty"
-                            }
-                        ],
-                        "john_cell_door": [
-                            {
-                                "guard": {
-                                    "type": "puzzle_solved",
-                                    "puzzle": "john_wall",
-                                    "not": true
-                                },
-                                "type": "show_text",
-                                "text": "Die Tür ist verschlossen!"
-                            },
-                            {
-                                "guard": {
-                                    "type": "puzzle_solved",
-                                    "puzzle": "john_wall"
-                                },
-                                "type": "go_to_scene",
-                                "scene": "floor_cells"
-                            }
-                        ],
-                        "john_cell_drawing": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "john_wall_drawing"
                             }
                         ]
                     }
@@ -588,29 +564,12 @@
                 {
                     "id": "map_room_open",
                     "background": "map_room_open.jpeg",
+                    "interactive_inherit": "map_room_closed",
                     "interactive": {
-                        "left": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "map_room_door"
-                            }
-                        ],
                         "map_room_box": [
                             {
                                 "type": "go_to_scene",
                                 "scene": "map_room_box"
-                            }
-                        ],
-                        "map_room_paper": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "map_room_paper"
-                            }
-                        ],
-                        "map_room_map": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "map_room_map"
                             }
                         ]
                     }
@@ -660,27 +619,7 @@
                     "puzzle_depends_on": [
                         "map_box"
                     ],
-                    "interactive": {
-                        "left": [
-                            {
-                                "guard": {
-                                    "type": "scene_visited",
-                                    "scene": "map_room_open",
-                                    "not": true
-                                },
-                                "type": "go_to_scene",
-                                "scene": "map_room_closed"
-                            },
-                            {
-                                "guard": {
-                                    "type": "scene_visited",
-                                    "scene": "map_room_open"
-                                },
-                                "type": "go_to_scene",
-                                "scene": "map_room_open"
-                            }
-                        ]
-                    }
+                    "interactive_inherit": "map_room_paper"
                 }
             ]
         },

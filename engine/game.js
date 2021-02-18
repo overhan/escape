@@ -520,8 +520,13 @@ function create_object(phaser_scene, object) {
 
 function create_scenes(phaser_scene, stage) {
     for (let i = 0; i < stage.scenes.length; i++) {
-        const scene = stage.scenes[i];
+        let scene = stage.scenes[i];
+        if ('interactive_inherit' in scene) {
+            const base_scene = phaser_scene.scenes[scene.interactive_inherit];
+            scene.interactive = merge_dictionaries(base_scene.interactive, scene.interactive);
+        }
         phaser_scene.scenes[scene.id] = scene;
+
         phaser_scene.backgrounds[scene.id] = phaser_scene.add.image(0, 0, bg_image(scene.id))
             .setOrigin(0, 0)
             .setDisplaySize(X, Y)
@@ -766,7 +771,7 @@ function set_background_music(phaser_scene, audio_key, audio_config) {
             phaser_scene.audio[current_music].stop();
         }
         phaser_scene.game_state.background_music = audio_key;
-        phaser_scene.audio[audio_key].play(merge_configs({ loop: true }, audio_config));
+        phaser_scene.audio[audio_key].play(merge_dictionaries({ loop: true }, audio_config));
     }
 }
 
@@ -794,13 +799,13 @@ function stop_audio(phaser_scene, audio_key) {
     phaser_scene.audio[audio_key].stop();
 }
 
-function merge_configs(default_config, config) {
+function merge_dictionaries(base_dict, dict) {
     var merged = {};
-    for (let property in default_config) {
-        merged[property] = default_config[property];
+    for (let property in base_dict) {
+        merged[property] = base_dict[property];
     }
-    for (let property in config) {
-        merged[property] = config[property];
+    for (let property in dict) {
+        merged[property] = dict[property];
     }
     return merged;
 }
