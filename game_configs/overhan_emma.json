@@ -405,30 +405,12 @@
                     "id": "emma_cell_box_open",
                     "background": "emma_cell_box_open.jpeg",
                     "puzzle": "emma_wall",
+                    "interactive_inherit": "emma_cell",
                     "interactive": {
                         "emma_cell_box": [
                             {
                                 "type": "go_to_scene",
                                 "scene": "emma_box_empty"
-                            }
-                        ],
-                        "emma_cell_door": [
-                            {
-                                "guard": {
-                                    "type": "puzzle_solved",
-                                    "puzzle": "emma_wall",
-                                    "not": true
-                                },
-                                "type": "show_text",
-                                "text": "Die Tür ist verschlossen!"
-                            },
-                            {
-                                "guard": {
-                                    "type": "puzzle_solved",
-                                    "puzzle": "emma_wall"
-                                },
-                                "type": "go_to_scene",
-                                "scene": "floor_cells"
                             }
                         ]
                     }
@@ -785,27 +767,7 @@
                             "text": "Falsche Reihenfolge! Und langsam wird es doch recht heiß hier im Raum. Die Temperatur steigt und steigt ..."
                         }
                     ],
-                    "interactive": {
-                        "left": [
-                            {
-                                "guard": {
-                                    "type": "puzzle_solved",
-                                    "puzzle": "emma_death_trapdoor",
-                                    "not": true
-                                },
-                                "type": "go_to_scene",
-                                "scene": "emma_death_room"
-                            },
-                            {
-                                "guard": {
-                                    "type": "puzzle_solved",
-                                    "puzzle": "emma_death_trapdoor"
-                                },
-                                "type": "go_to_scene",
-                                "scene": "emma_death_room_open"
-                            }
-                        ]
-                    }
+                    "interactive_inherit": "emma_death_paper"
                 },
                 {
                     "id": "emma_death_door",
@@ -890,29 +852,12 @@
                 {
                     "id": "emma_death_room_open",
                     "background": "emma_death_room_open.jpeg",
+                    "interactive_inherit": "emma_death_room",
                     "interactive": {
-                        "left": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "emma_death_door"
-                            }
-                        ],
                         "emma_death_room_floor": [
                             {
                                 "type": "go_to_scene",
                                 "scene": "emma_death_trapdoor_open"
-                            }
-                        ],
-                        "emma_death_room_paper": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "emma_death_paper"
-                            }
-                        ],
-                        "emma_death_room_valves": [
-                            {
-                                "type": "go_to_scene",
-                                "scene": "emma_death_valves"
                             }
                         ]
                     }
