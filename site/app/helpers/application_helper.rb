@@ -9,11 +9,14 @@ module ApplicationHelper
     Time.at(t).utc.strftime("%H:%M:%S")
   end
 
-  def render_text_template(text)
+  def render_text_template(text, additional_replaces = [])
     text = TextTemplate.parse(text)
     text.gsub!('{images.alex}', image_tag("alex.jpg"))
     text.gsub!('{images.john}', image_tag("john.jpg"))
     text.gsub!('{images.emma}', image_tag("emma.jpg"))
+    additional_replaces.each do |ar|
+      text.gsub!(ar[:find], ar[:replace])
+    end
     text
   end
 end
