@@ -96,6 +96,8 @@ class Game
     includes = @game['includes']
     return if includes.nil?
 
+    initial_game_puzzles = @game['puzzles'].clone
+    @game['puzzles'] = {}
     includes.each do |inc|
       inc_file_path = "#{Rails.root.join(ENV['GAME_CONFIGS_PATH'])}/#{inc}"
       raise "Include file #{inc} does not exist" unless File.exist?(inc_file_path)
@@ -104,5 +106,6 @@ class Game
       @game['puzzles'] = @game['puzzles'].merge(inc_config['puzzles'])
       @game['stages'] = @game['stages'] + inc_config['stages']
     end
+    @game['puzzles'].merge(initial_game_puzzles)
   end
 end
