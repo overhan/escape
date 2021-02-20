@@ -106,6 +106,6 @@ class Game
       @game['puzzles'] = @game['puzzles'].merge(inc_config['puzzles'])
       @game['stages'] = @game['stages'] + inc_config['stages']
     end
-    @game['puzzles'].merge(initial_game_puzzles)
+    @game['puzzles'] = @game['puzzles'].merge(initial_game_puzzles)
   end
 end
