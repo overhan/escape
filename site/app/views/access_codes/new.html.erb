@@ -1,30 +1,14 @@
 <section class="tm-content" id="choose-game-section">
-  <h2 class="tm-content-title">Zugangscode aktivieren</h2>
-  <p>
-  Aktiviere hier deinen Zugangscode oder erwirb einen Code weiter unten.
-  </p>
+  <%= raw render_text_template(Setting.activate_code_text) %>
   <%= form_with(url: "/enter_code", method: "post", html: { id: 'new-code-mainform' }) do %>
                       <div class="form-group">
                         <input type="text" name="access_code" class="form-control" value="" placeholder="Zugangscode" required="required" />
                         <input type="submit" class="btn btn-primary mt-4" value="SPIELEN">
                       </div>
   <% end %>
-  <h2 class="tm-content-title mt-5">Zugangscode kaufen</h2>
-  <p class="mb-5">
-    Wähle einen der drei möglichen Charaktere durch einen Klick auf das Bild. Unten erscheint dann das
-    Zahlungssystem. Nach Zahlung erhältst du per Mail den Link mit deinem persönlichen Zugangscode
-    und allen weiteren Details. Du kannst den Code an beliebig viele Freundinnen und Freunde
-    verschicken, damit ihr zusammen spielen könnt.
-    WICHTIG: Ihr könnt nicht gegeneinander, sondern nur miteinander spielen - ihr habt also als Gruppe einen gemeinsamen Charakter.
-    Der Code berechtigt zum einmaligen Spielen und
-    seine Gültigkeit erlischt eine halbe Stunde nach Beendigung des Spiels, spätestens aber drei Monate
-    nach Kaufdatum. Wir empfehlen eine Teilnahme ab 12 Jahren.
-  </p>
+  <%= raw render_text_template(Setting.buy_code_text) %>
   <% if @discount.nil? %>
-    <h2 class="tm-content-title">Rabattcode einlösen</h2>
-    <p>
-      Nach dem erfolgreichen Spiel gibt es <%= Setting.discount_percent %> % Rabatt auf ein Folgespiel (bei freier Charakterwahl; gültig 30 Tage nach Erhalt). Hast du einen solchen Code vorliegen? Dann gib ihn bitte vor dem Zahlvorgang hier ein.
-    </p>
+    <%= raw render_text_template(Setting.discount_text) %>
     <%= form_with(url: "/enter_discount", method: "post") do %>
       <input type="text" name="discount_token" class="form-control" value="" placeholder="Rabattcode" required="required" />
       <input type="submit" class="btn btn-primary mt-4 mb-4" value="EINGEBEN">
@@ -37,27 +21,30 @@
         <p class="character-name">Alex</p>
         <%= image_tag("alex.jpg") %>
         <p>
-          Schwierigkeitsgrad: leicht <small>(du hast noch nie einen Escape Room gespielt und möchtest das ändern)</small><br />
-          Dauer: etwa 75 Minuten<br />
-          Kosten: <%= price_with_discount(Setting.code_price_easy, @discount) %> €
+          <%= raw render_text_template(
+            Setting.alex_code_description_text,
+            [{ find: '{alex_price}', replace: price_with_discount(Setting.code_price_easy, @discount).to_s }]
+          ) %>
         </p>
       </div>
       <div class="character" data-char="overhan_john">
         <p class="character-name">John</p>
         <%= image_tag("john.jpg") %>
         <p>
-          Schwierigkeitsgrad: mittel <small>(du hast bereits Escape Room Erfahrung und bist auf den Geschmack gekommen)</small><br />
-          Dauer: etwa 100 Minuten<br />
-          Kosten: <%= price_with_discount(Setting.code_price, @discount) %> €
+          <%= raw render_text_template(
+            Setting.john_code_description_text,
+            [{ find: '{john_price}', replace: price_with_discount(Setting.code_price, @discount).to_s }]
+          ) %>
         </p>
       </div>
       <div class="character" data-char="overhan_emma">
         <p class="character-name">Emma</p>
         <%= image_tag("emma.jpg") %>
         <p>
-          Schwierigkeitsgrad: schwer <small>(du bist bereits Escape Room Expertin und kriegst einfach nicht genug)</small><br />
-          Dauer: etwa 120 Minuten<br />
-          Kosten: <%= price_with_discount(Setting.code_price_difficult, @discount) %> €
+          <%= raw render_text_template(
+            Setting.emma_code_description_text,
+            [{ find: '{emma_price}', replace: price_with_discount(Setting.code_price_difficult, @discount).to_s }]
+          ) %>
         </p>
       </div>
   </div>
