@@ -329,7 +329,7 @@
                     "next": [
                         {
                             "type": "redirect",
-                            "url": "/code"
+                            "url": "/"
                         }
                     ]
                 }
