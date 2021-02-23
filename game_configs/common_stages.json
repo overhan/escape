@@ -217,7 +217,7 @@
             "load_actions": [
                 {
                     "type": "show_text",
-                    "text": "Du hast es geschafft, die Tür ist offen! Aber zugegeben, das erste Rätsel war auch noch nicht besonders schwer. Nun kannst du losgehen."
+                    "text": "Du hast es geschafft, die Tür ist offen! Nun kannst du losgehen."
                 }
             ],
             "scenes": [

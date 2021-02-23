@@ -22,7 +22,7 @@
             "code": "3",
             "stage": "emma_opened_cell_box",
             "hints": [
-                "Es ist eine methematische Formel. Der Wert für \"a\" ist die Lösung. Das Dreieck hat einen rechten Winkel ... Erinnerst du dich an den Satz des Pythagoras?",
+                "Es ist eine mathematische Formel. Der Wert für \"a\" ist die Lösung. Das Dreieck hat einen rechten Winkel ... Erinnerst du dich an den Satz des Pythagoras?",
                 "Der Satz des Pythagoras lautet a²+b²=c². Nun musst du die Zahlen nur noch korrekt einsetzen.",
                 "a² + b² = c²<br>a² + 4² = 5²<br>a² + 16 = 25<br>a² = 25 - 16<br>a² = 9<br>a = 3"
             ],
