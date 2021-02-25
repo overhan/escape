@@ -26,7 +26,7 @@ module Api
       private
 
       def get_game
-        @game = Game.new(session[:game_id], @access_code)
+        @game = Game.new(session[:game_id], @access_code, session[:session_id])
       end
     end
   end

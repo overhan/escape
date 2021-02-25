@@ -8,6 +8,7 @@
 #  updated_at     :datetime         not null
 #  access_code_id :bigint
 #  game_event_id  :bigint
+#  session_id     :text
 #
 # Indexes
 #

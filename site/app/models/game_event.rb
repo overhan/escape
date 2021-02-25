@@ -12,6 +12,7 @@
 #  updated_at     :datetime         not null
 #  access_code_id :bigint
 #  puzzle_id      :string
+#  session_id     :text
 #
 # Indexes
 #
@@ -24,5 +25,5 @@
 class GameEvent < ApplicationRecord
   validates :event_name, presence: true
   belongs_to :access_code
-  has_one :puzzle_feedback
+  has_many :puzzle_feedbacks
 end

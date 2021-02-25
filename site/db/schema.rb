@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_02_14_132715) do
+ActiveRecord::Schema.define(version: 2021_02_25_153900) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -71,6 +71,7 @@ ActiveRecord::Schema.define(version: 2021_02_14_132715) do
     t.string "puzzle_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.text "session_id"
     t.index ["access_code_id"], name: "index_game_events_on_access_code_id"
   end
 
@@ -79,6 +80,7 @@ ActiveRecord::Schema.define(version: 2021_02_14_132715) do
     t.integer "mark"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.text "session_id"
     t.index ["access_code_id"], name: "index_game_feedbacks_on_access_code_id"
   end
 
@@ -98,6 +100,7 @@ ActiveRecord::Schema.define(version: 2021_02_14_132715) do
     t.integer "mark"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.text "session_id"
     t.index ["access_code_id"], name: "index_puzzle_feedbacks_on_access_code_id"
     t.index ["game_event_id"], name: "index_puzzle_feedbacks_on_game_event_id"
   end

@@ -1,10 +1,11 @@
 # frozen_string_literal: true
 
 class Game
-  def initialize(game_id, access_code)
+  def initialize(game_id, access_code, session_id)
     @game_id = game_id
     @access_code = access_code
     @game = nil
+    @session_id = session_id
   end
 
   def enter_code(puzzle, code)
@@ -34,43 +35,47 @@ class Game
 
   def save_game_event(puzzle)
     if puzzle['code'].downcase == 'start'
-      GameEvent.find_or_create_by(
+      ge = GameEvent.find_or_create_by(
         event_name: 'close_group',
         caption: 'Start',
         group_name: 'start',
         access_code_id: @access_code.id
       )
+      ge.update(session_id: @session_id) if ge.session_id.nil?
       return
     end
 
     if puzzle['statistics'].present?
-      GameEvent.find_or_create_by(
+      ge = GameEvent.find_or_create_by(
         event_name: 'puzzle_solved',
         caption: puzzle['statistics']['caption'],
         group_name: puzzle['statistics']['group'],
         access_code_id: @access_code.id
       )
+      ge.update(session_id: @session_id) if ge.session_id.nil?
       if puzzle['statistics']['close_group'].present?
-        GameEvent.find_or_create_by(
+        ge = GameEvent.find_or_create_by(
           event_name: 'close_group',
           caption: puzzle['statistics']['close_group']['caption'] || puzzle['statistics']['caption'],
           group_name: puzzle['statistics']['group'],
           thumbnail: puzzle['statistics']['close_group']['thumbnail'],
           access_code_id: @access_code.id
         )
+        ge.update(session_id: @session_id) if ge.session_id.nil?
       end
     end
   end
 
   def save_hint_event(puzzle, hint)
     if puzzle['statistics'].present?
-      GameEvent.find_or_create_by(
+      ge = GameEvent.find_or_create_by(
         event_name: 'hint_taken',
         caption: puzzle['statistics']['caption'],
         group_name: puzzle['statistics']['group'],
         hint_name: hint,
         access_code_id: @access_code.id
       )
+      ge.update(session_id: @session_id) if ge.session_id.nil?
     end
   end
 
