@@ -3,6 +3,7 @@ ActiveAdmin.register GameFeedback do
   index do
     id_column
     column :access_code
+    column :session_id
     column :mark
     column :created_at
     column :updated_at

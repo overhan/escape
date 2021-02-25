@@ -12,9 +12,10 @@
   <h2 class="tm-content-title">Bitte bewerten Sie das Spiel</h2>
   <p class="mb-4" id="rate-stars">
     <%
+      gf = @access_code.game_feedbacks.where(session_id: session[:session_id]).first
       (1..5).each do |i| 
         star_class = ''
-        star_class = 'active' if @access_code.game_feedback.present? && @access_code.game_feedback.mark >= i
+        star_class = 'active' if gf.present? && gf.mark >= i
     %>
     <a href="/rate_game?mark=<%= i %>" id="rate-star-<%= i %>" class="rate-star <%= star_class %>" data-remote="true">
       <i class="fas fa-star"></i>
@@ -57,8 +58,9 @@
               ).pluck(:hint_name)
               puzzle_like_class = ''
               puzzle_dislike_class = ''
-              puzzle_like_class = 'active' if puzzle.puzzle_feedback.present? && puzzle.puzzle_feedback.mark == 1
-              puzzle_dislike_class = 'active' if puzzle.puzzle_feedback.present? && puzzle.puzzle_feedback.mark == -1
+              pf = puzzle.puzzle_feedbacks.where(session_id: session[:session_id]).first
+              puzzle_like_class = 'active' if pf.present? && pf.mark == 1
+              puzzle_dislike_class = 'active' if pf.present? && pf.mark == -1
           %>
             <tr>
               <td><%= puzzle.caption %></td>
