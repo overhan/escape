@@ -2911,6 +2911,7 @@
                         {
                             "type": "blocking_text",
                             "text": "Herzlichen Glückwunsch! Du hast es zurück in die Freiheit geschafft! Du darfst zurück in dein altes Leben.<br><br>Beschließt du, von nun an kein weiteres Risiko einzugehen und dich an die Regeln von Overhan-City zu halten?<br><br>Oder hat dir der Weg durch das Gebäude Mut gemacht und du beschließt, es nun direkt mit dem Tyrannen Murtnez Emhi aufzunehmen?",
+                            "audio": "epilogue",
                             "next": [
                                 {
                                     "guard": {
@@ -2959,10 +2960,6 @@
                             "audio_config": {
                                 "volume": 0.4
                             }
-                        },
-                        {
-                            "type": "play_audio",
-                            "audio": "epilogue"
                         }
                     ],
                     "objects": [
@@ -3081,12 +3078,9 @@
                     "scene": "boring_life_emma"
                 },
                 {
-                    "type": "play_audio",
-                    "audio": "ending_boring_life"
-                },
-                {
                     "type": "blocking_text",
                     "text": "Du kehrst zurück in deinen Freundes- und Familienkreis und führst von nun an ein unscheinbares Leben. Eine einmalige Gefängniserfahrung reicht dir. Dir ist es wichtig, das, was du zurückbekommen hast, nicht noch einmal zu verlieren. Du achtest noch besser darauf, nichts falsch zu machen. Aber wer weiß unter diesem Tyrannen schon genau, was das bedeutet ...",
+                    "audio": "ending_boring_life",
                     "next": [
                         {
                             "type": "redirect",
@@ -3124,12 +3118,9 @@
                     "scene": "rebel"
                 },
                 {
-                    "type": "play_audio",
-                    "audio": "ending_rebel"
-                },
-                {
                     "type": "blocking_text",
                     "text": "Nachdem du wohlbehalten zu Hause angekommen bist, gründest du im Stillen eine Untergrundorganisation mit vielen weiteren Entkommenen. Euer Ziel ist es, Murtnez Emhi zu stürzen. Bei seinem Überwachungswahn keine leichte Aufgabe! Ihr habt einen Plan - aber wird dieser auch aufgehen? Mutig macht ihr euch auf den Weg ...",
+                    "audio": "ending_rebel",
                     "next": [
                         {
                             "type": "redirect",
