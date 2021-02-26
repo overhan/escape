@@ -12,6 +12,10 @@ function bg_url(scene) {
     return BACKGROUNDS_PATH + scene.background;
 }
 
+function audio_url(file_name) {
+    return AUDIO_PATH + file_name;
+}
+
 let config = {
     type: Phaser.AUTO,
     parent: 'game',
@@ -39,6 +43,7 @@ function preload() {
     this.backgrounds = {};
     this.scenes = {};
     this.audio = {};
+    this.audio_urls = {};
     this.game_state = {};
     this.game_state.current_scene = null;
     this.game_state.background_music = null;
@@ -181,10 +186,13 @@ function style_message_box(message_box) {
     message_box.setVisible(false);
 }
 
-function show_text(phaser_scene, message) {
+function show_text(phaser_scene, message, audio_key) {
     const message_box = phaser_scene.ui['message'];
     document.getElementById('message').innerHTML = message;
     message_box.node.style.display = 'block';
+    if (audio_key) {
+        add_message_audio(message_box.node, phaser_scene.audio_urls[audio_key]);
+    }
     message_box.updateSize();
     message_box.setVisible(true);
 
@@ -196,6 +204,7 @@ function show_text(phaser_scene, message) {
 }
 
 function hide_message(phaser_scene) {
+    stop_message_audio_if_needed(phaser_scene.ui['message'].node);
     phaser_scene.ui['message'].setVisible(false);
     phaser_scene.input.removeListener('pointerdown');
 
@@ -230,10 +239,13 @@ function create_alternative_message_box(phaser_scene) {
     });
 }
 
-function show_blocking_text(phaser_scene, message, next_actions) {
+function show_blocking_text(phaser_scene, message, next_actions, audio_key) {
     const message_box = phaser_scene.ui['blocking_message'];
     document.getElementById('blocking_message').innerHTML = message;
     message_box.node.style.display = 'block';
+    if (audio_key) {
+        add_message_audio(message_box.node, phaser_scene.audio_urls[audio_key]);
+    }
     message_box.updateSize();
     message_box.setVisible(true);
 
@@ -243,10 +255,13 @@ function show_blocking_text(phaser_scene, message, next_actions) {
     phaser_scene.game_state.next_actions = next_actions;
 }
 
-function show_alternative(phaser_scene, message, alternatives) {
+function show_alternative(phaser_scene, message, alternatives, audio_key) {
     const message_box = phaser_scene.ui['alternative_message'];
     document.getElementById('alternative_message').innerHTML = message;
     message_box.node.style.display = 'block';
+    if (audio_key) {
+        add_message_audio(message_box.node, phaser_scene.audio_urls[audio_key]);
+    }
     message_box.updateSize();
     message_box.setVisible(true);
 
@@ -260,6 +275,7 @@ function show_alternative(phaser_scene, message, alternatives) {
 }
 
 function continue_button_pressed(phaser_scene) {
+    stop_message_audio_if_needed(phaser_scene.ui['blocking_message'].node);
     phaser_scene.ui['blocking_message'].setVisible(false);
 
     show_current_interactive_elements(phaser_scene);
@@ -268,6 +284,7 @@ function continue_button_pressed(phaser_scene) {
 }
 
 function alternative_button_pressed(phaser_scene, chosen_alternative) {
+    stop_message_audio_if_needed(phaser_scene.ui['alternative_message'].node);
     phaser_scene.ui['alternative_message'].setVisible(false);
 
     show_current_interactive_elements(phaser_scene);
@@ -277,11 +294,40 @@ function alternative_button_pressed(phaser_scene, chosen_alternative) {
     process_next_actions(phaser_scene);
 }
 
-
 function process_next_actions(phaser_scene) {
     const next_actions = phaser_scene.game_state.next_actions;
     phaser_scene.game_state.next_actions = null;
     process_actions(phaser_scene, next_actions);
+}
+
+function add_message_audio(message_box_div, audio_urls) {
+    let audio = message_box_div.getElementsByTagName('audio')[0];
+    audio.style.display = '';
+    for (let i = 0; i < audio_urls.length; i++) {
+        let source= document.createElement('source');
+        const url = audio_urls[i];
+        source.src = url;
+        const file_extension = url.split('.').pop();
+        if (file_extension == 'mp3') {
+            source.type = 'audio/mpeg';
+        }
+        if (file_extension == 'ogg') {
+            source.type = 'audio/ogg';
+        }
+        audio.appendChild(source);
+    }
+    audio.load();
+}
+
+function stop_message_audio_if_needed(message_box_div) {
+    let audio = message_box_div.getElementsByTagName('audio')[0];
+    if (audio.style.display != 'none') {
+        audio.pause();
+        while (audio.firstChild) {
+            audio.removeChild(audio.firstChild);
+        }
+        audio.style.display = 'none';
+    }
 }
 
 function create_fade_rectangle(phaser_scene) {
@@ -395,7 +441,9 @@ function preload_scene_backgrounds(phaser_scene, stage) {
 function preload_audio(phaser_scene, stage) {
     if ('audio' in stage) {
         for (audio_key in stage.audio) {
-            phaser_scene.load.audio(audio_key, stage.audio[audio_key].map(file_name => AUDIO_PATH + file_name));
+            let audio_urls = stage.audio[audio_key].map(file_name => audio_url(file_name))
+            phaser_scene.load.audio(audio_key, audio_urls);
+            phaser_scene.audio_urls[audio_key] = audio_urls;
         }
     }
 }
@@ -589,16 +637,16 @@ function process_action(phaser_scene, action) {
         change_scene(phaser_scene, action.scene);
     }
     else if (action.type === 'show_text') {
-        show_text(phaser_scene, action.text);
+        show_text(phaser_scene, action.text, action.audio);
     }
     else if (action.type === 'set_variable') {
         phaser_scene.game_state.variables[action.variable] = action.value;
     }
     else if (action.type === 'blocking_text') {
-        show_blocking_text(phaser_scene, action.text, action.next);
+        show_blocking_text(phaser_scene, action.text, action.next, action.audio);
     }
     else if (action.type === 'alternative') {
-        show_alternative(phaser_scene, action.text, action.alternatives);
+        show_alternative(phaser_scene, action.text, action.alternatives, action.audio);
     }
     else if (action.type === 'background_fade_tween') {
         background_fade_tween(phaser_scene, action.tween, action.color);

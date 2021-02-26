@@ -234,11 +234,8 @@
                                 {
                                     "type": "blocking_text",
                                     "text": "Guten Morgen, John! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als erstes erreicht, kann damit auch zurück in die Freiheit fahren ...",
+                                    "audio": "john_start",
                                     "next": []
-                                },
-                                {
-                                    "type": "play_audio",
-                                    "audio": "john_start"
                                 }
                             ]
                         }
@@ -677,10 +674,7 @@
                     "first_entry_actions": [
                         {
                             "type": "show_text",
-                            "text": "Hey John, du Riese! Du bist zwar leicht an deinen Schlüssel herangekommen, aber dies ist dein persönlicher Todesraum! Mit deinem Betreten hast du den Mechanismus einer Pumpe ausgelöst, die deinem Raum langsam den Sauerstoff entzieht. Wenn du die Rätsel nicht rechtzeitig löst, wirst du jämmerlich ersticken. Die Uhr tickt! Aber vielleicht bist du ja schnell genug und kannst deinem Schicksal entkommen. Ich lehne mich erst mal zurück und schaue auf meinen Monitoren zu. Auch, wie die anderen beiden sich in ihren Räumen schlagen ..."
-                        },
-                        {
-                            "type": "play_audio",
+                            "text": "Hey John, du Riese! Du bist zwar leicht an deinen Schlüssel herangekommen, aber dies ist dein persönlicher Todesraum! Mit deinem Betreten hast du den Mechanismus einer Pumpe ausgelöst, die deinem Raum langsam den Sauerstoff entzieht. Wenn du die Rätsel nicht rechtzeitig löst, wirst du jämmerlich ersticken. Die Uhr tickt! Aber vielleicht bist du ja schnell genug und kannst deinem Schicksal entkommen. Ich lehne mich erst mal zurück und schaue auf meinen Monitoren zu. Auch, wie die anderen beiden sich in ihren Räumen schlagen ...",
                             "audio": "john_death"
                         }
                     ],
@@ -1045,10 +1039,7 @@
                         },
                         {
                             "type": "show_text",
-                            "text": "Hallo John! Willkommen in deinem Zimmer! Nimm dir was zu Essen und was zu Trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Siehst du die Fotos von deinen Lieben? Und deine berufliche Auszeichnung? Ist all das nicht Grund genug als erstes beim Fahrstuhl anzukommen? Aber so leicht lässt die Tür sich nicht öffnen ..."
-                        },
-                        {
-                            "type": "play_audio",
+                            "text": "Hallo John! Willkommen in deinem Zimmer! Nimm dir was zu Essen und was zu Trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Siehst du die Fotos von deinen Lieben? Und deine berufliche Auszeichnung? Ist all das nicht Grund genug als erstes beim Fahrstuhl anzukommen? Aber so leicht lässt die Tür sich nicht öffnen ...",
                             "audio": "john_private"
                         }
                     ],
