@@ -58,6 +58,9 @@ active_admin_form_for :settings, method: :post, url: {action: :update} do |f|
       f.inputs 'Emma description', id: 'emma_description' do
         f.input 'emma_code_description_text', {label: 'Emma code description text', as: :text, input_html: {value: Setting.emma_code_description_text}}
       end
+      f.inputs 'Bottom text', id: 'code_bottom_text' do
+        f.input 'code_bottom_text', {label: 'Page bottom text', as: :text, input_html: {value: Setting.code_bottom_text}}
+      end
       f.submit
     end
 
