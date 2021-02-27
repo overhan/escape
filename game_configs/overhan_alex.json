@@ -716,6 +716,14 @@
                 "alex_private_guitar_6": [
                     "alex_private_guitar_6.ogg",
                     "alex_private_guitar_6.mp3"
+                ],
+                "chips": [
+                    "chips.ogg",
+                    "chips.mp3"
+                ],
+                "tiger": [
+                    "tiger.ogg",
+                    "tiger.mp3"
                 ]
             },
             "load_actions": [
@@ -795,6 +803,10 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "alex_private_tiger"
+                            },
+                            {
+                                "type": "play_audio",
+                                "audio": "tiger"
                             }
                         ],
                         "alex_private_room_poster": [
@@ -825,6 +837,19 @@
                         {
                             "type": "show_text",
                             "text": "Mjam, mjam. Lecker Nervennahrung. Eine kleine Stärkung tut gut!"
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "chips"
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "alex_private_chips_plate",
+                            "x": 0.5138,
+                            "y": 0.3565,
+                            "width": 0.1342,
+                            "height": 0.1541
                         }
                     ],
                     "interactive": {
@@ -832,6 +857,12 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "alex_private_room"
+                            }
+                        ],
+                        "alex_private_chips_plate": [
+                            {
+                                "type": "play_audio",
+                                "audio": "chips"
                             }
                         ]
                     }
