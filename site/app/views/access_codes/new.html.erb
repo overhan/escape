@@ -48,7 +48,8 @@
         </p>
       </div>
   </div>
-  <div id="paypal-button-container"></div>
+  <%= raw render_text_template(Setting.code_bottom_text) %>
+  <div id="paypal-button-container" class="mt-3"></div>
 </section>
 <% content_for :javascript do %>
 <script src="https://www.paypal.com/sdk/js?client-id=<%= ENV['PAYPAL_CLIENT_ID'] %>&currency=EUR&locale=de_DE"></script>
@@ -58,9 +59,28 @@
       e.preventDefault();
       $('.character').removeClass('active');
       $('#paypal-button-container').html('');
-      $('#paypal-button-container').show();
+      $('#paypal-button-container').hide();
+      $('#payment-agree-cont').show();
       $(e.currentTarget).addClass('active');
-      showPayPalButton($(e.currentTarget).attr('data-char'))
+      window.selectedGame = $(e.currentTarget).attr('data-char');
+      setBgOverlay();
+    });
+
+    $('#pay-button').click(function(e) {
+      e.preventDefault();
+
+      if (!$('#payment-agree-1').prop('checked')) {
+        $('#payment-agree-1-cont').fadeOut(500).fadeIn(500).fadeOut(500).fadeIn(500);
+        return;
+      }
+
+      if (!$('#payment-agree-2').prop('checked')) {
+        $('#payment-agree-2-cont').fadeOut(500).fadeIn(500).fadeOut(500).fadeIn(500);
+        return;
+      }
+
+      $('#paypal-button-container').show();
+      showPayPalButton(window.selectedGame)
     });
 
     function showPayPalButton(game_id) {
