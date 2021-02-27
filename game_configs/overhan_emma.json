@@ -635,6 +635,10 @@
                 "emma_death": [
                     "emma_death.ogg",
                     "emma_death.mp3"
+                ],
+                "goat": [
+                    "goat.ogg",
+                    "goat.mp3"
                 ]
             },
             "load_actions": [
@@ -714,11 +718,26 @@
                     "id": "emma_death_trapdoor_closed",
                     "background": "emma_death_trapdoor_closed.jpeg",
                     "puzzle": "emma_death_trapdoor",
+                    "objects": [
+                        {
+                            "id": "emma_death_trapdoor_closed_goat",
+                            "x": 0.3635,
+                            "y": 0.4819,
+                            "width": 0.1682,
+                            "height": 0.3595
+                        }
+                    ],
                     "interactive": {
                         "left": [
                             {
                                 "type": "go_to_scene",
                                 "scene": "emma_death_room"
+                            }
+                        ],
+                        "emma_death_trapdoor_closed_goat": [
+                            {
+                                "type": "play_audio",
+                                "audio": "goat"
                             }
                         ]
                     }
@@ -928,6 +947,40 @@
         },
         {
             "id": "doorbells",
+            "audio": {
+                "paper_fold1": [
+                    "paper_fold1.ogg",
+                    "paper_fold1.mp3"
+                ],
+                "paper_unfold1": [
+                    "paper_unfold1.ogg",
+                    "paper_unfold1.mp3"
+                ],
+                "paper_fold2": [
+                    "paper_fold2.ogg",
+                    "paper_fold2.mp3"
+                ],
+                "paper_unfold2": [
+                    "paper_unfold2.ogg",
+                    "paper_unfold2.mp3"
+                ],
+                "paper_fold3": [
+                    "paper_fold3.ogg",
+                    "paper_fold3.mp3"
+                ],
+                "paper_unfold3": [
+                    "paper_unfold3.ogg",
+                    "paper_unfold3.mp3"
+                ],
+                "paper_fold4": [
+                    "paper_fold4.ogg",
+                    "paper_fold4.mp3"
+                ],
+                "paper_unfold4": [
+                    "paper_unfold4.ogg",
+                    "paper_unfold4.mp3"
+                ]
+            },
             "load_actions": [
                 {
                     "type": "go_to_scene",
@@ -988,24 +1041,40 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "doorbells_letter1"
+                            },
+                            {
+                                "type": "play_audio",
+                                "audio": "paper_unfold1"
                             }
                         ],
                         "door_with_bells_letter2": [
                             {
                                 "type": "go_to_scene",
                                 "scene": "doorbells_letter2"
+                            },
+                            {
+                                "type": "play_audio",
+                                "audio": "paper_unfold2"
                             }
                         ],
                         "door_with_bells_letter3": [
                             {
                                 "type": "go_to_scene",
                                 "scene": "doorbells_letter3"
+                            },
+                            {
+                                "type": "play_audio",
+                                "audio": "paper_unfold3"
                             }
                         ],
                         "door_with_bells_letter4": [
                             {
                                 "type": "go_to_scene",
                                 "scene": "doorbells_letter4"
+                            },
+                            {
+                                "type": "play_audio",
+                                "audio": "paper_unfold4"
                             }
                         ],
                         "doorbells_zoom": [
@@ -1030,6 +1099,10 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "doorbells"
+                            },
+                            {
+                                "type": "play_audio",
+                                "audio": "paper_fold1"
                             }
                         ]
                     }
@@ -1042,6 +1115,10 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "doorbells"
+                            },
+                            {
+                                "type": "play_audio",
+                                "audio": "paper_fold2"
                             }
                         ]
                     }
@@ -1054,6 +1131,10 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "doorbells"
+                            },
+                            {
+                                "type": "play_audio",
+                                "audio": "paper_fold3"
                             }
                         ]
                     }
@@ -1066,6 +1147,10 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "doorbells"
+                            },
+                            {
+                                "type": "play_audio",
+                                "audio": "paper_fold4"
                             }
                         ]
                     }

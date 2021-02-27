@@ -425,6 +425,16 @@
         },
         {
             "id": "dark_room",
+            "audio": {
+                "switch_on": [
+                    "switch_on.ogg",
+                    "switch_on.mp3"
+                ],
+                "switch_off": [
+                    "switch_off.ogg",
+                    "switch_off.mp3"
+                ]
+            },
             "load_actions": [
                 {
                     "type": "go_to_scene",
@@ -455,6 +465,10 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "map_room_door"
+                            },
+                            {
+                                "type": "play_audio",
+                                "audio": "switch_on"
                             }
                         ]
                     }
@@ -495,6 +509,10 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "map_room_door_dark"
+                            },
+                            {
+                                "type": "play_audio",
+                                "audio": "switch_off"
                             }
                         ],
                         "map_room_door_door": [
@@ -1011,6 +1029,14 @@
                 "background_john_private": [
                     "background_john_private.ogg",
                     "background_john_private.mp3"
+                ],
+                "apple": [
+                    "apple.ogg",
+                    "apple.mp3"
+                ],
+                "drink": [
+                    "drink.ogg",
+                    "drink.mp3"
                 ]
             },
             "load_actions": [
@@ -1173,11 +1199,26 @@
                             "text": "Trink einen Schluck. Oder am besten 5!"
                         }
                     ],
+                    "objects": [
+                        {
+                            "id": "john_private_wine_glass",
+                            "x": 0.6620,
+                            "y": 0.4396,
+                            "width": 0.1741,
+                            "height": 0.3172
+                        }
+                    ],
                     "interactive": {
                         "left": [
                             {
                                 "type": "go_to_scene",
                                 "scene": "john_private_room"
+                            }
+                        ],
+                        "john_private_wine_glass": [
+                            {
+                                "type": "play_audio",
+                                "audio": "drink"
                             }
                         ]
                     }
@@ -1191,11 +1232,26 @@
                             "text": "Stärke dich und erfrische deine Sinne."
                         }
                     ],
+                    "objects": [
+                        {
+                            "id": "john_private_fruit_apple",
+                            "x": 0.4790,
+                            "y": 0.6760,
+                            "width": 0.1699,
+                            "height": 0.2704
+                        }
+                    ],
                     "interactive": {
                         "left": [
                             {
                                 "type": "go_to_scene",
                                 "scene": "john_private_room"
+                            }
+                        ],
+                        "john_private_fruit_apple": [
+                            {
+                                "type": "play_audio",
+                                "audio": "apple"
                             }
                         ]
                     }
