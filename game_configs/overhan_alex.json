@@ -93,6 +93,27 @@
                     "thumbnail": "/game/assets/background/alex_private_room.jpeg"
                 }
             }
+        },
+        "elevator_hints": {
+            "code": "elevator_finished",
+            "stage": "elevator_finished",
+            "valid_after_ending": true,
+            "hints": [
+                "Hast du schon auf den gelben Knopf gedrückt? Die Tonspur gibt dir weitere Hinweise ...",
+                "Die erwähnten Zahlen stehen miteinander \"in Verbindung\". Verbinde sie doch mal ...",
+                "Verbinde die Zahlen in der angegebenen Reihenfolge: 11, 10, 6, 7, 3 und 2. Damit zeichnest du eine 5. Deine Etage in die Freiheit ist also die 5."
+            ],
+            "statistics": {
+                "group": "elevator",
+                "caption": "Fahrstuhl",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/alex_elevator_open.jpeg"
+                }
+            }
+        },
+        "SERVICE_ELEVATOR_FLOOR_5": {
+            "code": "SERVICE_ELEVATOR_FLOOR_5",
+            "stage": "elevator_solved"
         }
     },
     "includes": [
@@ -1068,6 +1089,51 @@
                 }
             ],
             "scenes": []
+        },
+        {
+            "id": "inside_elevator",
+            "audio": {
+                "elevator_help": [
+                    "alex_elevator_help.ogg",
+                    "alex_elevator_help.mp3"
+                ]
+            },
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "elevator_closed"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "elevator_closed",
+                    "background": "alex_elevator_closed.jpeg",
+                    "puzzle": "elevator_hints",
+                    "hide_code_input": true,
+                    "first_entry_actions": [
+                        {
+                            "type": "blocking_text",
+                            "text": "Soso. Da hast du es also tatsächlich vor allen anderen in den Fahrstuhl geschafft. Aber natürlich wäre es zu leicht, wenn du einfach damit losfahren könntest. Du weißt ja auch noch gar nicht, in welche Etage du musst. Aber schau dich um: Auch das lässt sich herausfinden.<br><br>ACHTUNG: Dies ist das letzte Rätsel! Nur eine Nummer bringt dich in die Freiheit, die anderen direkt wieder zurück in eine Gefängniszelle. Du hast nur <b>einen Versuch</b>, die richtige Etage auszuwählen!!!",
+                            "next": []
+                        },
+                        {
+                            "type": "set_background_music",
+                            "audio": "background_elevator",
+                            "audio_config": {
+                                "volume": 0.5
+                            }
+                        }
+                    ],
+                    "interactive_inherit": "elevator_template"
+                },
+                {
+                    "id": "elevator_open",
+                    "background": "alex_elevator_open.jpeg",
+                    "puzzle": "elevator_hints",
+                    "hide_code_input": true,
+                    "interactive_inherit": "elevator_template"
+                }
+            ]
         }
     ]
 }
