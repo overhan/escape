@@ -5,4 +5,5 @@
 //= require jquery.backstretch.min
 //= require cookies_eu
 //= require main
+//= require go_top
 //= require_self
