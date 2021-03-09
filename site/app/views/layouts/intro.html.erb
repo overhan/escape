@@ -13,7 +13,7 @@
     <div class="gray-wrap">	
     <%= yield %>
     </div>
-    <%= render 'cookies_eu/consent_banner', link: '/data_protection' %>
+    <%= render 'cookies_eu/consent_banner', link: '/datenschutzerklarung' %>
     <%= javascript_include_tag 'intro', 'data-turbolinks-track': 'reload' %>
     <%= if content_for?(:javascript) then yield(:javascript) end %>
   </body>
