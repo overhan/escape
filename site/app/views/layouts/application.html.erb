@@ -100,10 +100,10 @@
                       <a href="<%= agb_path %>" class="mr-2">
                         AGB<!--<i class="fas fa-scroll"></i>-->
                       </a>
-                      <a href="<%= data_protection_path %>" class="mr-2">
+                      <a href="<%= datenschutzerklarung_path %>" class="mr-2">
                         Datenschutzerklärung<!--<i class="fas fa-user-secret"></i>-->
                       </a>
-                      <a href="<%= imprint_path %>" class="mr-2">
+                      <a href="<%= impressum_path %>" class="mr-2">
                         Impressum<!--<i class="fas fa-balance-scale"></i>-->
                       </a>
                       <!--<a href="<%= about_path %>" data-toggle="tooltip" data-placement="top" title="Mail" class="mr-2">
@@ -121,7 +121,7 @@
             <div class="tm-bg-right"></div>
         </div>
     </div>
-    <%= render 'cookies_eu/consent_banner', link: '/data_protection' %>
+    <%= render 'cookies_eu/consent_banner', link: '/datenschutzerklarung' %>
 
     <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
     <%= if content_for?(:javascript) then yield(:javascript) end %>

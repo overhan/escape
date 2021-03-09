@@ -6,8 +6,10 @@ Rails.application.routes.draw do
   get '/about', to: 'home#about'
   get '/story', to: 'home#story'
   get '/agb', to: 'home#agb'
-  get '/data_protection', to: 'home#data_protection'
-  get '/imprint', to: 'home#imprint'
+  get '/data_protection', to: redirect('/datenschutzerklarung')
+  get '/imprint', to: redirect('/impressum')
+  get '/datenschutzerklarung', to: 'home#data_protection'
+  get '/impressum', to: 'home#imprint'
 
   # Game
   get '/code', to: 'access_codes#new'
