@@ -1772,6 +1772,13 @@
                             "y": 0.4283,
                             "width": 0.0081,
                             "height": 0.0143
+                        },
+                        {
+                            "id": "elevator_entrance_portrait",
+                            "x": 0.8208,
+                            "y": 0.3814,
+                            "width": 0.1452,
+                            "height": 0.3157
                         }
                     ],
                     "interactive": {
@@ -1780,6 +1787,12 @@
                                 "type": "enter_code",
                                 "puzzle": "SERVICE_INSIDE_ELEVATOR",
                                 "code": "SERVICE_INSIDE_ELEVATOR"
+                            }
+                        ],
+                        "elevator_entrance_portrait": [
+                            {
+                                "type": "show_text",
+                                "text": "Schnell rein mit dir, bevor ich es mir anders überlege ..."
                             }
                         ]
                     }
