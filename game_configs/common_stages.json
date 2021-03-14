@@ -2575,7 +2575,7 @@
                             "type": "set_background_music",
                             "audio": "background_epilogue",
                             "audio_config": {
-                                "volume": 0.4
+                                "volume": 0.25
                             }
                         }
                     ],
