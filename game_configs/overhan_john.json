@@ -1214,7 +1214,7 @@
                 {
                     "id": "john_private_wine",
                     "background": "john_private_wine.jpeg",
-                    "first_entry_actions": [
+                    "entry_actions": [
                         {
                             "type": "show_text",
                             "text": "Trink einen Schluck. Oder am besten 5!"
