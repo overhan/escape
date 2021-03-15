@@ -1322,12 +1322,6 @@
                             "height": 0.2130
                         }
                     ],
-                    "first_entry_actions": [
-                        {
-                            "type": "show_text",
-                            "text": "Du kannst dir sicher sein, dass dein Lover dich vermisst."
-                        }
-                    ],
                     "interactive": {
                         "left": [
                             {
@@ -1353,7 +1347,7 @@
                 {
                     "id": "emma_private_table2",
                     "background": "emma_private_table2.jpeg",
-                    "first_entry_actions": [
+                    "entry_actions": [
                         {
                             "type": "show_text",
                             "text": "Probier ruhig einen Chip. Oder besser gleich 5!"
@@ -1371,7 +1365,7 @@
                 {
                     "id": "emma_private_dog",
                     "background": "emma_private_dog.jpeg",
-                    "first_entry_actions": [
+                    "entry_actions": [
                         {
                             "type": "show_text",
                             "text": "Ich möchte noch einmal betonen, dass du deinem Hund auch sehr fehlst."
