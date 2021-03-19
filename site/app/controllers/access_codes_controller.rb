@@ -8,7 +8,7 @@ class AccessCodesController < ApplicationController
   end
 
   def enter_discount
-    discount = Discount.where(token: params[:discount_token].downcase).first
+    discount = Discount.where(token: params[:discount_token].downcase.strip).first
     if discount&.used_at.present?
       discount = nil
       flash[:error] = "Entschuldigung, dieser Rabatt wird bereits verwendet"
@@ -19,7 +19,7 @@ class AccessCodesController < ApplicationController
   end
 
   def enter
-    access_code = AccessCode.where(token: params[:access_code].downcase).first
+    access_code = AccessCode.where(token: params[:access_code].downcase.strip).first
     if access_code.nil?
       flash[:error] = "Entschuldigung, Ihr Code wurde leider nicht gefunden"
       redirect_to '/code'
