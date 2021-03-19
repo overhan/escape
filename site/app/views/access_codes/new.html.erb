@@ -68,6 +68,7 @@
 
     $('#pay-button').click(function(e) {
       e.preventDefault();
+      $('#paypal-button-container').html('');
 
       if (!$('#payment-agree-1').prop('checked')) {
         $('#payment-agree-1-cont').fadeOut(500).fadeIn(500).fadeOut(500).fadeIn(500);
