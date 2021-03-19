@@ -824,10 +824,6 @@
                             {
                                 "type": "go_to_scene",
                                 "scene": "alex_private_tiger"
-                            },
-                            {
-                                "type": "play_audio",
-                                "audio": "tiger"
                             }
                         ],
                         "alex_private_room_poster": [
@@ -891,7 +887,11 @@
                 {
                     "id": "alex_private_tiger",
                     "background": "alex_private_tiger.jpeg",
-                    "first_entry_actions": [
+                    "entry_actions": [
+                        {
+                            "type": "play_audio",
+                            "audio": "tiger"
+                        },
                         {
                             "type": "show_text",
                             "text": "Was für ein Sound!"
@@ -909,7 +909,7 @@
                 {
                     "id": "alex_private_poster",
                     "background": "alex_private_poster.jpeg",
-                    "first_entry_actions": [
+                    "entry_actions": [
                         {
                             "type": "show_text",
                             "text": "Die Melodie is sooo funky! Aber wie war nochmal die genaue Reihenfolge der Töne?"
