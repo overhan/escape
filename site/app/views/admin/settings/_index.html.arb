@@ -4,6 +4,9 @@ active_admin_form_for :settings, method: :post, url: {action: :update} do |f|
       f.inputs 'Info email', id: 'info_email' do
         f.input settings_model.field_name('info_email'), settings_model.field_options(settings_model.field_name('info_email'), 'info_email').merge(label: 'Info email')
       end
+      f.inputs 'Hide site', id: 'hide_site' do
+        f.input 'hide_site', {label: 'Hide site', as: :select, collection: %w{show hide}, selected: Setting.hide_site, include_blank: false}
+      end
       f.submit
     end
 

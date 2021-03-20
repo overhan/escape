@@ -1,4 +1,6 @@
 class ApplicationController < ActionController::Base
+  before_action :http_authenticate
+
   def entered_code?
     redirect_to '/code' and return if session[:access_code].nil?
     access_code = AccessCode.where(token: session[:access_code].downcase).first
@@ -23,5 +25,13 @@ class ApplicationController < ActionController::Base
 
   def set_admin_locale
     I18n.locale = :en
+  end
+
+  def http_authenticate
+    return true unless Setting.hide_site != 'hide'
+
+    authenticate_or_request_with_http_basic do |username, password|
+        username == ENV['HTTP_BASIC_AUTH_LOGIN'] && password == ENV['HTTP_BASIC_AUTH_PASSWORD']
+    end
   end
 end

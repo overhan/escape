@@ -5,6 +5,7 @@ defaults: &defaults
   code_price_difficult: 14.99
   info_email: info.overhan.escape@gmail.com
   discount_percent: 20
+  hide_site: show
   home_page_text: ""
   story_page_text: ""
   about_page_text: ""
