@@ -28,7 +28,7 @@ class ApplicationController < ActionController::Base
   end
 
   def http_authenticate
-    return true unless Setting.hide_site != 'hide'
+    return true if Setting.hide_site == 'show'
 
     authenticate_or_request_with_http_basic do |username, password|
         username == ENV['HTTP_BASIC_AUTH_LOGIN'] && password == ENV['HTTP_BASIC_AUTH_PASSWORD']
