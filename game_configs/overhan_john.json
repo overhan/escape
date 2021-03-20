@@ -692,6 +692,26 @@
                 "john_death": [
                     "john_death.ogg",
                     "john_death.mp3"
+                ],
+                "death_noise_1": [
+                    "john_death_noise_1.ogg",
+                    "john_death_noise_1.mp3"
+                ],
+                "death_noise_2": [
+                    "john_death_noise_2.ogg",
+                    "john_death_noise_2.mp3"
+                ],
+                "death_noise_3": [
+                    "john_death_noise_3.ogg",
+                    "john_death_noise_3.mp3"
+                ],
+                "death_noise_4": [
+                    "john_death_noise_4.ogg",
+                    "john_death_noise_4.mp3"
+                ],
+                "death_noise_5": [
+                    "john_death_noise_5.ogg",
+                    "john_death_noise_5.mp3"
                 ]
             },
             "load_actions": [
@@ -715,6 +735,15 @@
                             "type": "show_text",
                             "text": "Hey John, du Riese! Du bist zwar leicht an deinen Schlüssel herangekommen, aber dies ist dein persönlicher Todesraum! Mit deinem Betreten hast du den Mechanismus einer Pumpe ausgelöst, die deinem Raum langsam den Sauerstoff entzieht. Wenn du die Rätsel nicht rechtzeitig löst, wirst du jämmerlich ersticken. Die Uhr tickt! Aber vielleicht bist du ja schnell genug und kannst deinem Schicksal entkommen. Ich lehne mich erst mal zurück und schaue auf meinen Monitoren zu. Auch, wie die anderen beiden sich in ihren Räumen schlagen ...",
                             "audio": "john_death"
+                        },
+                        {
+                            "type": "set_variable",
+                            "variable": "death_room_noise_level",
+                            "value": 1
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "death_noise_1"
                         }
                     ],
                     "objects": [
@@ -804,6 +833,94 @@
                                 "scene": "john_death_wall3"
                             }
                         ]
+                    },
+                    "procedures": {
+                        "death_room_increase_noise": [
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "death_room_noise_level",
+                                    "value": 5,
+                                    "not": true
+                                },
+                                "type": "increment_variable",
+                                "variable": "death_room_noise_level"
+                            },
+                            {
+                                "type": "run_procedure",
+                                "procedure": "death_room_stop_noise"
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "death_room_noise_level",
+                                    "value": 2
+                                },
+                                "type": "play_audio",
+                                "audio": "death_noise_2",
+                                "audio_config": {
+                                    "loop": true
+                                }
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "death_room_noise_level",
+                                    "value": 3
+                                },
+                                "type": "play_audio",
+                                "audio": "death_noise_3",
+                                "audio_config": {
+                                    "loop": true
+                                }
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "death_room_noise_level",
+                                    "value": 4
+                                },
+                                "type": "play_audio",
+                                "audio": "death_noise_4",
+                                "audio_config": {
+                                    "loop": true
+                                }
+                            },
+                            {
+                                "guard": {
+                                    "type": "variable",
+                                    "variable": "death_room_noise_level",
+                                    "value": 5
+                                },
+                                "type": "play_audio",
+                                "audio": "death_noise_5",
+                                "audio_config": {
+                                    "loop": true
+                                }
+                            }
+                        ],
+                        "death_room_stop_noise": [
+                            {
+                                "type": "stop_audio",
+                                "audio": "death_noise_1"
+                            },
+                            {
+                                "type": "stop_audio",
+                                "audio": "death_noise_2"
+                            },
+                            {
+                                "type": "stop_audio",
+                                "audio": "death_noise_3"
+                            },
+                            {
+                                "type": "stop_audio",
+                                "audio": "death_noise_4"
+                            },
+                            {
+                                "type": "stop_audio",
+                                "audio": "death_noise_5"
+                            }
+                        ]
                     }
                 },
                 {
@@ -818,7 +935,11 @@
                     "wrong_code_actions": [
                         {
                             "type": "show_text",
-                            "text": "Falscher Code! Und langsam wird der Sauerstoff knapp. Beeil dich besser!"
+                            "text": "Falscher Code! Der Sauerstoff wird immer knapper ..."
+                        },
+                        {
+                            "type": "run_procedure",
+                            "procedure": "death_room_increase_noise"
                         }
                     ],
                     "objects": [
@@ -852,9 +973,18 @@
                                     "type": "puzzle_solved",
                                     "puzzle": "john_death_door"
                                 },
-                                "type": "enter_code",
-                                "puzzle": "SERVICE_TO_PILLARS",
-                                "code": "SERVICE_TO_PILLARS"
+                                "type": "grouped_actions",
+                                "next": [
+                                    {
+                                        "type": "run_procedure",
+                                        "procedure": "death_room_stop_noise"
+                                    },
+                                    {
+                                        "type": "enter_code",
+                                        "puzzle": "SERVICE_TO_PILLARS",
+                                        "code": "SERVICE_TO_PILLARS"
+                                    }
+                                ]
                             }
                         ]
                     }
@@ -863,6 +993,16 @@
                     "id": "john_death_book",
                     "background": "john_death_book.jpeg",
                     "puzzle": "john_death_book",
+                    "wrong_code_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Falscher Code! Der Sauerstoff wird immer knapper ..."
+                        },
+                        {
+                            "type": "run_procedure",
+                            "procedure": "death_room_increase_noise"
+                        }
+                    ],
                     "interactive": {
                         "left": [
                             {
@@ -876,6 +1016,16 @@
                     "id": "john_death_duck",
                     "background": "john_death_duck.jpeg",
                     "puzzle": "john_death2",
+                    "wrong_code_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Falscher Code! Der Sauerstoff wird immer knapper ..."
+                        },
+                        {
+                            "type": "run_procedure",
+                            "procedure": "death_room_increase_noise"
+                        }
+                    ],
                     "interactive": {
                         "left": [
                             {
@@ -889,6 +1039,16 @@
                     "id": "john_death_wall1",
                     "background": "john_death_wall1.jpeg",
                     "puzzle": "john_death1",
+                    "wrong_code_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Falscher Code! Der Sauerstoff wird immer knapper ..."
+                        },
+                        {
+                            "type": "run_procedure",
+                            "procedure": "death_room_increase_noise"
+                        }
+                    ],
                     "interactive": {
                         "left": [
                             {
@@ -957,6 +1117,16 @@
                     "puzzle": "john_death3",
                     "puzzle_depends_on": [
                         "john_death_book"
+                    ],
+                    "wrong_code_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Falscher Code! Der Sauerstoff wird immer knapper ..."
+                        },
+                        {
+                            "type": "run_procedure",
+                            "procedure": "death_room_increase_noise"
+                        }
                     ],
                     "interactive": {
                         "left": [

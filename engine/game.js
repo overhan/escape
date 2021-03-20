@@ -44,6 +44,7 @@ function preload() {
     this.scenes = {};
     this.audio = {};
     this.audio_urls = {};
+    this.procedures = {};
     this.game_state = {};
     this.game_state.current_scene = null;
     this.game_state.background_music = null;
@@ -453,6 +454,7 @@ function create_stage(phaser_scene, stage) {
     create_objects(phaser_scene, stage);
     create_scenes(phaser_scene, stage);
     create_audio(phaser_scene, stage);
+    create_procedures(phaser_scene, stage);
 
     phaser_scene.ui.loading.setVisible(false);
 
@@ -486,6 +488,14 @@ function gather_variable_names(stage) {
                 let interaction_actions = scene.interactive[obj];
                 for (let j = 0; j < interaction_actions.length; j++) {
                     actions.push(interaction_actions[j]);
+                }
+            }
+        }
+        if ('procedures' in scene) {
+            for (const obj in scene.procedures) {
+                let procedure_actions = scene.procedures[obj];
+                for (let j = 0; j < procedure_actions.length; j++) {
+                    actions.push(procedure_actions[j]);
                 }
             }
         }
@@ -593,6 +603,16 @@ function create_audio(phaser_scene, stage) {
     }
 }
 
+function create_procedures(phaser_scene, stage) {
+    for (let i = 0; i < stage.scenes.length; i++) {
+        let scene = stage.scenes[i];
+        if ('procedures' in scene) {
+            for (const obj in scene.procedures) {
+                phaser_scene.procedures[obj] = scene.procedures[obj];
+            }
+        }
+    }
+}
 
 function check_guard(game_state, guard) {
     var result;
@@ -642,6 +662,11 @@ function process_action(phaser_scene, action) {
     else if (action.type === 'set_variable') {
         phaser_scene.game_state.variables[action.variable] = action.value;
     }
+    else if (action.type === 'increment_variable') {
+        let old_value = phaser_scene.game_state.variables[action.variable];
+        let increment = 'increment' in action ? action.increment : 1;
+        phaser_scene.game_state.variables[action.variable] = old_value + increment;
+    }
     else if (action.type === 'blocking_text') {
         show_blocking_text(phaser_scene, action.text, action.next, action.audio);
     }
@@ -674,6 +699,9 @@ function process_action(phaser_scene, action) {
     }
     else if (action.type === 'grouped_actions') {
         process_actions(phaser_scene, action.next);
+    }
+    else if (action.type === 'run_procedure') {
+        process_actions(phaser_scene, phaser_scene.procedures[action.procedure]);
     }
     else if (action.type === 'redirect') {
         window.location.replace(action.url);
