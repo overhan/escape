@@ -8,5 +8,6 @@ utc_offset = 2
 zone = ActiveSupport::TimeZone[utc_offset].name
 text.gsub!('{date_time}', DateTime.now.in_time_zone(zone).to_s)
 text.gsub!('{code}', @code.upcase)
+text.gsub!('{images.escape_logo_black_small}', image_tag("logo_black.png", width: 200))
 %>
 <%= raw text %>
