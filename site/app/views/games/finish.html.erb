@@ -9,7 +9,7 @@
   <p>
     Mit diesem Code erhältst du beim nächsten Spiel <%= Setting.discount_percent %>% Rabatt.
   </p>
-  <h2 class="tm-content-title">Bitte bewerten Sie das Spiel</h2>
+  <h2 class="tm-content-title">Bitte bewerte das Spiel</h2>
   <p class="mb-4" id="rate-stars">
     <%
       gf = @access_code.game_feedbacks.where(session_id: session[:session_id]).first
@@ -22,7 +22,7 @@
     </a>
     <% end %>
   </p>
-  <h2 class="tm-content-title">Ihre Statistiken</h2>
+  <h2 class="tm-content-title">Deine Statistiken</h2>
   <%
     total_time = 0 
     @stat_groups.each_with_index do |group, index|
