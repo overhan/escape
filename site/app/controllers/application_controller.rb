@@ -3,7 +3,7 @@ class ApplicationController < ActionController::Base
 
   def entered_code?
     redirect_to '/code' and return if session[:access_code].nil?
-    access_code = AccessCode.where(token: session[:access_code].downcase).first
+    access_code = AccessCode.where('lower(token) = ?', session[:access_code].downcase).first
     if access_code.nil? || access_code.expired_at.present?
       session[:access_code] = nil
       redirect_to '/code' and return
@@ -14,7 +14,7 @@ class ApplicationController < ActionController::Base
 
   def entered_code_json?
     render json: { error: 'Not Authorized' }, status: 401 and return if session[:access_code].nil?
-    access_code = AccessCode.where(token: session[:access_code].downcase).first
+    access_code = AccessCode.where('lower(token) = ?', session[:access_code].downcase).first
     if access_code.nil? || access_code.expired_at.present?
       session[:access_code] = nil
       render json: { error: 'Not Authorized' }, status: 401 and return if session[:access_code].nil?
