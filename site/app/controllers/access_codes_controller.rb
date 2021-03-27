@@ -19,7 +19,7 @@ class AccessCodesController < ApplicationController
   end
 
   def enter
-    access_code = AccessCode.where(token: params[:access_code].downcase.strip).first
+    access_code = AccessCode.where('lower(token) = ?', params[:access_code].downcase.strip).first
     if access_code.nil?
       flash[:error] = "Entschuldigung, Ihr Code wurde leider nicht gefunden"
       redirect_to '/code'
