@@ -89,7 +89,7 @@
   <%= form_with(url: "/send_feedback", method: "post", html: { id: 'feedback-form' }) do %>
     <div class="form-group">
       <textarea name="feedback_text" class="form-control" placeholder="Feedback" required="required"></textarea>
-      <input type="email" name="feedback_email" class="form-control mt-3" value="" placeholder="E-Mail (nicht erforderlich)" />
+      <!--<input type="email" name="feedback_email" class="form-control mt-3" value="" placeholder="E-Mail (nicht erforderlich)" />-->
       <input type="submit" class="btn btn-primary mt-4" value="SENDEN">
     </div>
   <% end %>
