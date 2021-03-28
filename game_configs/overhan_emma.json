@@ -283,7 +283,7 @@
                             "next": [
                                 {
                                     "type": "blocking_text",
-                                    "text": "Guten Morgen, Emma! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als erstes erreicht, kann damit auch in die Freiheit fahren ...",
+                                    "text": "Guten Morgen, Emma! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als Erstes erreicht, kann damit auch in die Freiheit fahren ...",
                                     "audio": "emma_start",
                                     "next": []
                                 }

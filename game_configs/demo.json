@@ -10,7 +10,7 @@
             "stage": "demo_paper_solved",
             "hints": [
                 "Das Rätsel besteht aus zwei Wörtern, die sich aus den drei Bildern ergeben.",
-                "Die Wurst + der Becher ergeben das erste Wort, der Wein das Zweite. Du musst nur die Buchstaben richtig einsetzen.",
+                "Die Wurst + der Becher ergeben das erste Wort, der Wein das zweite. Du musst nur die Buchstaben richtig einsetzen.",
                 "Bei „Wurst“ wird das „WU“ durch ein „VE“ ersetzt. Bei Becher wird das „B“ weggenommen und das „H“ durch ein „KT“ ersetzt. Es ergibt sich das Wort „Versteckter“.<br>Vor Wein werden die Buchstaben „HIN“ gesetzt und das „N“ wird durch ein „S“ ersetzt. Es ergibt sich das Wort „Hinweis“.<br>Der Code lautet also „Versteckter Hinweis“."
             ]
         },
@@ -23,7 +23,7 @@
             "hints": [
                 "Du startest oben rechts im Raum „MSF“.",
                 "Wenn du im Foyer angekommen bist, ist die rechte Hälfte bereits komplett verschlossen.",
-                "Der letzten Raum, den du betrittst, ist der Raum „Schaltkästen“. Der Code lautet also 6789."
+                "Der letzte Raum, den du betrittst, ist der Raum „Schaltkästen“. Der Code lautet also 6789."
             ]
         }
     },
@@ -222,7 +222,7 @@
                             },
                             {
                                 "type": "show_text",
-                                "text": "Und nun wirf einen Blick auf den Lageplan."
+                                "text": "Super! Und nun wirf einen Blick auf den Lageplan."
                             }
                         ]
                     }
@@ -325,7 +325,7 @@
             "load_actions": [
                 {
                     "type": "blocking_text",
-                    "text": "Gut gemacht! Bist du nun bereit für eine weitere Herausforderung in Overhan City?",
+                    "text": "Gut gemacht! Bist du nun bereit für eine weitere Herausforderung in Overhan-City?",
                     "next": [
                         {
                             "type": "redirect",
