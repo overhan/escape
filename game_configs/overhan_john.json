@@ -27,7 +27,7 @@
             "hints": [
                 "Die Lösung besteht aus drei Ziffern.",
                 "16 im Quadrat heißt 16 X 16. Das andere Zeichen meint die Quadratwurzel von 25.",
-                "16 X 16 = 256. Die Quadratwurzel von 25 = 5. Die Lösung ist also 256 - 5 = 251"
+                "16 X 16 = 256. Die Quadratwurzel von 25 = 5. Die Lösung ist also 256 - 5 = 251."
             ],
             "statistics": {
                 "group": "cell",
@@ -56,7 +56,7 @@
             "stage": "map_solved",
             "hints": [
                 "Tja, wozu hast du wohl die Zahlen aus der Box herausgefunden? Allerdings wird hier am Ende ein Wort gesucht.",
-                "Die Zahlen lassen sich in der Legende in Himmelsrichtungen übersetzen, die du für den Lageplan brauchst.",
+                "Die Zahlen lassen sich in der gelben Legende in Himmelsrichtungen übersetzen, die du für den Lageplan brauchst.",
                 "Die Zahlen ergeben die Richtungen: 5=N, 9=W, 1=W, 3=W, 6=S, 2=E. Folgst du diesen Richtungsanweisungen auf dem Lageplan, ausgehend von dem angegebenen Standpunkt, landest du im Innenhof. Das Lösungswort lautet also „Innenhof“."
             ],
             "statistics": {
@@ -85,7 +85,7 @@
             "hints": [
                 "Jedes Zeichen steht für eine Zahl.",
                 "Welche Zahlen müssen eingesetzt werden, damit die Gleichung stimmt?",
-                "Das Quadrat steht für 1, der Kreis für 2, das Herz für 3 und der Stern für 4. Aus den fehlenden Symbolden ergibt sich der Code 414. Merk dir die Lösung für die Legende."
+                "Das Quadrat steht für 1, der Kreis für 2, das Herz für 3 und der Stern für 4. Aus den fehlenden Symbolen ergibt sich der Code 414. Merk dir die Lösung für die Legende."
             ],
             "statistics": {
                 "group": "death_room",
@@ -98,7 +98,7 @@
             "hints": [
                 "In diesem Bilderrätsel versteckt sich ein Wort.",
                 "Um das Wort herauszufinden, musst du den Anweisungen für „Schnabel“ folgen.",
-                "Kürzt man das „Schn“ von Schnabel bleibt noch „abel“.  Ersetzt man das „L“ durch ein „R“ ergibt sich das Lösungswort „aber“. Merk dir dieses zweite Lösungswort für später."
+                "Kürzt man das „Schn“ von Schnabel, bleibt noch „abel“.  Ersetzt man das „L“ durch ein „R“, ergibt sich das Lösungswort „aber“. Merk dir dieses zweite Lösungswort für später."
             ],
             "statistics": {
                 "group": "death_room",
@@ -111,7 +111,7 @@
             "hints": [
                 "Hier ist logisches Denken gefragt. Kannst du die Zahlenreihen logisch ergänzen?",
                 "Die ersten beiden Reihen werden dir nicht so schwer gefallen sein. Die letzte Reihe steht nicht ohne Grund in Buchstaben ausgeschrieben da. Fällt dir was auf?",
-                "Die erste Reihe wird aufsteigend gezählt. Es fehlt die 6.<br><br>Die zweite Reihe löst sich durch abwechselnd +3 und -2. Es fehlt die 8.<br><br>Die letzte Reihe ist alphabethisch geordnet: acht, drei, eins, fünf, neun und als nächstes kommt die sechs. Die Lösung ist also 686."
+                "Die erste Reihe wird aufsteigend gezählt. Es fehlt die 6.<br><br>Die zweite Reihe löst sich durch abwechselnd +3 und -2. Es fehlt die 8.<br><br>Die letzte Reihe ist alphabetisch geordnet: acht, drei, eins, fünf, neun und als nächstes kommt die Sechs.<br><br>Die Gesamtlösung ist also 686."
             ],
             "statistics": {
                 "group": "death_room",
@@ -136,8 +136,8 @@
             "stage": "john_solved_death_room",
             "hints": [
                 "Der Code besteht aus drei Wörtern. Hast du schon alle Rätsel geknackt und auch die Legende genutzt?",
-                "Für den Türcode musst du die Lösungen aus Rätsel 1, 2 und 3 aneinander hängen und die Lösungen von Rätsel 1 und 3 noch in der Legende übersetzen.",
-                "Lösung 1 war 414. Die 4 steht laut Legende für „N“ und die 1 für „U“. Daraus ergibt sich das Wort „nun“. Wort zwei hast du aus dem Schnabel generiert, das war „aber“. Und aus den Zahlen 5296 aus Rätsel 3 wird nach der Legende das Wort „raus“. Der Türcode lautet also: „Nun aber raus“"
+                "Für den Türcode musst du die Lösungen aus Rätsel 1, 2 und 3 aneinanderhängen und die Lösungen von Rätsel 1 und 3 noch in der Legende übersetzen.",
+                "Lösung 1 war 414. Die 4 steht laut Legende für „N“ und die 1 für „U“. Daraus ergibt sich das Wort „nun“. Wort zwei hast du aus dem Schnabel generiert, das war „aber“. Und aus den Zahlen 5296 aus Rätsel 3 wird nach der Legende das Wort „raus“. Der Türcode lautet also: „Nun aber raus“."
             ],
             "statistics": {
                 "group": "death_room",
@@ -254,7 +254,7 @@
                             "next": [
                                 {
                                     "type": "blocking_text",
-                                    "text": "Guten Morgen, John! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als erstes erreicht, kann damit auch zurück in die Freiheit fahren ...",
+                                    "text": "Guten Morgen, John! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als Erstes erreicht, kann damit auch zurück in die Freiheit fahren ...",
                                     "audio": "john_start",
                                     "next": []
                                 }
@@ -1256,7 +1256,7 @@
                         },
                         {
                             "type": "show_text",
-                            "text": "Hallo John! Willkommen in deinem Zimmer! Nimm dir was zu Essen und was zu Trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Siehst du die Fotos von deinen Lieben? Und deine berufliche Auszeichnung? Ist all das nicht Grund genug als erstes beim Fahrstuhl anzukommen? Aber so leicht lässt die Tür sich nicht öffnen ...",
+                            "text": "Hallo John! Willkommen in deinem Zimmer! Nimm dir was zu essen und was zu trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Siehst du die Fotos von deinen Lieben? Und deine berufliche Auszeichnung? Ist all das nicht Grund genug als Erstes beim Fahrstuhl anzukommen? Aber so leicht lässt die Tür sich nicht öffnen ...",
                             "audio": "john_private"
                         }
                     ],
