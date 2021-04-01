@@ -1,4 +1,4 @@
-# Escape Room Game
+# Escape-Room Game
 
 ## Setup
 - `cp .env.example .env`
