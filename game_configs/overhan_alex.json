@@ -5,7 +5,7 @@
             "code": "14",
             "stage": "floor_cells",
             "hints": [
-                "Zähle die Dreiecke.",
+                "Zähle die Dreiecke!",
                 "Zähle ALLE Dreiecke! Die Dreiecke in den Dreiecken und die Dreiecke um die Dreiecke und die Dreiecke um die Dreiecke herum.",
                 "Ok, zählen gehört wohl nicht zu deinen Stärken. Auch das Dreieck aus der Frage gehört dazu. Zusammen sind es 14."
             ],
