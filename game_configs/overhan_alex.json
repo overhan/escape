@@ -5,7 +5,7 @@
             "code": "14",
             "stage": "floor_cells",
             "hints": [
-                "Zähle die Dreiecke.",
+                "Zähle die Dreiecke!",
                 "Zähle ALLE Dreiecke! Die Dreiecke in den Dreiecken und die Dreiecke um die Dreiecke und die Dreiecke um die Dreiecke herum.",
                 "Ok, zählen gehört wohl nicht zu deinen Stärken. Auch das Dreieck aus der Frage gehört dazu. Zusammen sind es 14."
             ],
@@ -82,7 +82,7 @@
             "code": "423546",
             "stage": "alex_solved_private_room",
             "hints": [
-                "Hast du die Tonspur auf der Gitarre schon entdeckt? Auch die Saiten lassen sich anspielen ...",
+                "Hast du den Sticker auf der Gitarre schon entdeckt? Klick mal darauf! Auch die Saiten lassen sich anspielen ...",
                 "Ein Klick auf die einzelnen Saiten erzeugt Töne, die auch in der Melodie der Tonspur zu hören sind. Hör genau hin und ordne die Saiten der Melodie nach.",
                 "Um die richtige Melodie zu erzeugen, müssen die Saiten in dieser Reihenfolge gespielt werden: 423546. Das ist die Lösung."
             ],
@@ -176,7 +176,10 @@
                         },
                         {
                             "type": "play_audio",
-                            "audio": "gong"
+                            "audio": "gong",
+                            "audio_config": {
+                                "volume": 0.5
+                            }
                         },
                         {
                             "type": "delayed_actions",
@@ -773,7 +776,7 @@
                         },
                         {
                             "type": "show_text",
-                            "text": "Hallo Alex! Willkommen in deinem Zimmer! Nimm dir was zu Essen und was zu Trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Sind das nicht schöne Erinnerungen an dein Leben? Dein Studium? Du hattest so viele Pläne ... Und dann die Musik! Deine Leidenschaft. Was ist ein Leben ohne Musik? Ein guter Grund, um als erstes beim Fahrstuhl anzukommen. Aber so leicht lässt die Tür sich nicht öffnen ...",
+                            "text": "Hallo Alex! Willkommen in deinem Zimmer! Nimm dir was zu essen und was zu trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Sind das nicht schöne Erinnerungen an dein Leben? Dein Studium? Du hattest so viele Pläne ... Und dann die Musik! Deine Leidenschaft. Was ist ein Leben ohne Musik? Ein guter Grund, um als Erstes beim Fahrstuhl anzukommen. Aber so leicht lässt die Tür sich nicht öffnen ...",
                             "audio": "alex_private"
                         }
                     ],
@@ -1085,7 +1088,7 @@
             "load_actions": [
                 {
                     "type": "show_text",
-                    "text": "Das ging überraschend schnell! Da konntest du dich aber früh losreißen von deiner musikalischen Leidenschaft. Die anderen beiden sind nicht so schnell. Jetzt bist du also vorne! Nutze deinen Vorsprung weise!"
+                    "text": "Das ging überraschend schnell! Da konntest du dich aber früh losreißen von deinem Musikzimmer. Die anderen beiden sind nicht so schnell. Jetzt bist du also vorne! Nutze deinen Vorsprung weise!"
                 }
             ],
             "scenes": []
