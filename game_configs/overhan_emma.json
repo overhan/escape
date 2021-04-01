@@ -6,7 +6,7 @@
             "stage": "floor_cells",
             "hints": [
                 "Die Frage bezieht sich nur auf das Kreidebild. Gesucht werden drei Ziffern.",
-                "Was ist das für ein Fabelwesen? Und wie viele?",
+                "Was ist das für ein Fabelwesen? Und wie viele davon siehst du?",
                 "Man sieht genau einen Elf. Versuchs mal mit 111."
             ],
             "statistics": {
@@ -23,7 +23,7 @@
             "stage": "emma_opened_cell_box",
             "hints": [
                 "Es ist eine mathematische Formel. Der Wert für \"a\" ist die Lösung. Das Dreieck hat einen rechten Winkel ... Erinnerst du dich an den Satz des Pythagoras?",
-                "Der Satz des Pythagoras lautet a²+b²=c². Nun musst du die Zahlen nur noch korrekt einsetzen.",
+                "Der Satz des Pythagoras lautet: a²+b²=c². Nun musst du die Zahlen nur noch korrekt einsetzen.",
                 "a² + b² = c²<br>a² + 4² = 5²<br>a² + 16 = 25<br>a² = 25 - 16<br>a² = 9<br>a = 3"
             ],
             "statistics": {
@@ -119,9 +119,9 @@
             "code": "9013",
             "stage": "emma_solved_death_valves",
             "hints": [
-                "In der ersten Zeile werden bereits vier Räder ausgeschlossen. Daraus ergibt sich in der dritten Zeile, dass dunkelgrün und hellblau korrekt sind und laut vierter Zeile entweder rot oder schwarz.",
-                "Wenn in der vierten Zeile schwarz richtig wäre, dann wüsstest du bereits drei Räder, nämlich dunkelgrün, hellblau und schwarz. Aber dann könnten in der letzten Zeile nicht zwei Räder richtig sein. Also muss rot richtig sein und entweder gelb oder dunkelblau, da hellgrün laut der ersten Zeile nicht korrekt ist.",
-                "Laut der vierten Zeile steht rot an der richtigen Stelle. In der fünften Zeile ist rot somit an der falschen Stelle und an der richtigen Stelle muss dunkelblau sein. Da hellblau in der dritten Zeile an der falschen Stelle steht, muss das Rad als letztes gedreht werden und somit kommt hellgrün an dritter Stelle. Du musst die Räder also in folgender Reihenfolge drehen: rot, dunkelblau, dunkelgrün und hellblau. Übersetzt du die Farben in der Legende, ergibt das folgenden Code: 9013."
+                "In der ersten Zeile werden bereits vier Räder ausgeschlossen. Daraus ergibt sich in der dritten Zeile, dass Dunkelgrün und Hellblau korrekt sind und laut vierter Zeile entweder Rot oder Schwarz.",
+                "Wenn in der vierten Zeile Schwarz richtig wäre, dann wüsstest du bereits drei Räder, nämlich Dunkelgrün, Hellblau und Schwarz. Aber dann könnten in der letzten Zeile nicht zwei Räder richtig sein. Also muss Rot richtig sein und entweder Gelb oder Dunkelblau, da Hellgrün laut der ersten Zeile nicht korrekt ist.",
+                "Laut der vierten Zeile steht Rot an der richtigen Stelle. In der fünften Zeile ist Rot somit an der falschen Stelle und an der richtigen Stelle muss Dunkelblau sein. Da Hellblau in der dritten Zeile an der falschen Stelle steht, muss das Rad als letztes gedreht werden und somit kommt Hellgrün an dritter Stelle. Du musst die Räder also in folgender Reihenfolge drehen: Rot, Dunkelblau, Dunkelgrün und Hellblau. Übersetzt du die Farben in der Legende, ergibt das folgenden Code: 9013."
             ],
             "statistics": {
                 "group": "death_room",
@@ -151,7 +151,7 @@
             "hints": [
                 "Die Kartenfarbe und das Alphabet stehen miteinander in Verbindung.",
                 "Du musst auf beiden Seiten jeweils das richtige Herz und das richtige Karo abzählen, beginnend mit Ass=A, 2=B, 3=C usw.",
-                "Wenn man alles richtig übersetzt lautet das Codewort OVERHAN CITY<br>(2=O 9=V 5=E 5=R 8=H A=A A=N, 3=C 9=I 7=T D=Y)"
+                "Wenn man alles richtig übersetzt, lautet das Codewort OVERHAN CITY<br>(2=O 9=V 5=E 5=R 8=H A=A A=N, 3=C 9=I 7=T D=Y)."
             ],
             "statistics": {
                 "group": "cards_room",
@@ -1249,7 +1249,7 @@
                         },
                         {
                             "type": "show_text",
-                            "text": "Hallo Emma! Willkommen in deinem Zimmer! Nimm dir was zu Essen und was zu Trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Vermisst du deinen Hund? Und was ist eigentlich mit deinem Lover? Da ist man gerade frisch verliebt und wird gleich auf unbestimmte Zeit voneinander getrennt. Es gibt so viele Gründe, um als erstes beim Fahrstuhl anzukommen. Aber so leicht lässt sich die Tür nicht öffnen ...",
+                            "text": "Hallo Emma! Willkommen in deinem Zimmer! Nimm dir was zu essen und was zu trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Vermisst du deinen Hund? Und was ist eigentlich mit deinem Lover? Da ist man gerade frisch verliebt und wird gleich auf unbestimmte Zeit voneinander getrennt. Es gibt so viele Gründe, um als Erstes beim Fahrstuhl anzukommen. Aber so leicht lässt sich die Tür nicht öffnen ...",
                             "audio": "emma_private"
                         }
                     ],
