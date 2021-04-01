@@ -1353,11 +1353,26 @@
                             "text": "Probier ruhig einen Chip. Oder besser gleich 5!"
                         }
                     ],
+                    "objects": [
+                        {
+                            "id": "emma_private_table2_dog",
+                            "x": 0.4968,
+                            "y": 0.4577,
+                            "width": 0.0747,
+                            "height": 0.2447
+                        }
+                    ],
                     "interactive": {
                         "left": [
                             {
                                 "type": "go_to_scene",
                                 "scene": "emma_private_room"
+                            }
+                        ],
+                        "emma_private_table2_dog": [
+                            {
+                                "type": "show_text",
+                                "text": "Ist der süüüüß!!!"
                             }
                         ]
                     }
