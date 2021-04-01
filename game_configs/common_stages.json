@@ -657,7 +657,7 @@
                                     "value": false
                                 },
                                 "type": "show_text",
-                                "text": "Hey! Hast du gesehen dass die Treppe elektronisch gesichert ist? Deine Schuhe wurden dir ja abgenommen, als du eingesperrt wurdest. Sie sind in einer Kiste verwahrt. Hmmm, eine Kiste? War da nicht irgendwo eine Kiste??? Du musst zurück!"
+                                "text": "Hey! Hast du gesehen, dass die Treppe elektronisch gesichert ist? Deine Schuhe wurden dir ja abgenommen, als du eingesperrt wurdest. Sie sind in einer Kiste verwahrt. Hmmm, eine Kiste? War da nicht irgendwo eine Kiste??? Du musst zurück!"
                             }
                         ],
                         "left": [
@@ -1792,7 +1792,7 @@
                         "elevator_entrance_portrait": [
                             {
                                 "type": "show_text",
-                                "text": "Schnell rein mit dir, bevor ich es mir anders überlege ..."
+                                "text": "Rein mit dir, bevor ich es mir anders überlege ..."
                             }
                         ]
                     }
