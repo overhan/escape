@@ -246,7 +246,10 @@
                         },
                         {
                             "type": "play_audio",
-                            "audio": "gong"
+                            "audio": "gong",
+                            "audio_config": {
+                                "volume": 0.5
+                            }
                         },
                         {
                             "type": "delayed_actions",
@@ -743,7 +746,10 @@
                         },
                         {
                             "type": "play_audio",
-                            "audio": "death_noise_1"
+                            "audio": "death_noise_1",
+                            "audio_config": {
+                                "volume": 0.5
+                            }
                         }
                     ],
                     "objects": [
@@ -859,7 +865,8 @@
                                 "type": "play_audio",
                                 "audio": "death_noise_2",
                                 "audio_config": {
-                                    "loop": true
+                                    "loop": true,
+                                    "volume": 0.5
                                 }
                             },
                             {
@@ -871,7 +878,8 @@
                                 "type": "play_audio",
                                 "audio": "death_noise_3",
                                 "audio_config": {
-                                    "loop": true
+                                    "loop": true,
+                                    "volume": 0.5
                                 }
                             },
                             {
@@ -883,7 +891,8 @@
                                 "type": "play_audio",
                                 "audio": "death_noise_4",
                                 "audio_config": {
-                                    "loop": true
+                                    "loop": true,
+                                    "volume": 0.5
                                 }
                             },
                             {
@@ -895,7 +904,8 @@
                                 "type": "play_audio",
                                 "audio": "death_noise_5",
                                 "audio_config": {
-                                    "loop": true
+                                    "loop": true,
+                                    "volume": 0.5
                                 }
                             }
                         ],

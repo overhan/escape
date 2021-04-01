@@ -176,7 +176,10 @@
                         },
                         {
                             "type": "play_audio",
-                            "audio": "gong"
+                            "audio": "gong",
+                            "audio_config": {
+                                "volume": 0.5
+                            }
                         },
                         {
                             "type": "delayed_actions",
