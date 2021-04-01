@@ -68,7 +68,7 @@ class PaymentsController < ApplicationController
           access_code_id: @access_code.id,
           status: order.status,
           sum: order.amount.value.to_f,
-          fee: order.seller_receivable_breakdown.paypal_fee.value.to_f
+          fee: order.seller_receivable_breakdown&.paypal_fee&.value&.to_f # this is nil for pending transactions
         )
         if @discount.present?
           @discount.update(used_at: Time.now)
