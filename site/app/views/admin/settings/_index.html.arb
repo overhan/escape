@@ -2,7 +2,7 @@ active_admin_form_for :settings, method: :post, url: {action: :update} do |f|
   tabs do
     tab 'General' do
       f.inputs 'Info email', id: 'info_email' do
-        f.input settings_model.field_name('info_email'), settings_model.field_options(settings_model.field_name('info_email'), 'info_email').merge(label: 'Info email')
+        f.input 'info_email', {label: 'Info email', input_html: {value: Setting.info_email}}
       end
       f.inputs 'Hide site', id: 'hide_site' do
         f.input 'hide_site', {label: 'Hide site', as: :select, collection: %w{show hide}, selected: Setting.hide_site, include_blank: false}
@@ -12,10 +12,10 @@ active_admin_form_for :settings, method: :post, url: {action: :update} do |f|
 
     tab 'Price' do
       f.inputs 'Games', id: 'games' do
-        f.input settings_model.field_name('code_price_easy'), settings_model.field_options(settings_model.field_name('code_price_easy'), 'code_price_easy').merge(label: 'Code price Alex')
-        f.input settings_model.field_name('code_price'), settings_model.field_options(settings_model.field_name('code_price'), 'code_price').merge(label: 'Code price John')
-        f.input settings_model.field_name('code_price_difficult'), settings_model.field_options(settings_model.field_name('code_price_difficult'), 'code_price_difficult').merge(label: 'Code price Emma')
-        f.input settings_model.field_name('discount_percent'), settings_model.field_options(settings_model.field_name('discount_percent'), 'discount_percent').merge(label: 'Discount percent')
+        f.input 'code_price_easy', {label: 'Code prive Alex', input_html: {value: Setting.code_price_easy}}
+        f.input 'code_price', {label: 'Code prive John', input_html: {value: Setting.code_price}}
+        f.input 'code_price_difficult', {label: 'Code prive Emma', input_html: {value: Setting.code_price_difficult}}
+        f.input 'discount_percent', {label: 'Discount Percent', input_html: {value: Setting.discount_percent}}
       end
       f.submit
     end

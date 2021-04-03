@@ -12,13 +12,13 @@
     <p><%= @email %></p>
     <% end %>
     
-    <% if @code.game_feedback.present? %>
-    <h3>Stars:</h3>
-    <p><%= @code.game_feedback.mark %></p>
+    <% if @code.game_feedbacks.count > 0 %>
+    <h3>Stars from all players for this code:</h3>
+    <p><%= @code.game_feedbacks.pluck(:mark).join(',') %></p>
     <% end %>
 
     <% if @code.puzzle_feedbacks.where(mark: 1).count > 0 %>
-    <h3>Liked puzzles:</h3>
+    <h3>Liked puzzles for all players:</h3>
     <p>
     <% @code.puzzle_feedbacks.where(mark: 1).each do |pf| %>
       <%= pf.game_event.caption %><br />
@@ -27,7 +27,7 @@
     <% end %>
 
     <% if @code.puzzle_feedbacks.where(mark: -1).count > 0 %>
-    <h3>Disliked puzzles:</h3>
+    <h3>Disliked puzzles for all players:</h3>
     <p>
     <% @code.puzzle_feedbacks.where(mark: -1).each do |pf| %>
       <%= pf.game_event.caption %><br />
