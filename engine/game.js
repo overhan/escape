@@ -55,7 +55,7 @@ function preload() {
     this.game_state.next_alternatives = null;  // Temporary storage for alternative actions
     this.game_state.correct_codes = {};
 
-    //load_general_ui(this);
+    load_general_ui(this);
 }
 
 function load_general_ui(phaser_scene) {
@@ -74,7 +74,7 @@ function create() {
     create_general_ui(this);
     load_initial_stage(this);
 
-    create_object_marking(this);  // MARKING MODE
+    //create_object_marking(this);  // MARKING MODE
 }
 
 function create_object_marking(phaser_scene) {
