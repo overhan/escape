@@ -31,7 +31,7 @@ let config = {
     scene: {
         preload: preload,
         create: create,
-        update: update  // MARKING MODE
+        //update: update  // MARKING MODE
     }
 };
 
@@ -55,7 +55,7 @@ function preload() {
     this.game_state.next_alternatives = null;  // Temporary storage for alternative actions
     this.game_state.correct_codes = {};
 
-    load_general_ui(this);
+    //load_general_ui(this);
 }
 
 function load_general_ui(phaser_scene) {
