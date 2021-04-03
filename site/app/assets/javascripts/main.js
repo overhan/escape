@@ -1,6 +1,9 @@
 const initBg = (autoplay = true) => {
   //const bgImgsNames = ['bg-1.jpg', 'bg-2.jpg', 'bg-3.jpg'];
-  const bgImgsNames = ['bg-1.jpg'];
+  let bgImgsNames = ['bg-1.jpg'];
+  if (window.location.pathname == '/finish_game') { //show another bg on statistics page
+    bgImgsNames = ['bg-1-stat.jpg'];
+  }
   const bgImgs = bgImgsNames.map(img => "images/" + img);
 
   $.backstretch(bgImgs, {duration: 4000, fade: 500});
