@@ -27,3 +27,8 @@ Site dynamically reads them.
 - update or create `.env` file manually if needed
 - go to `/srv/escape`
 - run `./bin/deploy.sh`
+
+## Deploy Sandbox
+- update or create `.env` file manually if needed
+- go to `/srv/escape`
+- run `./bin/deploy.sandbox.sh`
