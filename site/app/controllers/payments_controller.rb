@@ -48,12 +48,12 @@ class PaymentsController < ApplicationController
   def capture_order
     request = OrdersCaptureRequest::new(params[:approved_order_id])
     response = ::PaypalClient::client.execute(request)
-    order = response.result
+    original_order = response.result
 
-    if order.status != 'COMPLETED'
+    if original_order.status != 'COMPLETED'
       Payment.create(
-        paypal_order_id: order.id,
-        status: order.status,
+        paypal_order_id: original_order.id,
+        status: original_order.status,
         sum: 0.0
       )
       session[:payment_token] = nil
@@ -64,9 +64,9 @@ class PaymentsController < ApplicationController
       if session[:payment_token] == order.custom_id
         @access_code = AccessCode.create(token: random_token, game_id: session[:payment_game_id])
         Payment.create(
-          paypal_order_id: order.id,
+          paypal_order_id: original_order.id,
           access_code_id: @access_code.id,
-          status: order.status,
+          status: original_order.status,
           sum: order.amount.value.to_f,
           fee: order.seller_receivable_breakdown&.paypal_fee&.value&.to_f # this is nil for pending transactions
         )
@@ -106,7 +106,7 @@ class PaymentsController < ApplicationController
     sum = order.amount.value
     currency = order.amount.currency_code
     email = response.result.payer.email_address
-    name = response.result.payer.name.given_name
+    name = "#{response.result.payer.name&.given_name} #{response.result.payer.name&.surname}"
     character = @access_code.game_id.gsub('overhan_', '').capitalize
     UserMailer.code_email(email, name, @access_code.token, character, sum, currency).deliver_now
   end
