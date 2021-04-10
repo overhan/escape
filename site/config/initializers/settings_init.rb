@@ -6,7 +6,7 @@ texts = [
   'intro_page'
 ]
 texts.each do |text|
-  if Setting.where(var: "#{text}_text").count.zero?
+  if ActiveRecord::Base.connection.data_source_exists?('settings') && Setting.where(var: "#{text}_text").count.zero?
     Setting.send(
       "#{text}_text=",
       File.read(File.join(Rails.root, 'config', 'initializers', 'texts', "#{text}.html"))
