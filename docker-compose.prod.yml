@@ -13,7 +13,6 @@ services:
     environment:
       - ACME_AGREE=true
 
-
   site:
     container_name: escape_site
     build: ./site
