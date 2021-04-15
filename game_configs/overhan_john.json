@@ -983,18 +983,9 @@
                                     "type": "puzzle_solved",
                                     "puzzle": "john_death_door"
                                 },
-                                "type": "grouped_actions",
-                                "next": [
-                                    {
-                                        "type": "run_procedure",
-                                        "procedure": "death_room_stop_noise"
-                                    },
-                                    {
-                                        "type": "enter_code",
-                                        "puzzle": "SERVICE_TO_PILLARS",
-                                        "code": "SERVICE_TO_PILLARS"
-                                    }
-                                ]
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_TO_PILLARS",
+                                "code": "SERVICE_TO_PILLARS"
                             }
                         ]
                     }
@@ -1211,7 +1202,11 @@
             "load_actions": [
                 {
                     "type": "show_text",
-                    "text": "Die Luft ist schon ganz schön dünn geworden. Da bist du gerade noch mal mit heiler Haut davongekommen. Aber die anderen auch – und sie waren schon wieder einen Tick schneller als du. Es ist auch schon über die Hälfte des Weges geschafft, also leg nochmal einen Zahn zu!"
+                    "text": "Du hast den Mechanismus gestoppt. Die Luft ist schon ganz schön dünn geworden. Da bist du gerade noch mal mit heiler Haut davongekommen. Aber die anderen auch – und sie waren schon wieder einen Tick schneller als du. Es ist auch schon über die Hälfte des Weges geschafft, also leg nochmal einen Zahn zu!"
+                },
+                {
+                    "type": "run_procedure",
+                    "procedure": "death_room_stop_noise"
                 }
             ],
             "scenes": []
