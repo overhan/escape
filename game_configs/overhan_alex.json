@@ -853,16 +853,6 @@
                 {
                     "id": "alex_private_chips",
                     "background": "alex_private_chips.jpeg",
-                    "first_entry_actions": [
-                        {
-                            "type": "show_text",
-                            "text": "Mjam, mjam. Lecker Nervennahrung. Eine kleine Stärkung tut gut!"
-                        },
-                        {
-                            "type": "play_audio",
-                            "audio": "chips"
-                        }
-                    ],
                     "objects": [
                         {
                             "id": "alex_private_chips_plate",
@@ -880,6 +870,10 @@
                             }
                         ],
                         "alex_private_chips_plate": [
+                            {
+                                "type": "show_text",
+                                "text": "Mjam, mjam. Lecker Nervennahrung. Eine kleine Stärkung tut gut!"
+                            },
                             {
                                 "type": "play_audio",
                                 "audio": "chips"
