@@ -100,7 +100,7 @@
             "valid_after_ending": true,
             "hints": [
                 "Hast du schon auf den gelben Knopf gedrückt? Die Tonspur gibt dir weitere Hinweise ...",
-                "Die erwähnten Zahlen stehen miteinander \"in Verbindung\". Verbinde sie doch mal ...",
+                "Die \"Hinweise\", also die Zahlen, sind miteinander \"verbunden\". Verbinde sie doch mal ...",
                 "Verbinde die Zahlen in der angegebenen Reihenfolge: 11, 10, 6, 7, 3 und 2. Damit zeichnest du eine 5. Deine Etage in die Freiheit ist also die 5."
             ],
             "statistics": {
