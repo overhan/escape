@@ -1743,6 +1743,10 @@
                 "background_elevator": [
                     "background_elevator.ogg",
                     "background_elevator.mp3"
+                ],
+                "paper_unfold2": [
+                    "paper_unfold2.ogg",
+                    "paper_unfold2.mp3"
                 ]
             },
             "load_actions": [
@@ -1929,8 +1933,17 @@
                                     "scene": "elevator_open",
                                     "not": true
                                 },
-                                "type": "go_to_scene",
-                                "scene": "elevator_open"
+                                "type": "grouped_actions",
+                                "next": [
+                                    {
+                                        "type": "go_to_scene",
+                                        "scene": "elevator_open"
+                                    },
+                                    {
+                                        "type": "play_audio",
+                                        "audio": "paper_unfold2"
+                                    }
+                                ]
                             }
                         ],
                         "elevator_sticker": [
