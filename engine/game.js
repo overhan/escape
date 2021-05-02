@@ -305,7 +305,7 @@ function add_message_audio(message_box_div, audio_urls) {
     let audio = message_box_div.getElementsByTagName('audio')[0];
     audio.style.display = '';
     for (let i = 0; i < audio_urls.length; i++) {
-        let source= document.createElement('source');
+        let source = document.createElement('source');
         const url = audio_urls[i];
         source.src = url;
         const file_extension = url.split('.').pop();
@@ -442,9 +442,11 @@ function preload_scene_backgrounds(phaser_scene, stage) {
 function preload_audio(phaser_scene, stage) {
     if ('audio' in stage) {
         for (audio_key in stage.audio) {
-            let audio_urls = stage.audio[audio_key].map(file_name => audio_url(file_name))
-            phaser_scene.load.audio(audio_key, audio_urls);
-            phaser_scene.audio_urls[audio_key] = audio_urls;
+            if (!(audio_key in phaser_scene.audio_urls)) {
+                let audio_urls = stage.audio[audio_key].map(file_name => audio_url(file_name))
+                phaser_scene.load.audio(audio_key, audio_urls);
+                phaser_scene.audio_urls[audio_key] = audio_urls;
+            }
         }
     }
 }
@@ -808,14 +810,17 @@ function current_puzzle_unlocked(phaser_scene) {
 function enter_scene(phaser_scene, new_scene_id) {
     phaser_scene.game_state.current_scene = new_scene_id;
     phaser_scene.backgrounds[new_scene_id].setVisible(true);
+
+    const first_entry = !(new_scene_id in phaser_scene.game_state.visited_scenes);
+    if (first_entry) {
+        phaser_scene.game_state.visited_scenes[new_scene_id] = true;
+    }
+
     show_current_interactive_elements(phaser_scene);
 
     const scene = phaser_scene.scenes[new_scene_id];
-    if (!(new_scene_id in phaser_scene.game_state.visited_scenes)) {
-        phaser_scene.game_state.visited_scenes[new_scene_id] = true;
-        if ('first_entry_actions' in scene) {
-            process_actions(phaser_scene, scene.first_entry_actions);
-        }
+    if (first_entry && 'first_entry_actions' in scene) {
+        process_actions(phaser_scene, scene.first_entry_actions);
     }
     if ('entry_actions' in scene) {
         process_actions(phaser_scene, scene.entry_actions);
