@@ -148,6 +148,26 @@
                 }
             }
         },
+        "SERVICE_TO_PILLARS": {
+            "code": "SERVICE_TO_PILLARS",
+            "stage": "pillars_room"
+        },
+        "pillars": {
+            "code": "5647",
+            "stage": "pillars_solved",
+            "hints": [
+                "Erkennst du die Zahlen auf den Säulen? Von links nach rechts ergibt sich eine lange Zahlenreihe. Über einer der Säulen sind weitere Hinweise versteckt.",
+                "Von den Zahlen scheinen nicht alle wichtig zu sein. Die roten Kreuze über einer der Säulen zeigen, welche du streichen kannst.",
+                "Die Zahlenreihe lautet: 8510812612810410712. Streichen lassen sich: 1, 0, 8 und 2. Es bleiben nur vier Zahlen übrig: 5647. Das ist die Lösung!"
+            ],
+            "statistics": {
+                "group": "pillars",
+                "caption": "Säulen",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/pillars.jpeg"
+                }
+            }
+        },
         "john_private_room": {
             "code": "PKBNH",
             "stage": "john_solved_private_room",
@@ -1207,6 +1227,108 @@
                 {
                     "type": "run_procedure",
                     "procedure": "death_room_stop_noise"
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": "pillars_room",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "pillars"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "pillars",
+                    "background": "pillars.jpeg",
+                    "objects": [
+                        {
+                            "id": "pillars_pillar",
+                            "x": 0.7488,
+                            "y": 0.1923,
+                            "width": 0.2060,
+                            "height": 0.1160
+                        },
+                        {
+                            "id": "pillars_to_door",
+                            "x": 0.4607,
+                            "y": 0.3331,
+                            "width": 0.0462,
+                            "height": 0.0535
+                        }
+                    ],
+                    "interactive": {
+                        "pillars_pillar": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "pillar"
+                            }
+                        ],
+                        "pillars_to_door": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "pillars_door"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "pillar",
+                    "background": "pillar.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "pillars"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "pillars_door",
+                    "background": "pillars_door.jpeg",
+                    "puzzle": "pillars",
+                    "objects": [
+                        {
+                            "id": "pillars_door_door",
+                            "x": 0.5919,
+                            "y": 0.4841,
+                            "width": 0.2293,
+                            "height": 0.7508
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "pillars"
+                            }
+                        ],
+                        "pillars_door_door": [
+                            {
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "pillars_solved",
+            "load_actions": [
+                {
+                    "type": "blocking_text",
+                    "text": "Respekt! Das war gar nicht so einfach. Jetzt schnell weiter, wenn du die anderen noch überholen willst ...",
+                    "next": [
+                        {
+                            "type": "enter_code",
+                            "puzzle": "SERVICE_TO_PRIVATE_DOORS",
+                            "code": "SERVICE_TO_PRIVATE_DOORS"
+                        }
+                    ]
                 }
             ],
             "scenes": []
