@@ -688,8 +688,8 @@
                         "alex_death_room_window": [
                             {
                                 "type": "enter_code",
-                                "puzzle": "SERVICE_TO_PILLARS",
-                                "code": "SERVICE_TO_PILLARS"
+                                "puzzle": "SERVICE_TO_PRIVATE_DOORS",
+                                "code": "SERVICE_TO_PRIVATE_DOORS"
                             }
                         ],
                         "alex_death_room_valves": [
