@@ -1,3 +1,4 @@
+<% content_for :title, " | Spielen" %>
 <section class="tm-content" id="choose-game-section">
   <%= raw render_text_template(Setting.activate_code_text) %>
   <%= form_with(url: "/enter_code", method: "post", html: { id: 'new-code-mainform' }) do %>
@@ -64,6 +65,7 @@
       $(e.currentTarget).addClass('active');
       window.selectedGame = $(e.currentTarget).attr('data-char');
       setBgOverlay();
+      $('html, body').animate({scrollTop:$(document).height()}, '300');
     });
 
     $('#pay-button').click(function(e) {

@@ -30,6 +30,9 @@ active_admin_form_for :settings, method: :post, url: {action: :update} do |f|
       f.inputs 'About Page', id: 'about_page' do
         f.input 'about_page_text', {label: 'About page text', as: :text, input_html: {value: Setting.about_page_text}}
       end
+      f.inputs 'Press Page', id: 'press_page' do
+        f.input 'press_page_text', {label: 'Press page text', as: :text, input_html: {value: Setting.press_page_text}}
+      end
       f.inputs 'AGB Page', id: 'agb_page' do
         f.input 'agb_page_text', {label: 'AGB page text', as: :text, input_html: {value: Setting.agb_page_text}}
       end

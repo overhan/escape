@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   root 'home#home'
   get '/about', to: 'home#about'
   get '/story', to: 'home#story'
+  get '/presse', to: 'home#press'
   get '/agb', to: 'home#agb'
   get '/data_protection', to: redirect('/datenschutzerklarung')
   get '/imprint', to: redirect('/impressum')

@@ -3,7 +3,7 @@ texts = [
   'data_protection_page', 'imprint_page', 'code_email',
   'activate_code', 'buy_code', 'discount', 'code_bottom',
   'alex_code_description', 'john_code_description', 'emma_code_description',
-  'intro_page'
+  'intro_page', 'press_page'
 ]
 texts.each do |text|
   if ActiveRecord::Base.connection.data_source_exists?('settings') && Setting.where(var: "#{text}_text").count.zero?
