@@ -8,6 +8,9 @@ class HomeController < ApplicationController
   def story
   end
 
+  def press
+  end
+
   def agb
   end
 
