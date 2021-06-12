@@ -26,7 +26,7 @@ class GamesController < ApplicationController
 
   def send_feedback
     if params[:feedback_text].present?
-      FeedbackMailer.feedback_email(@access_code, params[:feedback_text], params[:feedback_email]).deliver_now
+      FeedbackMailer.feedback_email(@access_code, params[:feedback_text], params[:feedback_email], params[:feedback_source]).deliver_now
       flash[:notice] = 'Vielen Dank für dein Feedback'
     end
     redirect_to '/finish_game'

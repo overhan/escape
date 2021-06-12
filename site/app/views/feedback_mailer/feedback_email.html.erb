@@ -4,12 +4,17 @@
     <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
   </head>
   <body>
-    <h3>Feedback:</h3>
+    <h3>Feedback for <%= @code.game_id%>:</h3>
     <p><pre><%= @text %></pre></p>
 
     <% if @email.present? %>
     <h3>User email:</h3>
     <p><%= @email %></p>
+    <% end %>
+
+    <% if @source.present? %>
+    <h3>Where did you hear about us from:</h3>
+    <p><%= @source %></p>
     <% end %>
     
     <% if @code.game_feedbacks.count > 0 %>
