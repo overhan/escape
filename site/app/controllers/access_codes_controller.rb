@@ -5,6 +5,7 @@ class AccessCodesController < ApplicationController
       @discount = Discount.find(session[:discount_id])
       @discount = nil if @discount.used_at.present?
     end
+    render layout: "wix"
   end
 
   def enter_discount
