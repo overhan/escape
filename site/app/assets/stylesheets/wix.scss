@@ -1,0 +1,143 @@
+@import "font-awesome-sprockets";
+@import "font-awesome";
+@import "bootstrap";
+@import "cookies_eu";
+@import "code_page";
+
+html, body {
+  background-color: rgb(33, 33, 33);
+  color: #fff;
+}
+
+header {
+  text-align: center;
+  #logo img{
+    margin-top: 20px;
+    width: 211px;
+  }
+
+  #navbar-nav {
+    justify-content: center;
+    font-family: raleway, sans-serif;
+    .nav-item {
+      border-right: 1px solid white;
+      padding-right: 10px;
+      padding-left: 10px;
+      &:last-child {
+        border-right: none;
+      }
+      &.active {
+        a {
+          color: rgb(255, 212, 90);
+        }
+      }
+    }
+    a {
+      color: white;
+      font-size: 14px;
+      &:hover {
+        color: rgb(255, 212, 90);
+      }
+    }
+  }
+}
+
+.tm-container {
+  font-family: avenir-lt-w01_35-light1475496, sans-serif;
+  font-size: 20px;
+  
+  .tm-content-title {
+    font-size: 50px;
+    font-family: "playfair display", serif;
+    margin-top: 30px;
+    margin-bottom: 30px;
+  }
+
+  .link {
+    color: rgb(255, 212, 90);
+  }
+
+  input[type=submit] {
+    background-color: rgb(255, 212, 90);
+    color: black;
+    border-radius: 0px;
+    width: 304px;
+    outline: none;
+    font-family: arial;
+    border: none;
+    font-weight: 400;
+  }
+
+  input[type=text] {
+    border: 1px solid rgb(255, 212, 90);
+    background-color: rgb(33, 33, 33);
+    color: white;
+    border-radius: 0px;
+    width: 304px;
+    outline: none;
+    font-family: arial;
+    font-weight: 400;
+    text-align: center;
+  }
+}
+
+footer {
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 1px solid rgb(255, 212, 90);
+
+  a {
+    color: rgb(255, 212, 90);
+  }
+  .copyright {
+    float: right;
+    color: rgb(255, 212, 90);
+  }
+}
+
+#choose-game-section {
+  .characters {
+    display: flex;
+    .character {
+      flex-grow: 1;
+      background: none;
+      width: 33%;
+      &:hover {
+        img {
+          opacity: 1;
+        }
+      }
+      &.active {
+        img {
+          opacity: 1;
+          border: 1px solid rgb(255, 212, 90);
+        }
+      }
+      img {
+        opacity: 0.5;
+        width: 100%;
+        border: 1px solid black;
+      }
+      p {
+        padding: 5px;
+      }
+      .character-name {
+        padding: 5px;
+        padding-left: 20px;
+        position: absolute;
+        font-weight: bold;
+      }
+    }
+  }
+
+  #paypal-button-container {
+    display: none;
+    background-color: white;
+    border-radius: 5px;
+    padding: 20px;
+  }
+}
+
+.cookies-eu-content-holder {
+  color: black;
+}
