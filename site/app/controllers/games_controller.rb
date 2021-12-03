@@ -22,6 +22,7 @@ class GamesController < ApplicationController
       @access_code.update(generated_discount_id: @discount.id)
     end
     @stat_groups = @access_code.game_events.where(event_name: 'close_group')
+    render layout: "wix"
   end
 
   def send_feedback

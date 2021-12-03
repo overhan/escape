@@ -1,4 +1,6 @@
 class HomeController < ApplicationController
+  layout 'wix'
+
   def home
   end
 

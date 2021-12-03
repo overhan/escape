@@ -3,6 +3,7 @@
 @import "bootstrap";
 @import "cookies_eu";
 @import "code_page";
+@import "stats";
 
 html, body {
   background-color: rgb(33, 33, 33);
@@ -79,6 +80,16 @@ header {
     font-weight: 400;
     text-align: center;
   }
+
+  textarea {
+    border: 1px solid rgb(255, 212, 90);
+    background-color: rgb(33, 33, 33);
+    color: white;
+    border-radius: 0px;
+    outline: none;
+    font-family: arial;
+    font-weight: 400;
+  }
 }
 
 footer {
@@ -140,4 +151,11 @@ footer {
 
 .cookies-eu-content-holder {
   color: black;
+}
+
+#feedback-form {
+  input[type=text] {
+    width: 100%;
+    text-align: left;
+  }
 }
