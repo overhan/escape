@@ -37,3 +37,23 @@ www.overhan-escape.de:443 {
     protocols tls1.3 tls1.3
   }
 }
+
+game.overhan-escape.de:443 {
+  proxy /api site:3000 {
+    transparent
+  }
+  proxy /assets site:3000 {
+    transparent
+  }
+  proxy /game engine:80 {
+    transparent
+  }
+  proxy / site:3000 {
+    transparent
+  }
+	log stdout
+	errors stdout
+  tls fr_co1900@yahoo.com {
+    protocols tls1.3 tls1.3
+  }
+}
