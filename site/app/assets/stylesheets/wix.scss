@@ -159,3 +159,14 @@ footer {
     text-align: left;
   }
 }
+
+@media (max-width: 768px) {
+  .difficulty {
+    font-size: 11px;
+  }
+  .legals {
+    a {
+      font-size: 12px;
+    }
+  }
+}
