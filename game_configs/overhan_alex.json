@@ -78,6 +78,26 @@
                 }
             }
         },
+        "SERVICE_TO_SCISSORS": {
+            "code": "SERVICE_TO_SCISSORS",
+            "stage": "scissors_room"
+        },
+        "scissors": {
+            "code": "205",
+            "stage": "private_doors",
+            "hints": [
+                "Hmm ... Schere, Stein, Papier? Erinnert dich das nicht an ein bestimmtes Spiel?",
+                "Genau! \"Schnick - Schnack - Schnuck\"! Spiel das doch mal kurz und schau dir dabei deine Finger genau an ...",
+                "Bei \"Schere\" zeigst du 2 Finger, bei \"Stein\" ist die Hand zur Faust geballt, also 0 Finger und bei \"Papier\" zeigst du die ganze Hand, also 5 Finger. Die Lösung lautet also: 205"
+            ],
+            "statistics": {
+                "group": "scissors",
+                "caption": "Schnick - Schnack - Schnuck",
+                "close_group": {
+                    "thumbnail": "/game/assets/background/scissors_zoom.jpeg"
+                }
+            }
+        },
         "alex_private_room": {
             "code": "423546",
             "stage": "alex_solved_private_room",
@@ -688,14 +708,85 @@
                         "alex_death_room_window": [
                             {
                                 "type": "enter_code",
-                                "puzzle": "SERVICE_TO_PRIVATE_DOORS",
-                                "code": "SERVICE_TO_PRIVATE_DOORS"
+                                "puzzle": "SERVICE_TO_SCISSORS",
+                                "code": "SERVICE_TO_SCISSORS"
                             }
                         ],
                         "alex_death_room_valves": [
                             {
                                 "type": "go_to_scene",
                                 "scene": "alex_death_valves"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "scissors_room",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "scissors"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "scissors",
+                    "background": "scissors.jpeg",
+                    "puzzle": "scissors",
+                    "objects": [
+                        {
+                            "id": "scissors_zoom",
+                            "x": 0.4467,
+                            "y": 0.7886,
+                            "width": 0.2257,
+                            "height": 0.0713
+                        },
+                        {
+                            "id": "scissors_door",
+                            "x": 0.5195,
+                            "y": 0.3515,
+                            "width": 0.0881,
+                            "height": 0.4133
+                        },
+                        {
+                            "id": "scissors_fingerprint",
+                            "x": 0.7298,
+                            "y": 0.6651,
+                            "width": 0.0441,
+                            "height": 0.1093
+                        }
+                    ],
+                    "interactive": {
+                        "scissors_zoom": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "scissors_zoom"
+                            }
+                        ],
+                        "scissors_door": [
+                            {
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            }
+                        ],
+                        "scissors_fingerprint": [
+                            {
+                                "type": "show_text",
+                                "text": "Fingerabdrücke."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "scissors_zoom",
+                    "background": "scissors_zoom.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "scissors"
                             }
                         ]
                     }
