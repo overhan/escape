@@ -3,6 +3,7 @@
         "classroom": {
             "codes": {
                 "0,75": "hall",
+                "0.75": "hall",
                 "075": "hall"
             },
             "hints": [
@@ -61,7 +62,7 @@
             "stage": "exit",
             "hints": [
                 "Hier ist voller Körpereinsatz gefragt! Auf den Zetteln steht ja, was zu tun ist. Wahrscheinlich sind dir auch schon die unterschiedlichen Farben aufgefallen, oder?<br>Falls du alleine spielst, könnte ein Spiegel hilfreich sein. Gesucht wird dieses Mal ein Wort.",
-                "Es müssen vier Buchstaben geturnt werden. Die Anweisungen für die erste Zahl sind rot, für die Zweite blau, für die Dritte grün und für die Vierte lila. Nur scheinen sie etwas durcheinander gekommen zu sein ...",
+                "Es müssen vier Buchstaben geturnt werden. Die Anweisungen für die erste Zahl sind rot, für die zweite blau, für die dritte grün und für die vierte lila. Nur scheinen sie etwas durcheinander gekommen zu sein ...",
                 "Folgst du den jeweils roten Anweisungen in der richtigen Reihenfolge, wird der Buchstabe „L“ dargestellt. Bei Blau ist es das „U“, bei Grün „F“ und bei Lila entsteht ein „T“. Der Code lautet also „Luft“."
             ]
         }
@@ -69,6 +70,24 @@
     "stages": [
         {
             "id": "initial",
+            "audio": {
+                "paper_unfold1": [
+                    "audio/paper_unfold1.ogg",
+                    "audio/paper_unfold1.mp3"
+                ],
+                "paper_unfold2": [
+                    "audio/paper_unfold2.ogg",
+                    "audio/paper_unfold2.mp3"
+                ],
+                "paper_unfold3": [
+                    "audio/paper_unfold3.ogg",
+                    "audio/paper_unfold3.mp3"
+                ],
+                "paper_unfold4": [
+                    "audio/paper_unfold4.ogg",
+                    "audio/paper_unfold4.mp3"
+                ]
+            },
             "load_actions": [
                 {
                     "type": "go_to_scene",
@@ -853,6 +872,10 @@
                         ],
                         "gym_paper1": [
                             {
+                                "type": "play_audio",
+                                "audio": "paper_unfold1"
+                            },
+                            {
                                 "type": "go_to_scene",
                                 "scene": "gym_paper1_open"
                             }
@@ -891,6 +914,10 @@
                             }
                         ],
                         "gym_paper2": [
+                            {
+                                "type": "play_audio",
+                                "audio": "paper_unfold2"
+                            },
                             {
                                 "type": "go_to_scene",
                                 "scene": "gym_paper2_open"
@@ -931,6 +958,10 @@
                         ],
                         "gym_paper3": [
                             {
+                                "type": "play_audio",
+                                "audio": "paper_unfold3"
+                            },
+                            {
                                 "type": "go_to_scene",
                                 "scene": "gym_paper3_open"
                             }
@@ -970,6 +1001,10 @@
                         ],
                         "gym_paper4": [
                             {
+                                "type": "play_audio",
+                                "audio": "paper_unfold4"
+                            },
+                            {
                                 "type": "go_to_scene",
                                 "scene": "gym_paper4_open"
                             }
@@ -994,7 +1029,7 @@
                     "first_entry_actions": [
                         {
                             "type": "blocking_text",
-                            "text": "Du liegst alle Zettel auf eine Matte",
+                            "text": "Du nimmst alle Zettel und legst sie nebeneinander auf die Matte.",
                             "next": []
                         }
                     ],
