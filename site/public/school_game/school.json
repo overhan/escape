@@ -661,10 +661,10 @@
                     "objects": [
                         {
                             "id": "sms_phone",
-                            "x": 0.4664,
-                            "y": 0.3272,
-                            "width": 0.2329,
-                            "height": 0.1281
+                            "x": 0.5196,
+                            "y": 0.5061,
+                            "width": 0.2117,
+                            "height": 0.1907
                         }
                     ],
                     "interactive": {
