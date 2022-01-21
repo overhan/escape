@@ -101,29 +101,11 @@
                     "first_entry_actions": [
                         {
                             "type": "blocking_text",
-                            "text": "Es war ein langer Schultag. In der letzten Stunde hattet ihr noch Mathe. Herr Barnten hat heute eine Geschichte über euer altes Schulgebäude erzählt: Das war früher ein großes Herrenhaus, das einem unheimlichen Typen namens Murtnez Emhi gehörte. Manche Räume konnten damals angeblich nur mit geheimen Codes geöffnet werden. Damit es möglichst schwierig war, in die Räume zu kommen, hat Murtnez Emhi die Codes in Rätsel verpackt. Eines dieser Rätsel hat Herr Barnten euch zum Ende der Stunde an die Tafel gemalt.",
+                            "text": "Es war ein langer Schultag. In der letzten Stunde hattet ihr noch Mathe. Herr Barnten hat heute eine Geschichte über euer altes Schulgebäude erzählt: Das war früher ein großes Herrenhaus, das einem unheimlichen Typen namens Murtnez Emhi gehörte. Manche Räume konnten damals angeblich nur mit geheimen Codes geöffnet werden. Damit es möglichst schwierig war, in die Räume zu kommen, hat Murtnez Emhi die Codes in Rätsel verpackt. Eines dieser Rätsel hat Herr Barnten euch zum Ende der Stunde an die Tafel gemalt.<br><br>Mit der Schlussklingel gehen alle nach Hause, während du noch Tafeldienst hast. Beim Tafelwischen träumst du vor dich hin. Ob die Geschichte von Herrn Barnten tatsächlich stimmt, oder wollte er euch bloß die Hausaufgaben schmackhaft machen? Tatsächlich ist dir an einigen Türen auch schon eine seltsame Vorrichtung aufgefallen. Bisher hast du aber nicht weiter darüber nachgedacht.<br><br>Du bist so in Gedanken versunken, dass du nicht mitbekommst, wie der Hausmeister seine Schlussrunde dreht und alle Räume abschließt. Als du endlich mit dem Tafeldienst fertig bist und den Klassenraum verlassen willst, ist auch deine Tür verschlossen. Die Fenster sind gesichert und lassen sich nur auf Kipp stellen. Du sitzt also fest! So ein Mist! Irgendwie musst du hier rauskommen! Du klopfst und hämmerst an die Tür, aber niemand scheint dich zu hören. Ein Blick auf dein Handy zeigt dir, was du eigentlich sowieso schon wusstest: Das ganze Gebäude ist ein einziges Funkloch. Na, super. Du hast keinen Empfang, kannst also weder jemanden anrufen, noch eine Nachricht verschicken.<br><br>Verzweifelt lässt du dich auf einen Stuhl fallen. Dein Magen fängt auch schon vernehmlich an zu knurren. Dein Blick schweift durch den Klassenraum und bleibt an der Tür hängen. Auch neben eurer Klassenzimmertür ist so eine komische Vorrichtung. Und bestand eure Hausaufgabe nicht darin, einen Code zu knacken, mit dem man in diesem Gebäude Türen öffnen kann? Vielleicht passt der Code ja für die Tür eures Klassenzimmers? Schnell öffnest du die Tafel und schaust nach ...",
                             "next": [
                                 {
-                                    "type": "blocking_text",
-                                    "text": "Mit der Schlussklingel gehen alle nach Hause, während du noch Tafeldienst hast. Beim Tafelwischen träumst du vor dich hin. Ob die Geschichte von Herrn Barnten tatsächlich stimmt, oder wollte er euch bloß die Hausaufgaben schmackhaft machen? Tatsächlich ist dir an einigen Türen auch schon eine seltsame Vorrichtung aufgefallen. Bisher hast du aber nicht weiter darüber nachgedacht.",
-                                    "next": [
-                                        {
-                                            "type": "blocking_text",
-                                            "text": "Du bist so in Gedanken versunken, dass du nicht mitbekommst, wie der Hausmeister seine Schlussrunde dreht und alle Räume abschließt. Als du endlich mit dem Tafeldienst fertig bist und den Klassenraum verlassen willst, ist auch deine Tür verschlossen. Die Fenster sind gesichert und lassen sich nur auf Kipp stellen. Du sitzt also fest! So ein Mist! Irgendwie musst du hier rauskommen! Du klopfst und hämmerst an die Tür, aber niemand scheint dich zu hören. Ein Blick auf dein Handy zeigt dir, was du eigentlich sowieso schon wusstest: Das ganze Gebäude ist ein einziges Funkloch. Na, super. Du hast keinen Empfang, kannst also weder jemanden anrufen, noch eine Nachricht verschicken.",
-                                            "next": [
-                                                {
-                                                    "type": "blocking_text",
-                                                    "text": "Verzweifelt lässt du dich auf einen Stuhl fallen. Dein Magen fängt auch schon vernehmlich an zu knurren. Dein Blick schweift durch den Klassenraum und bleibt an der Tür hängen. Auch neben eurer Klassenzimmertür ist so eine komische Vorrichtung. Und bestand eure Hausaufgabe nicht darin, einen Code zu knacken, mit dem man in diesem Gebäude Türen öffnen kann? Vielleicht passt der Code ja für die Tür eures Klassenzimmers? Schnell öffnest du die Tafel und schaust nach ...",
-                                                    "next": [
-                                                        {
-                                                            "type": "go_to_scene",
-                                                            "scene": "classroom_closed"
-                                                        }
-                                                    ]
-                                                }
-                                            ]
-                                        }
-                                    ]
+                                    "type": "go_to_scene",
+                                    "scene": "classroom_closed"
                                 }
                             ]
                         }
