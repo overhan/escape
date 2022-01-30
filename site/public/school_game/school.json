@@ -49,12 +49,12 @@
             ]
         },
         "sms": {
-            "code": "FRFDS",
+            "code": "sport",
             "stage": "gym",
             "hints": [
-                "Lauter bunt durcheinander gewürfelte Emojis? Wohl kaum. Dem geübten Rätselknacker wird schnell aufgefallen sein, dass sich hier fünf Märchen verstecken ...",
-                "Gesucht werden fünf Buchstaben. Und wie geschrieben: Jedem Anfang wohnt ein Zauber inne!",
-                "Gesucht werden hier die Anfangsbuchstaben von <b>F</b>rau Holle, <b>R</b>otkäppchen, <b>F</b>roschkönig, <b>D</b>ornröschen und <b>S</b>chneewittchen. Der Code lautet also FRFDS."
+                "Lauter bunt durcheinandergewürfelte Emojis? Wohl kaum. Dem geübten Rätselknacker wird schnell aufgefallen sein, dass sich hier fünf Filmtitel verstecken ...",
+                "Gesucht werden fünf Buchstaben. Und wie geschrieben: Jedem <b>Anfang</b> wohnt ein Zauber inne!",
+                "Gesucht werden hier die Anfangsbuchstaben von: <b>S</b>usi und Strolch, <b>P</b>inocchio, <b>O</b>ben, <b>R</b>apunzel und <b>T</b>oy Story. Der Code lautet also SPORT."
             ]
         },
         "gym": {
