@@ -3,6 +3,7 @@
         "classroom": {
             "codes": {
                 "0,75": "hall",
+                "0.75": "hall",
                 "075": "hall"
             },
             "hints": [
@@ -48,12 +49,12 @@
             ]
         },
         "sms": {
-            "code": "FRFDS",
+            "code": "sport",
             "stage": "gym",
             "hints": [
-                "Lauter bunt durcheinander gewürfelte Emojis? Wohl kaum. Dem geübten Rätselknacker wird schnell aufgefallen sein, dass sich hier fünf Märchen verstecken ...",
-                "Gesucht werden fünf Buchstaben. Und wie geschrieben: Jedem Anfang wohnt ein Zauber inne!",
-                "Gesucht werden hier die Anfangsbuchstaben von <b>F</b>rau Holle, <b>R</b>otkäppchen, <b>F</b>roschkönig, <b>D</b>ornröschen und <b>S</b>chneewittchen. Der Code lautet also FRFDS."
+                "Lauter bunt durcheinandergewürfelte Emojis? Wohl kaum. Dem geübten Rätselknacker wird schnell aufgefallen sein, dass sich hier fünf Filmtitel verstecken ...",
+                "Gesucht werden fünf Buchstaben. Und wie geschrieben: Jedem <b>Anfang</b> wohnt ein Zauber inne!",
+                "Gesucht werden hier die Anfangsbuchstaben von: <b>S</b>usi und Strolch, <b>P</b>inocchio, <b>O</b>ben, <b>R</b>apunzel und <b>T</b>oy Story. Der Code lautet also SPORT."
             ]
         },
         "gym": {
@@ -61,7 +62,7 @@
             "stage": "exit",
             "hints": [
                 "Hier ist voller Körpereinsatz gefragt! Auf den Zetteln steht ja, was zu tun ist. Wahrscheinlich sind dir auch schon die unterschiedlichen Farben aufgefallen, oder?<br>Falls du alleine spielst, könnte ein Spiegel hilfreich sein. Gesucht wird dieses Mal ein Wort.",
-                "Es müssen vier Buchstaben geturnt werden. Die Anweisungen für die erste Zahl sind rot, für die Zweite blau, für die Dritte grün und für die Vierte lila. Nur scheinen sie etwas durcheinander gekommen zu sein ...",
+                "Es müssen vier Buchstaben geturnt werden. Die Anweisungen für die erste Zahl sind rot, für die zweite blau, für die dritte grün und für die vierte lila. Nur scheinen sie etwas durcheinander gekommen zu sein ...",
                 "Folgst du den jeweils roten Anweisungen in der richtigen Reihenfolge, wird der Buchstabe „L“ dargestellt. Bei Blau ist es das „U“, bei Grün „F“ und bei Lila entsteht ein „T“. Der Code lautet also „Luft“."
             ]
         }
@@ -69,6 +70,24 @@
     "stages": [
         {
             "id": "initial",
+            "audio": {
+                "paper_unfold1": [
+                    "audio/paper_unfold1.ogg",
+                    "audio/paper_unfold1.mp3"
+                ],
+                "paper_unfold2": [
+                    "audio/paper_unfold2.ogg",
+                    "audio/paper_unfold2.mp3"
+                ],
+                "paper_unfold3": [
+                    "audio/paper_unfold3.ogg",
+                    "audio/paper_unfold3.mp3"
+                ],
+                "paper_unfold4": [
+                    "audio/paper_unfold4.ogg",
+                    "audio/paper_unfold4.mp3"
+                ]
+            },
             "load_actions": [
                 {
                     "type": "go_to_scene",
@@ -82,29 +101,11 @@
                     "first_entry_actions": [
                         {
                             "type": "blocking_text",
-                            "text": "Es war ein langer Schultag. In der letzten Stunde hattet ihr noch Mathe bei eurem Klassenlehrer Herrn Barnten. Der hat heute eine spannende Geschichte über euer altes Schulgebäude erzählt: Früher war es ein großes Herrenhaus, das einem unheimlichen Typen namens Murtnez Emhi gehörte. Manche Räume konnten damals angeblich nur mit geheimen Codes geöffnet werden. Um das Eindringen in die Räume möglichst schwierig zu gestalten, hat Murtnez Emhi die Codes in Rätsel verpackt. Ein mathematisches Rätsel für einen solchen Türcode hat Herr Barnten euch zum Ende der Stunde an die Tafel gemalt und als Hausaufgabe aufgegeben.",
+                            "text": "Es war ein langer Schultag. In der letzten Stunde hattet ihr noch Mathe. Herr Barnten hat heute eine Geschichte über euer altes Schulgebäude erzählt: Das war früher ein großes Herrenhaus, das einem unheimlichen Typen namens Murtnez Emhi gehörte. Manche Räume konnten damals angeblich nur mit geheimen Codes geöffnet werden. Damit es möglichst schwierig war, in die Räume zu kommen, hat Murtnez Emhi die Codes in Rätsel verpackt. Eines dieser Rätsel hat Herr Barnten euch zum Ende der Stunde an die Tafel gemalt.<br><br>Mit der Schlussklingel gehen alle nach Hause, während du noch Tafeldienst hast. Beim Tafelwischen träumst du vor dich hin. Ob die Geschichte von Herrn Barnten tatsächlich stimmt, oder wollte er euch bloß die Hausaufgaben schmackhaft machen? Tatsächlich ist dir an einigen Türen auch schon eine seltsame Vorrichtung aufgefallen. Bisher hast du aber nicht weiter darüber nachgedacht.<br><br>Du bist so in Gedanken versunken, dass du nicht mitbekommst, wie der Hausmeister seine Schlussrunde dreht und alle Räume abschließt. Als du endlich mit dem Tafeldienst fertig bist und den Klassenraum verlassen willst, ist auch deine Tür verschlossen. Die Fenster sind gesichert und lassen sich nur auf Kipp stellen. Du sitzt also fest! So ein Mist! Irgendwie musst du hier rauskommen! Du klopfst und hämmerst an die Tür, aber niemand scheint dich zu hören. Ein Blick auf dein Handy zeigt dir, was du eigentlich sowieso schon wusstest: Das ganze Gebäude ist ein einziges Funkloch. Na, super. Du hast keinen Empfang, kannst also weder jemanden anrufen, noch eine Nachricht verschicken.<br><br>Verzweifelt lässt du dich auf einen Stuhl fallen. Dein Magen fängt auch schon vernehmlich an zu knurren. Dein Blick schweift durch den Klassenraum und bleibt an der Tür hängen. Auch neben eurer Klassenzimmertür ist so eine komische Vorrichtung. Und bestand eure Hausaufgabe nicht darin, einen Code zu knacken, mit dem man in diesem Gebäude Türen öffnen kann? Vielleicht passt der Code ja für die Tür eures Klassenzimmers? Schnell öffnest du die Tafel und schaust nach ...",
                             "next": [
                                 {
-                                    "type": "blocking_text",
-                                    "text": "Mit der Schlussklingel gehen alle nach Hause, während du noch Tafeldienst hast. Beim Tafelwischen träumst du vor dich hin. Ob die Geschichte von Herrn Barnten tatsächlich stimmt, oder wollte er euch bloß die Hausaufgaben schmackhaft machen? Tatsächlich ist dir an einigen Türen auch schon eine seltsame Vorrichtung aufgefallen. Bisher hast du dem aber noch keine weitere Beachtung geschenkt.",
-                                    "next": [
-                                        {
-                                            "type": "blocking_text",
-                                            "text": "Du bist so in Gedanken versunken, dass du nicht mitbekommst, wie der Hausmeister seine Schlussrunde dreht und alle Räume abschließt. Als du endlich mit dem Tafeldienst fertig bist und den Klassenraum verlassen willst, ist auch diese Tür verschlossen. Die Fenster sind gesichert und lassen sich nur auf Kipp stellen. Du sitzt also fest! So ein Mist! Irgendwie musst du hier rauskommen! Du klopfst und hämmerst an die Tür, aber niemand scheint dich zu hören. Ein Blick auf dein Handy zeigt dir, was du eigentlich schon wusstest: Das ganze Gebäude ist ein einziges Funkloch. Du hast keinen Empfang, kannst also weder jemanden anrufen, noch eine Nachricht verschicken.",
-                                            "next": [
-                                                {
-                                                    "type": "blocking_text",
-                                                    "text": "Verzweifelt lässt du dich auf einen Stuhl fallen. Dein Magen fängt auch schon vernehmlich an zu knurren. Dein Blick schweift durch den Klassenraum und bleibt an der Tür hängen. Auch neben eurer Klassenzimmertür ist so eine komische Vorrichtung. Und bestand eure Hausaufgabe nicht darin einen Code zu knacken, mit dem man in diesem Gebäude Türen öffnen kann? Vielleicht passt der Code ja für die Tür eures Klassenzimmers? Schnell öffnest du die Tafel und schaust nach ...",
-                                                    "next": [
-                                                        {
-                                                            "type": "go_to_scene",
-                                                            "scene": "classroom_closed"
-                                                        }
-                                                    ]
-                                                }
-                                            ]
-                                        }
-                                    ]
+                                    "type": "go_to_scene",
+                                    "scene": "classroom_closed"
                                 }
                             ]
                         }
@@ -642,10 +643,10 @@
                     "objects": [
                         {
                             "id": "sms_phone",
-                            "x": 0.4664,
-                            "y": 0.3272,
-                            "width": 0.2329,
-                            "height": 0.1281
+                            "x": 0.5196,
+                            "y": 0.5061,
+                            "width": 0.2117,
+                            "height": 0.1907
                         }
                     ],
                     "interactive": {
@@ -853,6 +854,10 @@
                         ],
                         "gym_paper1": [
                             {
+                                "type": "play_audio",
+                                "audio": "paper_unfold1"
+                            },
+                            {
                                 "type": "go_to_scene",
                                 "scene": "gym_paper1_open"
                             }
@@ -891,6 +896,10 @@
                             }
                         ],
                         "gym_paper2": [
+                            {
+                                "type": "play_audio",
+                                "audio": "paper_unfold2"
+                            },
                             {
                                 "type": "go_to_scene",
                                 "scene": "gym_paper2_open"
@@ -931,6 +940,10 @@
                         ],
                         "gym_paper3": [
                             {
+                                "type": "play_audio",
+                                "audio": "paper_unfold3"
+                            },
+                            {
                                 "type": "go_to_scene",
                                 "scene": "gym_paper3_open"
                             }
@@ -970,6 +983,10 @@
                         ],
                         "gym_paper4": [
                             {
+                                "type": "play_audio",
+                                "audio": "paper_unfold4"
+                            },
+                            {
                                 "type": "go_to_scene",
                                 "scene": "gym_paper4_open"
                             }
@@ -994,7 +1011,7 @@
                     "first_entry_actions": [
                         {
                             "type": "blocking_text",
-                            "text": "Du liegst alle Zettel auf eine Matte",
+                            "text": "Du nimmst alle Zettel und legst sie nebeneinander auf die Matte.",
                             "next": []
                         }
                     ],
@@ -1052,7 +1069,7 @@
                     "first_entry_actions": [
                         {
                             "type": "blocking_text",
-                            "text": "Luft! Herrlich! Endlich bist du draußen! Die Tür zur Turnhalle fällt mit einem lauten „Klack“ hinter dir ins Schloss. Fast im selben Moment hat dein Handy wieder Empfang und zeigt dir fünf Anrufe in Abwesenheit und drei Nachrichten an. Allesamt von deiner Mutter. Sie macht sich Sorgen, fragt, wo du bist, und lässt dich wissen, dass das Essen fertig ist. Sofort fängt dein Magen wieder an zu knurren. Schnell rufst du deine Mutter zurück und sagst ihr, dass du gleich zu Hause bist. Über deine Verspätung wirst du sie dann aufklären. Und da du deine Hausaufgabe schon erledigt hast, hast du den Rest des Tages frei!",
+                            "text": "Luft! Herrlich! Endlich bist du draußen! Die Tür zur Turnhalle fällt mit einem lauten „Klack“ hinter dir ins Schloss. Fast im selben Moment hat dein Handy wieder Empfang und zeigt dir fünf Anrufe in Abwesenheit und drei Nachrichten. Allesamt von deiner Mutter. Sie macht sich Sorgen, fragt, wo du bist, und lässt dich wissen, dass das Essen fertig ist. Sofort fängt dein Magen wieder an zu knurren. Schnell rufst du deine Mutter zurück und sagst ihr, dass du gleich zu Hause bist. Deine Verspätung wird sie dann schon verstehen, wenn du ihr erklärst, dass du ganz allein die Rätsel des unheimlichen Murtnez Emhi gelöst hast!",
                             "button": "Ende",
                             "next": [
                                 {
