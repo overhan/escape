@@ -44,8 +44,8 @@
             "stage": "sms",
             "hints": [
                 "Gesucht wird ein Wort. Sicher sind dir auch schon der Hausaufgabenzettel und das Periodensystem aufgefallen. Lässt sich da nicht irgendwie eine Verbindung herstellen?",
-                "Die Hausaufgaben sind in drei Abschnitte geteilt. Jeder Abschnitt gibt dir Hinweise für eine gesuchte Zahl. Diese musst du im Periodensystem wiederfinden und dann die jeweiligen Buchstaben zusammensetzen.",
-                "Die Zahlen lauten: Zeichne <b>fünf</b> Johanni<b>sechs</b>en (56 = <b>Ba</b>); Du kannst dir h<b>elf</b>en lassen (11 = <b>Na</b>); In <b>zehn</b> Tagen ist Abgabe (10 = <b>Ne</b>). Das Lösungswort ist also: Banane!"
+                "Die Hausaufgaben sind in drei Abschnitte geteilt. In jedem Abschnitt ist eine zweistellige Zahl versteckt. Diese musst du im Periodensystem wiederfinden und dann die jeweiligen Buchstaben zusammensetzen.",
+                "Die Zahlen lauten: Zeichne <b>fünf</b> Johanni<b>sechs</b>en (56 = <b>Ba</b>); Ihr dürft euch h<b>elf</b>en (11 = <b>Na</b>); In <b>zehn</b> Tagen ist Abgabe (10 = <b>Ne</b>). Das Lösungswort ist also: Banane!"
             ]
         },
         "sms": {
@@ -62,7 +62,7 @@
             "stage": "exit",
             "hints": [
                 "Hier ist voller Körpereinsatz gefragt! Auf den Zetteln steht ja, was zu tun ist. Wahrscheinlich sind dir auch schon die unterschiedlichen Farben aufgefallen, oder?<br>Falls du alleine spielst, könnte ein Spiegel hilfreich sein. Gesucht wird dieses Mal ein Wort.",
-                "Es müssen vier Buchstaben geturnt werden. Die Anweisungen für die erste Zahl sind rot, für die zweite blau, für die dritte grün und für die vierte lila. Nur scheinen sie etwas durcheinander gekommen zu sein ...",
+                "Es müssen vier Buchstaben geturnt werden. Die Anweisungen für den ersten Buchstaben sind rot, für die zweite blau, für die dritte grün und für die vierte lila. Nur scheinen sie etwas durcheinander gekommen zu sein ...",
                 "Folgst du den jeweils roten Anweisungen in der richtigen Reihenfolge, wird der Buchstabe „L“ dargestellt. Bei Blau ist es das „U“, bei Grün „F“ und bei Lila entsteht ein „T“. Der Code lautet also „Luft“."
             ]
         }
