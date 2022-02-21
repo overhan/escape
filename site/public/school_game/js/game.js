@@ -30,8 +30,16 @@ class Game extends Navkolo.Game {
       audio.style.width = "100%"
       audio.style.display = "none"
 
-      const message_box = document.getElementsByClassName('message_box')[0]
-      message_box.insertBefore(audio, message_box.firstChild)
+      const messageBox = document.getElementsByClassName('message_box')[0]
+      messageBox.insertBefore(audio, messageBox.firstChild)
+
+      // change long message scrolling to include buttons
+      const messageArea = document.getElementById('message_area')
+      messageArea.style.maxHeight = null
+      messageArea.style.overflowY = null
+      const messageBoxContent = document.getElementsByClassName('message_box_content')[0]
+      messageBoxContent.style.maxHeight = (0.6 * this.gameHeight()) + 'px'
+      messageBoxContent.style.overflowY = 'auto'
     }
 
     registerActionHandlers () {
