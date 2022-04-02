@@ -543,6 +543,13 @@
                             "y": 0.4833,
                             "width": 0.0401,
                             "height": 0.0356
+                        },
+                        {
+                            "id": "science_poster",
+                            "x": 0.8322,
+                            "y": 0.2424,
+                            "width": 0.0943,
+                            "height": 0.2256
                         }
                     ],
                     "interactive": {
@@ -550,6 +557,12 @@
                             {
                                 "type": "show_text",
                                 "text": "Zum Glück ist hier noch etwas Obst vom gesunden Frühstück übriggeblieben. Eine kleine Stärkung wird dir guttun."
+                            }
+                        ],
+                        "science_poster": [
+                            {
+                                "type": "show_text",
+                                "text": "Auf diesem Poster ist keine Johanni6e zu sehen."
                             }
                         ],
                         "science_paper": [
