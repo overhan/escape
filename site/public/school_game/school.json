@@ -44,8 +44,8 @@
             "stage": "sms",
             "hints": [
                 "Gesucht wird ein Wort. Sicher sind dir auch schon der Hausaufgabenzettel und das Periodensystem aufgefallen. Lässt sich da nicht irgendwie eine Verbindung herstellen?",
-                "Die Hausaufgaben sind in drei Abschnitte geteilt. Jeder Abschnitt gibt dir Hinweise für eine gesuchte Zahl. Diese musst du im Periodensystem wiederfinden und dann die jeweiligen Buchstaben zusammensetzen.",
-                "Die Zahlen lauten: Zeichne <b>fünf</b> Johanni<b>sechs</b>en (56 = <b>Ba</b>); Du kannst dir h<b>elf</b>en lassen (11 = <b>Na</b>); In <b>zehn</b> Tagen ist Abgabe (10 = <b>Ne</b>). Das Lösungswort ist also: Banane!"
+                "Die Hausaufgaben sind in drei Abschnitte geteilt. In jedem Abschnitt ist eine zweistellige Zahl versteckt. Diese musst du im Periodensystem wiederfinden und dann die jeweiligen Buchstaben zusammensetzen.",
+                "Die Zahlen lauten: Zeichne <b>fünf</b> Johanni<b>sechs</b>en (56 = <b>Ba</b>); Ihr dürft euch h<b>elf</b>en (11 = <b>Na</b>); In <b>zehn</b> Tagen ist Abgabe (10 = <b>Ne</b>). Das Lösungswort ist also: Banane!"
             ]
         },
         "sms": {
@@ -62,7 +62,7 @@
             "stage": "exit",
             "hints": [
                 "Hier ist voller Körpereinsatz gefragt! Auf den Zetteln steht ja, was zu tun ist. Wahrscheinlich sind dir auch schon die unterschiedlichen Farben aufgefallen, oder?<br>Falls du alleine spielst, könnte ein Spiegel hilfreich sein. Gesucht wird dieses Mal ein Wort.",
-                "Es müssen vier Buchstaben geturnt werden. Die Anweisungen für die erste Zahl sind rot, für die zweite blau, für die dritte grün und für die vierte lila. Nur scheinen sie etwas durcheinander gekommen zu sein ...",
+                "Es müssen vier Buchstaben geturnt werden. Die Anweisungen für den ersten Buchstaben sind rot, für die zweite blau, für die dritte grün und für die vierte lila. Nur scheinen sie etwas durcheinander gekommen zu sein ...",
                 "Folgst du den jeweils roten Anweisungen in der richtigen Reihenfolge, wird der Buchstabe „L“ dargestellt. Bei Blau ist es das „U“, bei Grün „F“ und bei Lila entsteht ein „T“. Der Code lautet also „Luft“."
             ]
         }
@@ -71,6 +71,10 @@
         {
             "id": "initial",
             "audio": {
+                "background": [
+                    "audio/background.ogg",
+                    "audio/background.mp3"
+                ],
                 "paper_unfold1": [
                     "audio/paper_unfold1.ogg",
                     "audio/paper_unfold1.mp3"
@@ -97,8 +101,12 @@
             "scenes": [
                 {
                     "id": "intro",
-                    "background": "photos/black_pixel.png",
+                    "background": "photos/classroom_closed.jpg",
                     "first_entry_actions": [
+                        {
+                            "type": "set_background_music",
+                            "audio": "background"
+                        },
                         {
                             "type": "blocking_text",
                             "text": "Es war ein langer Schultag. In der letzten Stunde hattet ihr noch Mathe. Herr Barnten hat heute eine Geschichte über euer altes Schulgebäude erzählt: Das war früher ein großes Herrenhaus, das einem unheimlichen Typen namens Murtnez Emhi gehörte. Manche Räume konnten damals angeblich nur mit geheimen Codes geöffnet werden. Damit es möglichst schwierig war, in die Räume zu kommen, hat Murtnez Emhi die Codes in Rätsel verpackt. Eines dieser Rätsel hat Herr Barnten euch zum Ende der Stunde an die Tafel gemalt.<br><br>Mit der Schlussklingel gehen alle nach Hause, während du noch Tafeldienst hast. Beim Tafelwischen träumst du vor dich hin. Ob die Geschichte von Herrn Barnten tatsächlich stimmt, oder wollte er euch bloß die Hausaufgaben schmackhaft machen? Tatsächlich ist dir an einigen Türen auch schon eine seltsame Vorrichtung aufgefallen. Bisher hast du aber nicht weiter darüber nachgedacht.<br><br>Du bist so in Gedanken versunken, dass du nicht mitbekommst, wie der Hausmeister seine Schlussrunde dreht und alle Räume abschließt. Als du endlich mit dem Tafeldienst fertig bist und den Klassenraum verlassen willst, ist auch deine Tür verschlossen. Die Fenster sind gesichert und lassen sich nur auf Kipp stellen. Du sitzt also fest! So ein Mist! Irgendwie musst du hier rauskommen! Du klopfst und hämmerst an die Tür, aber niemand scheint dich zu hören. Ein Blick auf dein Handy zeigt dir, was du eigentlich sowieso schon wusstest: Das ganze Gebäude ist ein einziges Funkloch. Na, super. Du hast keinen Empfang, kannst also weder jemanden anrufen, noch eine Nachricht verschicken.<br><br>Verzweifelt lässt du dich auf einen Stuhl fallen. Dein Magen fängt auch schon vernehmlich an zu knurren. Dein Blick schweift durch den Klassenraum und bleibt an der Tür hängen. Auch neben eurer Klassenzimmertür ist so eine komische Vorrichtung. Und bestand eure Hausaufgabe nicht darin, einen Code zu knacken, mit dem man in diesem Gebäude Türen öffnen kann? Vielleicht passt der Code ja für die Tür eures Klassenzimmers? Schnell öffnest du die Tafel und schaust nach ...",
@@ -107,6 +115,10 @@
                                     "type": "go_to_scene",
                                     "scene": "classroom_closed"
                                 }
+                            ],
+                            "audio": [
+                                "audio/intro.ogg",
+                                "audio/intro.mp3"
                             ]
                         }
                     ]
@@ -531,6 +543,13 @@
                             "y": 0.4833,
                             "width": 0.0401,
                             "height": 0.0356
+                        },
+                        {
+                            "id": "science_poster",
+                            "x": 0.8322,
+                            "y": 0.2424,
+                            "width": 0.0943,
+                            "height": 0.2256
                         }
                     ],
                     "interactive": {
@@ -538,6 +557,12 @@
                             {
                                 "type": "show_text",
                                 "text": "Zum Glück ist hier noch etwas Obst vom gesunden Frühstück übriggeblieben. Eine kleine Stärkung wird dir guttun."
+                            }
+                        ],
+                        "science_poster": [
+                            {
+                                "type": "show_text",
+                                "text": "Auf diesem Poster ist keine Johanni6e zu sehen."
                             }
                         ],
                         "science_paper": [
@@ -1076,6 +1101,10 @@
                                     "type": "redirect",
                                     "url": "/"
                                 }
+                            ],
+                            "audio": [
+                                "audio/outro.ogg",
+                                "audio/outro.mp3"
                             ]
                         }
                     ]
