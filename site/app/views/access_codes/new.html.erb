@@ -64,7 +64,6 @@
       $('#payment-agree-cont').show();
       $(e.currentTarget).addClass('active');
       window.selectedGame = $(e.currentTarget).attr('data-char');
-      setBgOverlay();
       $('html, body').animate({scrollTop:$(document).height()}, '300');
     });
 
@@ -120,10 +119,6 @@
           })
         }
       }).render('#paypal-button-container');
-
-      setInterval(() => {
-        setBgOverlay();
-      }, 500);
     }
   });
   </script>
