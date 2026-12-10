@@ -25,7 +25,20 @@ ALL_GAMES = list(GAMES)
 
 # Steps the bot cannot take because no player can. Each needs a reason.
 # Format: {game: {kind: {id: reason}}}; use game 'common' for shared steps.
-UNREACHABLE = {}
+UNREACHABLE = {
+    'common': {
+        'actions': {
+            'common:game_over.load_actions[1]': 'game over without the elevator: only the old server sent a '
+                                                'finished access code straight to game_over (valid_after_ending, '
+                                                'dropped with payments); every wrong floor is entered after '
+                                                'elevator_entrance',
+        },
+        'scenes': {
+            'common:elevator_template': 'only a template: the elevator scenes copy its objects with '
+                                        'interactive_inherit, no action goes to it',
+        },
+    },
+}
 
 
 def _explore(game):

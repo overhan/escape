@@ -45,6 +45,7 @@ GAMES = {
 }
 
 # Console messages from the headless GPU, not from the game.
+WANDER_STEPS = int(os.environ.get('WANDER_STEPS', '30'))  # per stage and session
 NOISE = ('GL Driver Message', 'GPU stall due to ReadPixels', 'willReadFrequently')
 
 
@@ -70,7 +71,8 @@ class Session:
         self.problems = []
         self.context = browser.new_context(viewport={'width': 1366, 'height': 800})
         cfg = {'shared': shared_stage_ids(includes), 'game': game,
-               'globalCovered': {k: sorted(v) for k, v in covered.items() if k != 'scenes'}}
+               'globalCovered': {k: sorted(v) for k, v in covered.items() if k != 'scenes'},
+               'coveredScenes': sorted({k.split(':', 1)[-1] for k in covered.get('scenes', ())})}
         self.context.add_init_script(script='window.__covConfig = ' + json.dumps(cfg) + ';\n' + BOT_JS)
         self.pushed = None
         self.context.expose_binding('__covPush', lambda _source, data: setattr(self, 'pushed', data))
@@ -109,7 +111,10 @@ class Session:
         page.goto(self.url)
         page.wait_for_function('window.__bot && window.__bot.state().ready === true', timeout=60000)
         clicks = {}
-        last_progress, stalled, last_choice, ended = -1, 0, None, None
+        wandered = {}  # stage -> clicks spent looking for steps that need a certain order
+        # last_choice: the last thing done (tells endings apart); decision: the last real choice
+        # (one of several buttons, an object, an answer), avoided in later sessions if it ended the game
+        last_progress, stalled, last_choice, decision, ended = -1, 0, None, None, None
         for step in range(max_steps):
             if page.url.split('#')[0] != self.url:
                 ended = page.url
@@ -138,6 +143,8 @@ class Session:
                     choice = [b for b in buttons if b['key'] not in self.terminal] or buttons
                 b = max(choice, key=lambda b: (b['work'], self.rnd.random()))
                 last_choice = b['key']
+                if len(buttons) > 1:
+                    decision = b['key']
                 self.log(f'{where} button {b["index"]} "{b["text"]}"')
                 # a locator click scrolls the button into view (long messages scroll)
                 page.locator('#message_box_button_container button').nth(b['index']).click()
@@ -145,7 +152,7 @@ class Session:
                 page.mouse.click(st['canvas']['x'], st['canvas']['y'])
             elif uncovered_objects:
                 o = max(uncovered_objects, key=lambda o: (o['uncovered'], self.rnd.random()))
-                last_choice = f'click:{st["scene"]}:{o["name"]}'
+                last_choice = decision = f'click:{st["scene"]}:{o["name"]}'
                 self.log(f'{where} click {o["name"]} ({o["uncovered"]} new)')
                 page.mouse.click(o['x'], o['y'])
             elif puzzle and not puzzle['solved'] and any(not h['covered'] for h in puzzle['hintButtons']):
@@ -155,22 +162,41 @@ class Session:
             elif open_input and not puzzle['wrongCovered']:
                 self.log(f'{where} wrong answer for {puzzle["id"]}')
                 self.type_answer('definitiv falsch')
+            elif (st['stageLeft']['left'] and not st.get('sideRoute') and st['objects']
+                  and wandered.get(st['stageLeft']['stage'], 0) < WANDER_STEPS):
+                # Steps of this stage are still missing but none is in reach (e.g. a guard needs
+                # scenes visited first): click around for a while before leaving the stage.
+                stage = st['stageLeft']['stage']
+                wandered[stage] = wandered.get(stage, 0) + 1
+                o = min(st['objects'], key=lambda o: (clicks.get((st['scene'], o['name']), 0), self.rnd.random()))
+                clicks[(st['scene'], o['name'])] = clicks.get((st['scene'], o['name']), 0) + 1
+                last_choice = f'click:{st["scene"]}:{o["name"]}'
+                self.log(f'{where} wander {o["name"]} ({st["stageLeft"]["left"]} left in {stage})')
+                page.mouse.click(o['x'], o['y'])
+            elif open_input and st.get('sideRoute') and stalled < 10:
+                # work elsewhere first: the answer may load the next stage and leave it behind
+                o = next(o for o in st['objects'] if o['name'] == st['sideRoute']['first'])
+                last_choice = f'click:{st["scene"]}:{o["name"]}'
+                self.log(f'{where} before answering, walk via {o["name"]} towards {st["sideRoute"]["to"]}')
+                page.mouse.click(o['x'], o['y'])
             elif open_input:
                 answers = sorted(puzzle['answers'], key=lambda a: a['covered'])
-                last_choice = f'answer:{puzzle["id"]}={answers[0]["answer"]}'
+                last_choice = decision = f'answer:{puzzle["id"]}={answers[0]["answer"]}'
                 self.log(f'{where} answer "{answers[0]["answer"]}" for {puzzle["id"]}')
                 self.type_answer(answers[0]['answer'])
             elif st['route']:
-                o = next(o for o in st['objects'] if o['name'] == st['route']['first'])
+                # explore before walking to a puzzle (see above), unless that stopped bringing progress
+                route = st['sideRoute'] if st.get('sideRoute') and stalled < 10 else st['route']
+                o = next(o for o in st['objects'] if o['name'] == route['first'])
                 last_choice = f'click:{st["scene"]}:{o["name"]}'
-                self.log(f'{where} walk via {o["name"]} towards {st["route"]["to"]}')
+                self.log(f'{where} walk via {o["name"]} towards {route["to"]}')
                 page.mouse.click(o['x'], o['y'])
             elif st['objects']:
                 # Nothing new in reach: click around (this changes variables, opens paths).
                 safe = [o for o in st['objects'] if f'click:{st["scene"]}:{o["name"]}' not in self.terminal]
                 o = min(safe or st['objects'], key=lambda o: (clicks.get((st['scene'], o['name']), 0), self.rnd.random()))
                 clicks[(st['scene'], o['name'])] = clicks.get((st['scene'], o['name']), 0) + 1
-                last_choice = f'click:{st["scene"]}:{o["name"]}'
+                last_choice = decision = f'click:{st["scene"]}:{o["name"]}'
                 self.log(f'{where} explore {o["name"]}')
                 page.mouse.click(o['x'], o['y'])
             else:
@@ -185,7 +211,7 @@ class Session:
         if ended:
             page.wait_for_load_state()
         cov = self.coverage()
-        result = {'ended': ended, 'last_choice': last_choice, 'coverage': cov, 'finish': None}
+        result = {'ended': ended, 'last_choice': last_choice, 'decision': decision, 'coverage': cov, 'finish': None}
         if ended and ended.split('?')[0].endswith('finish.html'):
             result['finish'] = read_finish_page(page)
             if self.shots:
@@ -276,8 +302,8 @@ def explore_game(game, browser_name='chromium', max_sessions=None, max_steps=Non
             for k in KINDS[:-1]:
                 covered[k].update(cov.get(k, []))
             covered['scenes'].update(scene_key(universe, sc) for sc in cov.get('scenes', []))
-            if result['ended'] and result['last_choice']:
-                terminal.add(result['last_choice'])
+            if result['ended'] and result['decision']:
+                terminal.add(result['decision'])
             check = None
             if result['finish'] is not None and config:
                 check = {'expected': expected_finish(config, cov), 'shown': result['finish']}
