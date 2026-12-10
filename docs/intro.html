@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overhan Escape | Intro</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div id="intro-audio-cont">
+    <audio id="intro-voice-audio" controls>
+      <source src="audio/intro_with_bg.ogg" type="audio/ogg">
+      <source src="audio/intro_with_bg.mp3" type="audio/mpeg">
+      Dein Browser kann diese Audiodatei nicht abspielen.
+    </audio>
+  </div>
+  <div id="intro-cont">
+    <div id="intro-text-cont">
+      <div id="intro1" class="step">
+        <p>
+          <span id="intro-text-0" class="intro-text">Wir schreiben das Jahr 2139.</span>
+          <span id="intro-text-1" class="intro-text">Verschiedenste Terroranschläge haben die Welt verändert.</span>
+          <span id="intro-text-2" class="intro-text">Es wurden diverse Maßnahmen ins Leben gerufen, um für Frieden zu sorgen.</span>
+          <span id="intro-text-3" class="intro-text">So wird zum Beispiel die Großstadt, die weltweit die niedrigste Verbrechensrate vorweisen kann, jedes Jahr mit einem Preisgeld von 10 Milliarden US Dollar ausgezeichnet.</span>
+        </p>
+      </div>
+      <div id="intro2" class="step">
+        <p>
+          <span id="intro-text-4" class="intro-text">In Overhan City hat sich der mächtige Tyrann Murtnez Emhi an die Regierungsspitze gesetzt.</span>
+          <span id="intro-text-5" class="intro-text">Sein Credo lautet „Ordnung um jeden Preis!“.</span>
+          <span id="intro-text-6" class="intro-text">Und damit nimmt er es sehr genau.</span>
+          <span id="intro-text-7" class="intro-text">Er will die Stadt frei von jeglichen Straftaten halten, denn er will das Preisgeld gewinnen.</span>
+          <span id="intro-text-8" class="intro-text">Er will aber auch einen Großteil davon unterschlagen.</span>
+        </p>
+      </div>
+      <div id="intro3" class="step">
+        <p>
+          <span id="intro-text-9" class="intro-text">Überall wurden Überwachungskameras installiert.</span>
+          <span id="intro-text-10" class="intro-text">Schon die allerkleinste Widrigkeit wird mit einer lebenslangen Gefängnisstrafe geahndet, auf schwerwiegende Verbrechen steht sogar die Todesstrafe.</span>
+          <span id="intro-text-11" class="intro-text">Und tatsächlich werden in Overhan City seitdem nur wenige Straftaten verzeichnet.</span>
+          <span id="intro-text-12" class="intro-text">Die Stimmung in der Stadt ist durch die Überwachungssituation allerdings dauerhaft angespannt.</span>
+          <span id="intro-text-13" class="intro-text">Die Bürger und Bürgerinnen haben Angst, etwas falsch zu machen.</span>
+          <span id="intro-text-14" class="intro-text">Und trotz großer Achtsamkeit passiert auch unbescholtenen Bürgern immer mal wieder der ein oder andere Fauxpas.</span>
+        </p>
+      </div>
+      <div id="chars" class="step">
+        <p>
+          <span id="intro-text-15" class="intro-text"><strong>John</strong> ist bei Rot über eine Ampel gegangen.</span>
+        </p>
+        <p>
+          <span id="intro-text-16" class="intro-text"><strong>Emma</strong> hat beim Fahrradfahren telefoniert.</span>
+        </p>
+        <p>
+          <span id="intro-text-17" class="intro-text"><strong>Alex</strong> hat ein Kaugummi auf die Straße gespuckt, anstatt in den Mülleimer.</span>
+        </p>
+      </div>
+      <div id="sit" class="step">
+        <h1 id="intro-text-18" class="intro-text">Nun sitzen alle drei hinter Gittern.</h1>
+      </div>
+      <div id="intro4" class="step">
+        <p>
+          <span id="intro-text-19" class="intro-text">Murtnez Emhi genießt seine Macht.</span>
+          <span id="intro-text-20" class="intro-text">Er will sich aber auch von seiner „gütigen“ Seite zeigen:</span>
+          <span id="intro-text-21" class="intro-text">Einmal in der Woche gibt er drei Gefangenen die Chance, zurück in die Freiheit zu gelangen.</span>
+          <span id="intro-text-22" class="intro-text">Zurück zu Familie und Freunden.</span>
+          <span id="intro-text-23" class="intro-text">Zurück zu Beruf und Hobby.</span>
+          <span id="intro-text-24" class="intro-text">Zurück ins Leben.</span>
+          <span id="intro-text-25" class="intro-text">Dazu lässt er sie durch ein altes Fabrikgelände laufen, in dem auch die Gefängniszellen untergebracht sind.</span>
+          <span id="intro-text-26" class="intro-text">Auch hier wird jeder Raum videoüberwacht und Murtnez Emhi schaut sich das Ganze zu seiner Unterhaltung vor den Monitoren an.</span>
+          <span id="intro-text-27" class="intro-text">Jeder Raum ist mit Rätseln gefüllt und nur, wer es vermag, sie zu lösen, kommt der Freiheit ein Stück näher.</span>
+          <span id="intro-text-28" class="intro-text">Am Ende wartet ein Fahrstuhl.</span>
+          <span id="intro-text-29" class="intro-text">Dieser Fahrstuhl bietet genau Platz für eine Person und er fährt auch nur genau ein einziges Mal pro Woche.</span>
+          <span id="intro-text-30" class="intro-text">Wer zuerst ankommt, darf zurück in die Freiheit.</span>
+        </p>
+      </div>
+      <div id="game_day" class="step">
+        <h1 id="intro-text-31" class="intro-text">Heute ist wieder "Game Day"!</h1>
+      </div>
+    </div>
+    <div id="intro-text-buttons">
+      <a href="game/" id="continue-button">Start</a>
+    </div>
+  </div>
+  <script>
+    // intro.html?c=alex|john|emma: "Start" opens that character's game.
+    const character = new URLSearchParams(location.search).get('c');
+    if (!['alex', 'john', 'emma'].includes(character)) {
+      location.replace('index.html');
+    } else {
+      document.getElementById('continue-button').href = 'game/?c=' + character;
+    }
+  </script>
+</body>
+</html>

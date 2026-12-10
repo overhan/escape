@@ -1,2 +1,0 @@
-Escape API Documentation
-=====================

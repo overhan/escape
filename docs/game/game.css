@@ -1,0 +1,8 @@
+/* Additions to navkolo's own styles (loaded with navkolo.min.js). */
+.message_box {
+    font-family: Georgia, serif;
+}
+
+#message_audio {
+    width: 100%;
+}

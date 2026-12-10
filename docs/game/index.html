@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overhan Escape</title>
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <script src="https://cdn.jsdelivr.net/npm/phaser@4.2.1/dist/phaser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/navkolo@1.1.0/dist/navkolo.min.js"></script>
+    <link rel="stylesheet" href="game.css">
+    <script src="../js/run_stats.js"></script>
+    <script src="js/overhan_game.js"></script>
+</head>
+<body>
+    <noscript>Du brauchst JavaScript, um dieses Spiel zu spielen.</noscript>
+    <div id="game-container"></div>
+    <script>
+        // ?c=alex|john|emma|demo selects the game. Only the character games keep statistics.
+        const GAMES = {
+            alex: { config: 'overhan_alex', stats: true },
+            john: { config: 'overhan_john', stats: true },
+            emma: { config: 'overhan_emma', stats: true },
+            demo: { config: 'demo', stats: false }
+        };
+        const character = new URLSearchParams(location.search).get('c');
+        const game = GAMES[character];
+        if (!game) {
+            location.replace('../');
+        } else {
+            Overhan.loadGameConfig('configs/' + game.config + '.json').then(config => {
+                const recorder = game.stats ? new RunStats.RunRecorder(character) : null;
+                const phaserConfig = Object.assign({}, Navkolo.defaultConfig);
+                phaserConfig.scene = new Overhan.OverhanGame(config, recorder);
+                window.game = new Phaser.Game(phaserConfig);
+            });
+        }
+    </script>
+</body>
+</html>
