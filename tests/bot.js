@@ -26,6 +26,8 @@
     known[kind] = new Set((cfg.globalCovered || {})[kind] || [])
   }
   const isCovered = (kind, id) => cov[kind].has(id) || known[kind].has(id)
+  // scenes seen in an earlier session are no work (else every session walks everywhere again)
+  const knownScenes = new Set(cfg.coveredScenes || [])
 
   // ---- ids for every action in the config -----------------------------------
   const ACTION_LISTS = ['load_actions', 'first_entry_actions', 'entry_actions', 'wrong_code_actions']
@@ -203,12 +205,34 @@
     return 2 // an unsolved, unlocked puzzle is always worth going to (progress)
   }
 
-  function sceneWork (s, sceneId) {
+  /** A guard that only passes for another character (shared stages serve all three). */
+  function otherCharacter (s, guard) {
+    if (!guard) return false
+    if (guard.and) return guard.and.some(g => otherCharacter(s, g))
+    return guard.type === 'variable' && guard.variable === 'character' && !guard.not &&
+      guard.value !== s.gameState.variables.character
+  }
+
+  /** Clicks in the current stage no session has run yet; some need the scenes visited in a certain order. */
+  function stageLeft (s, sceneId) {
+    const stage = s.gameConfig.stages.find(st => (st.scenes || []).some(sc => sc.id === sceneId))
+    let n = 0
+    for (const sc of (stage && stage.scenes) || []) {
+      for (const obj in sc.interactive || {}) {
+        for (const a of sc.interactive[obj]) {
+          if (a.__cov && !isCovered('actions', a.__cov) && !otherCharacter(s, a.guard)) n++
+        }
+      }
+    }
+    return { stage: stage ? stage.id : null, left: n }
+  }
+
+  function sceneWork (s, sceneId, withPuzzle = true) {
     const scene = s.gameDescription.scenes[sceneId]
     if (!scene) return 0
-    let work = s.gameState.visitedScenes.has(sceneId) ? 0 : 1
+    let work = s.gameState.visitedScenes.has(sceneId) || knownScenes.has(sceneId) ? 0 : 1
     for (const obj in scene.interactive || {}) work += uncoveredNow(s, scene.interactive[obj])
-    return work + puzzleWork(s, scene)
+    return work + (withPuzzle ? puzzleWork(s, scene) : 0)
   }
 
   // An ending replaces the page (redirect): keep this page's coverage for the test to read.
@@ -247,15 +271,19 @@
       }
 
       // Shortest path (by clicks) to the nearest other scene with work, using what is clickable now.
+      // sideRoute: the nearest one with work other than its puzzle. The bot takes it before
+      // answering here, since an answer can load the next stage and leave this one behind.
       let route = null
+      let sideRoute = null
       const seen = new Set([curId])
       let frontier = objects.filter(o => o.targets.length).map(o => ({ first: o.name, scene: o.targets[0] }))
-      while (frontier.length && !route) {
+      while (frontier.length && !(route && sideRoute)) {
         const next = []
         for (const step of frontier) {
           if (seen.has(step.scene)) continue
           seen.add(step.scene)
-          if (sceneWork(s, step.scene) > 0) { route = { first: step.first, to: step.scene }; break }
+          if (!sideRoute && sceneWork(s, step.scene, false) > 0) sideRoute = { first: step.first, to: step.scene }
+          if (!route && sceneWork(s, step.scene) > 0) route = { first: step.first, to: step.scene }
           const sc = s.gameDescription.scenes[step.scene]
           for (const obj in (sc && sc.interactive) || {}) {
             for (const t of targetsNow(s, sc.interactive[obj])) next.push({ first: step.first, scene: t })
@@ -314,6 +342,8 @@
         scene: curId,
         objects,
         route,
+        sideRoute,
+        stageLeft: stageLeft(s, curId),
         buttons,
         message: msg.visible ? document.getElementById('message').innerText.slice(0, 60) : null,
         puzzle

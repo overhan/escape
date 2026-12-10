@@ -61,6 +61,8 @@ Format reference: navkolo's `test_config/config.json` at v1.1.0. Extras handled 
   `scripts/check_configs.py:load_merged` merges the same way (a test keeps the two in sync).
 - `audio` on `show_text` / `blocking_text` / `alternative` plays in the message box. `color` on
   `background_fade_tween`; `stop_on_completion` on `background_music_tween`.
+- Like the old engine, every variable a stage mentions (top-level actions and their guards) starts as
+  `false` when the stage loads; navkolo would leave it undefined, and `"value": false` guards need it.
 - The `wrong_code` audio is global: it plays on every wrong answer and can be used in `play_audio`.
 - `statistics: {group, caption, close_group: {caption?, thumbnail}}` on puzzles feeds the statistics page.
   A `close_group` ends a room. `thumbnail` is a file name in `game/assets/background/`.
@@ -80,6 +82,8 @@ After changing a config, run `check_configs.py` and the coverage test for the af
 
 `RunRecorder` (in `run_stats.js`) records `close_group` (start + rooms), `puzzle_solved` and `hint_taken`,
 only the first time each in a run. A new game starts a new run, and reloading restarts the game.
+The last finished run is also kept under its own key, and the stats page shows that one, so starting
+another game does not erase it.
 On the stats page, a room's time is the time since the previous `close_group`.
 
 ## Tests
