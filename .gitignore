@@ -1,4 +1,4 @@
-.env
-pg_data
-.caddy
 .DS_Store
+__pycache__/
+.pytest_cache/
+test-results/

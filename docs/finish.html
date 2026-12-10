@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Escape Room | Overhan Escape | Statistik</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="finish">
+  <div class="container">
+    <div id="site-header"></div>
+    <div class="tm-container">
+      <main>
+        <section class="tm-content" id="finish-section">
+          <div id="no-run" hidden>
+            <h2 class="tm-content-title">Deine Statistiken</h2>
+            <p>
+              Hier erscheint deine Statistik, sobald du ein Spiel bis zum Ende gespielt hast.
+              Sie wird nur in diesem Browser gespeichert.
+            </p>
+            <a href="index.html" class="btn btn-overhan">CHARAKTER WÄHLEN</a>
+          </div>
+        
+          <div id="run" hidden>
+            <h2 class="tm-content-title">Vielen Dank</h2>
+            <p>
+              Vielen Dank, dass du einen Escape-Room von Overhan Escape gespielt hast!
+              Wir hoffen, es hat dir gefallen. Unten stehen die einzelnen Räume und die von dir/euch
+              jeweils benötigte Lösungszeit sowie die verwendeten Hinweise. Ganz unten findest du deine/eure
+              Gesamtzeit. Wir freuen uns sehr über deine/eure Rückmeldung! Bis bald in Overhan-City!
+            </p>
+            <h2 class="tm-content-title">Deine Statistiken</h2>
+            <div id="rooms"></div>
+            <h2 class="tm-content-title mb-5">Gesamtdauer: <span id="total-time"></span></h2>
+        
+            <h2 class="tm-content-title">Feedback</h2>
+            <p>
+              Schreib uns, wie dir das Spiel gefallen hat und wo/wie du von uns gehört hast – vielen Dank :)
+            </p>
+            <a id="feedback-link" class="btn btn-overhan" href="mailto:info@overhan-escape.de">FEEDBACK SENDEN</a>
+            <p class="mt-4"><a href="index.html" class="link">Noch eine Runde mit einem anderen Charakter?</a></p>
+          </div>
+        </section>
+        <script src="js/run_stats.js"></script>
+        <script>
+          (function () {
+            const NAMES = { alex: 'Alex', john: 'John', emma: 'Emma' };
+            const HINTS = ['?', '??', '!'];
+            const THUMBNAILS = 'game/assets/background/';
+            const run = RunStats.loadFinished();
+            if (!run || !run.endedAt) {
+              document.getElementById('no-run').hidden = false;
+              return;
+            }
+            const summary = RunStats.summarize(run);
+            const rooms = document.getElementById('rooms');
+            for (const room of summary.rooms) {
+              const row = document.createElement('div');
+              row.className = 'row stat-row mb-4';
+        
+              const left = document.createElement('div');
+              left.className = 'col-5';
+              const title = document.createElement('h5');
+              title.textContent = room.caption + ' ';
+              const time = document.createElement('small');
+              time.textContent = '(Dauer: ' + RunStats.formatSeconds(room.seconds) + ')';
+              title.append(document.createElement('br'), time);
+              left.append(title);
+              if (room.thumbnail) {
+                const img = document.createElement('img');
+                img.src = THUMBNAILS + room.thumbnail;
+                img.alt = room.caption;
+                left.append(img);
+              }
+        
+              const right = document.createElement('div');
+              right.className = 'col-7';
+              const table = document.createElement('table');
+              table.className = 'table table-dark';
+              const body = table.createTBody();
+              for (const puzzle of room.puzzles) {
+                const tr = body.insertRow();
+                tr.insertCell().textContent = puzzle.caption;
+                const hints = tr.insertCell();
+                HINTS.forEach((name, index) => {
+                  const badge = document.createElement('span');
+                  badge.className = 'badge badge-pill badge-light mr-1' + (puzzle.hints.includes(index) ? ' active' : '');
+                  badge.textContent = name;
+                  badge.title = puzzle.hints.includes(index) ? 'Hinweis genutzt' : 'Hinweis nicht genutzt';
+                  hints.append(badge);
+                });
+              }
+              right.append(table);
+              row.append(left, right);
+              rooms.append(row);
+            }
+            const total = RunStats.formatSeconds(summary.totalSeconds);
+            document.getElementById('total-time').textContent = total;
+            const subject = 'Feedback Overhan Escape (' + (NAMES[run.character] || run.character) + ', ' + total + ')';
+            document.getElementById('feedback-link').href =
+              'mailto:info@overhan-escape.de?subject=' + encodeURIComponent(subject);
+            document.getElementById('run').hidden = false;
+          })();
+        </script>
+      </main>
+      <div id="site-footer"></div>
+    </div>
+  </div>
+  <script src="js/site.js"></script>
+</body>
+</html>

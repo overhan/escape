@@ -1,0 +1,1499 @@
+{
+    "id": "overhan_emma",
+    "puzzles": {
+        "emma_wall": {
+            "code": "111",
+            "stage": "floor_cells",
+            "hints": [
+                "Die Frage bezieht sich nur auf das Kreidebild. Gesucht werden drei Ziffern.",
+                "Was ist das für ein Fabelwesen? Und wie viele davon siehst du?",
+                "Man sieht genau einen Elf. Versuchs mal mit 111."
+            ],
+            "statistics": {
+                "group": "cell",
+                "caption": "Tür",
+                "close_group": {
+                    "caption": "Zelle",
+                    "thumbnail": "emma_cell.jpeg"
+                }
+            }
+        },
+        "emma_box": {
+            "code": "3",
+            "stage": "emma_opened_cell_box",
+            "hints": [
+                "Es ist eine mathematische Formel. Der Wert für \"a\" ist die Lösung. Das Dreieck hat einen rechten Winkel ... Erinnerst du dich an den Satz des Pythagoras?",
+                "Der Satz des Pythagoras lautet: a²+b²=c². Nun musst du die Zahlen nur noch korrekt einsetzen.",
+                "a² + b² = c²<br>a² + 4² = 5²<br>a² + 16 = 25<br>a² = 25 - 16<br>a² = 9<br>a = 3"
+            ],
+            "statistics": {
+                "group": "cell",
+                "caption": "Box"
+            }
+        },
+        "SERVICE_AFTER_FANOUT": {
+            "code": "SERVICE_AFTER_FANOUT",
+            "stage": "valentine"
+        },
+        "valentine1": {
+            "code": "4",
+            "stage": "valentine1_solved",
+            "hints": [
+                "Für dieses Rätsel brauchst du zunächst nur diesen Zettel und später noch etwas anderes ...",
+                "Die beiden freien Kästen mit den zwei Strichen stellen die beiden Absätze auf diesem Zettel dar. In jedem Absatz sind zwei Zahlen versteckt. Die Ergebnisse müssen dann noch übersetzt werden.",
+                "Absatz 1: ver<b>zwei</b>feln und oben<b>drei</b>n ergibt 23<br>Absatz 2: <b>fünf</b> und <b>drei</b> ergibt 53<br>Die 68 ist die dritte Zahl. Übersetzt du die Zahlen im Periodensystem, ergibt sich: 23 = V, 35 = I, 68 = Er. Die Lösung lautet also 4. Merke dir diese Lösung von Rätsel 1 gut!"
+            ],
+            "statistics": {
+                "group": "valentine",
+                "caption": "Absätze"
+            }
+        },
+        "valentine2": {
+            "code": "9",
+            "stage": "valentine2_solved",
+            "hints": [
+                "Hier geht es nicht noch einmal um den Satz des Pythagoras, sondern darum, die Werte von Y und Z zu ermitteln. Erkennst du den Bildausschnitt mit dem Kasten und den beiden Pfeilen aus dem ersten Rätsel wieder?",
+                "Der Kasten mit den beiden Pfeilen lässt sich auf Zettel 1 wiederfinden. Das bedeutet X = 68. Jetzt musst du nur noch rausfinden, welche Zahlen für Y und Z eingesetzt werden müssen. Auch hier wird dir das Periodensystem helfen.",
+                "Die Grafik zeigt dir an, wie man zu Y und Z gelangt. Y bekommst du, wenn du im Periodensystem von der 68 aus 6 Felder nach oben gehst. Du gelangst zur 7, also dem „N“. Für Z musst du von der 68 5 Felder nach links gehen. Hier landest du bei der 63, also „Eu“. Die Lösung lautet Y, Z, Y, also N Eu N. Merke dir die 9 als zweite Lösungszahl!"
+            ],
+            "statistics": {
+                "group": "valentine",
+                "caption": "Dreieck"
+            }
+        },
+        "valentine3": {
+            "code": "9",
+            "stage": "valentine3_solved",
+            "hints": [
+                "Dass der Wecker auf dem Kopf steht, ist dir sicherlich schon aufgefallen, oder? Und auch das Y aus dem zweiten Rätsel lässt sich hier wiederfinden.",
+                "Drehst du den Wecker um, ergeben sich die Zahlenwerte 10, 92 und Y. Du musst nur noch kombinieren.",
+                "Y steht für 7, also „N“. Das hast du beim zweiten Rätsel bereits rausgefunden. Die 10 steht im Periodensystem für „Ne“ und die 92 für „U“. Daraus lässt sich die Zahl Ne U N bilden. Also ist 9 deine dritte Lösungszahl. Hast du jetzt alle drei Zahlen zusammen? Dann geh rüber zur Tür."
+            ],
+            "statistics": {
+                "group": "valentine",
+                "caption": "Uhr"
+            }
+        },
+        "valentine": {
+            "code": "499",
+            "stage": "valentine_solved",
+            "hints": [
+                "Gesucht werden drei Zahlen. Um die Tür öffnen zu können, musst du die Lösungen von den drei hier versteckten Rätseln kombinieren.",
+                "Die Reihenfolge der Rätsellösungen ist 1, 2, 3. Die Lösung von Rätsel 1 ist also die erste gesuchte Zahl, die Lösung von Rätsel 2 die zweite und die Lösung von Rätsel 3 ist die dritte gesuchte Zahl für den Türcode.",
+                "Die gesuchte Zahl lautet 499."
+            ],
+            "statistics": {
+                "group": "valentine",
+                "caption": "Tür",
+                "close_group": {
+                    "caption": "Periodensystem",
+                    "thumbnail": "valentine_room.jpeg"
+                }
+            }
+        },
+        "SERVICE_TO_EMMA_DEATH_ROOM": {
+            "code": "SERVICE_TO_EMMA_DEATH_ROOM",
+            "stage": "emma_in_death_room",
+            "statistics": {
+                "group": "courtyard",
+                "caption": "Innenhof",
+                "close_group": {
+                    "thumbnail": "courtyard.jpeg"
+                }
+            }
+        },
+        "emma_death_trapdoor": {
+            "code": "Ziegelstein",
+            "stage": "emma_opened_death_trapdoor",
+            "hints": [
+                "Gesucht wird ein Wort, das sich in dem Bild versteckt.",
+                "Das Bild besteht aus drei Teilen: Ziege, Igel und Stein.",
+                "Das Lösungswort lautet „Ziegelstein“."
+            ],
+            "statistics": {
+                "group": "death_room",
+                "caption": "Falltür"
+            }
+        },
+        "emma_death_valves": {
+            "code": "9013",
+            "stage": "emma_solved_death_valves",
+            "hints": [
+                "In der ersten Zeile werden bereits vier Räder ausgeschlossen. Daraus ergibt sich in der dritten Zeile, dass Dunkelgrün und Hellblau korrekt sind und laut vierter Zeile entweder Rot oder Schwarz.",
+                "Wenn in der vierten Zeile Schwarz richtig wäre, dann wüsstest du bereits drei Räder, nämlich Dunkelgrün, Hellblau und Schwarz. Aber dann könnten in der letzten Zeile nicht zwei Räder richtig sein. Also muss Rot richtig sein und entweder Gelb oder Dunkelblau, da Hellgrün laut der ersten Zeile nicht korrekt ist.",
+                "Laut der vierten Zeile steht Rot an der richtigen Stelle. In der fünften Zeile ist Rot somit an der falschen Stelle und an der richtigen Stelle muss Dunkelblau sein. Da Hellblau in der dritten Zeile an der falschen Stelle steht, muss das Rad als letztes gedreht werden und somit kommt Hellgrün an dritter Stelle. Du musst die Räder also in folgender Reihenfolge drehen: Rot, Dunkelblau, Dunkelgrün und Hellblau. Übersetzt du die Farben in der Legende, ergibt das folgenden Code: 9013."
+            ],
+            "statistics": {
+                "group": "death_room",
+                "caption": "Räder"
+            }
+        },
+        "emma_death_door": {
+            "code": "8981",
+            "stage": "cards",
+            "hints": [
+                "Gesucht wird eine 4-stellige Zahl. Nutze die Lösung aus dem Räder-Rätsel.",
+                "Die gesuchten Räder im Rätsel gehören zu den Zahlen 0, 1, 3 und 9. Übrig sind also noch 2, 4, 5, 6, 7 und 8. Die Lösung vom Räder-Rätsel lautete ja 9013. Nun nutze dieses Wissen für die Rechenaufgabe.",
+                "Gerechnet werden muss die Lösungszahl - die Summe der übrigen Räder. Also: 9013 - (2+4+5+6+7+8) = 8981"
+            ],
+            "statistics": {
+                "group": "death_room",
+                "caption": "Tür",
+                "close_group": {
+                    "caption": "Todesraum",
+                    "thumbnail": "emma_death_room_open.jpeg"
+                }
+            }
+        },
+        "cards": {
+            "code": "OVERHAN CITY",
+            "stage": "doorbells",
+            "hints": [
+                "Die Kartenfarbe und das Alphabet stehen miteinander in Verbindung.",
+                "Du musst auf beiden Seiten jeweils das richtige Herz und das richtige Karo abzählen, beginnend mit Ass=A, 2=B, 3=C usw.",
+                "Wenn man alles richtig übersetzt, lautet das Codewort OVERHAN CITY<br>(2=O 9=V 5=E 5=R 8=H A=A A=N, 3=C 9=I 7=T D=Y)."
+            ],
+            "statistics": {
+                "group": "cards_room",
+                "caption": "Karten",
+                "close_group": {
+                    "thumbnail": "cards_zoom.jpeg"
+                }
+            }
+        },
+        "doorbells": {
+            "code": "9241",
+            "stage": "doorbells_solved",
+            "hints": [
+                "Du brauchst vier Ziffern für den Türcode. Und es gibt vier Papierknöllchen. In jedem Knöllchen verstecken sich die Hinweise für eine der Ziffern. Und dann gibt es ja noch dieses Klingelschild ...",
+                "Manche Nachnamen auf dem Klingelschild sind mit Wörtern aus dem Text identisch. Zufall? Wohl kaum. Schau dir an, wo genau sich die Namen auf dem Klingelschild befinden. Es kann hilfreich sein, die Positionen abzuzeichnen.",
+                "Die Wörter/Namen, die du finden musstest, lauten:<br>Zettel 1: Schuster, Weg, Rot, Zeit, Güter<br>Zettel 2: Ehrlich, Höfe, Winkel, Muse, Klar, Glück<br>Zettel 3: Parat, Hauch, Kurz, Kühn, Großer<br>Zettel 4: Dreier, Richter, Henker<br>Verbindest du sie jeweils in der angegebenen Reihenfolge auf dem Klingelschild, dann ergeben sich folgende Zahlen: 9, 2, 4 und 1. Und damit hast du den Türcode! Und nun: Hereinspaziert!"
+            ],
+            "statistics": {
+                "group": "doorbells",
+                "caption": "Klingelschild",
+                "close_group": {
+                    "thumbnail": "doorbells_zoom.jpeg"
+                }
+            }
+        },
+        "emma_private_room": {
+            "code": "ESMDF",
+            "stage": "emma_solved_private_room",
+            "hints": [
+                "Gesucht werden fünf Buchstaben. Hast du die Tonspur schon entdeckt?",
+                "Der Satz ist gleich. Aber die Betonung ändert sich. Höre nochmal genau hin, welche Worte jeweils betont werden.",
+                "Beim ersten Mal wird das 1. Wort betont. Beim zweiten Mal das 5. Wort. Beim dritten Mal das 4. Wort, beim vierten Mal das 2. Wort und beim fünften Mal das 3. Wort. Gezählt wird immer der Anfangsbuchstabe der betonten Wörter. Der Code lautet also: ESMDF."
+            ],
+            "statistics": {
+                "group": "private_room",
+                "caption": "Privatzimmer",
+                "close_group": {
+                    "thumbnail": "emma_private_room.jpeg"
+                }
+            }
+        },
+        "elevator_hints": {
+            "code": "elevator_finished",
+            "stage": "elevator_finished",
+            "hints": [
+                "Hast du den Zettel genau angeguckt? Und auch schon den Knopf mit der Glocke gedrückt?",
+                "Du musst den Hinweis, den der Tyrann dir gibt, mit dem Zettel kombinieren. Die Sätze sind nicht ohne Grund so angeordnet.",
+                "Der Tyrann hat es ganz klar betont: Von unten nach oben! Guck dir doch mal die Anfangsbuchstaben der Sätze an. Von unten nach oben. Na? Die ergeben das Wort „sieben“. In Etage 7 geht es also in die Freiheit!"
+            ],
+            "statistics": {
+                "group": "elevator",
+                "caption": "Fahrstuhl",
+                "close_group": {
+                    "thumbnail": "emma_elevator_open.jpeg"
+                }
+            },
+            "hide_code_input": true
+        },
+        "SERVICE_ELEVATOR_FLOOR_7": {
+            "code": "SERVICE_ELEVATOR_FLOOR_7",
+            "stage": "elevator_solved"
+        }
+    },
+    "includes": [
+        "common_stages.json"
+    ],
+    "stages": [
+        {
+            "id": "initial",
+            "load_actions": [
+                {
+                    "type": "set_variable",
+                    "variable": "character",
+                    "value": "emma"
+                },
+                {
+                    "type": "enter_code",
+                    "puzzle": "SERVICE_COMMON_INITIAL",
+                    "code": "SERVICE_COMMON_INITIAL"
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": "start",
+            "audio": {
+                "emma_start": [
+                    "emma_start.ogg",
+                    "emma_start.mp3"
+                ]
+            },
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "emma_cell"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "emma_cell",
+                    "background": "emma_cell.jpeg",
+                    "puzzle": "emma_wall",
+                    "first_entry_actions": [
+                        {
+                            "type": "hide_interactive_elements"
+                        },
+                        {
+                            "type": "background_fade_tween",
+                            "color": "0x000000",
+                            "tween": {
+                                "alpha": {
+                                    "from": 1,
+                                    "to": 0
+                                },
+                                "duration": 20000
+                            }
+                        },
+                        {
+                            "type": "set_background_music",
+                            "audio": "background_indoor"
+                        },
+                        {
+                            "type": "play_audio",
+                            "audio": "gong",
+                            "audio_config": {
+                                "volume": 0.5
+                            }
+                        },
+                        {
+                            "type": "delayed_actions",
+                            "delay": 3000,
+                            "next": [
+                                {
+                                    "type": "blocking_text",
+                                    "text": "Guten Morgen, Emma! Ich hoffe, das Sedativum hat dich nicht zu sehr ausgeknockt. Die anderen beiden sind schon wach. Sieh dich gut in deinem Raum um. Und dann mach dich auf den Weg. Du weißt ja: Nur, wer den Fahrstuhl als Erstes erreicht, kann damit auch in die Freiheit fahren ...",
+                                    "audio": "emma_start",
+                                    "next": []
+                                }
+                            ]
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "emma_cell_box",
+                            "x": 0.2178,
+                            "y": 0.8270,
+                            "width": 0.1045,
+                            "height": 0.1012
+                        },
+                        {
+                            "id": "emma_cell_door",
+                            "x": 0.4620,
+                            "y": 0.4154,
+                            "width": 0.1868,
+                            "height": 0.7039
+                        }
+                    ],
+                    "interactive": {
+                        "emma_cell_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_box_closed"
+                            }
+                        ],
+                        "emma_cell_door": [
+                            {
+                                "guard": {
+                                    "type": "puzzle_solved",
+                                    "puzzle": "emma_wall",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "puzzle_solved",
+                                    "puzzle": "emma_wall"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "floor_cells"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_box_closed",
+                    "background": "emma_box_closed.jpeg",
+                    "puzzle": "emma_box",
+                    "objects": [
+                        {
+                            "id": "emma_box",
+                            "x": 0.5104,
+                            "y": 0.6427,
+                            "width": 0.3261,
+                            "height": 0.4758
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_cell"
+                            }
+                        ],
+                        "emma_box": [
+                            {
+                                "type": "show_text",
+                                "text": "Die Box ist verschlossen!"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "emma_opened_cell_box",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "emma_box_open"
+                },
+                {
+                    "type": "show_text",
+                    "text": "Schuhe! Die kannst du sicher gut gebrauchen, du bist ja barfuß."
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "emma_box_open",
+                    "background": "emma_box_open.jpeg",
+                    "objects": [
+                        {
+                            "id": "emma_shoes",
+                            "x": 0.4922,
+                            "y": 0.6563,
+                            "width": 0.1877,
+                            "height": 0.2100
+                        }
+                    ],
+                    "interactive": {
+                        "emma_shoes": [
+                            {
+                                "type": "set_variable",
+                                "variable": "shoes_taken",
+                                "value": true
+                            },
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_box_empty"
+                            },
+                            {
+                                "type": "show_text",
+                                "text": "Die passen perfekt."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_box_empty",
+                    "background": "emma_box_empty.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_cell_box_open"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_cell_box_open",
+                    "background": "emma_cell_box_open.jpeg",
+                    "puzzle": "emma_wall",
+                    "interactive_inherit": "emma_cell",
+                    "interactive": {
+                        "emma_cell_box": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_box_empty"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "valentine",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "valentine_room"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "valentine_room",
+                    "background": "valentine_room.jpeg",
+                    "objects": [
+                        {
+                            "id": "valentine_room_clock",
+                            "x": 0.4968,
+                            "y": 0.5264,
+                            "width": 0.0510,
+                            "height": 0.0619
+                        },
+                        {
+                            "id": "valentine_room_table",
+                            "x": 0.4743,
+                            "y": 0.2145,
+                            "width": 0.0892,
+                            "height": 0.1178
+                        },
+                        {
+                            "id": "valentine_room_letter1",
+                            "x": 0.6225,
+                            "y": 0.5566,
+                            "width": 0.0544,
+                            "height": 0.0257
+                        },
+                        {
+                            "id": "valentine_room_letter2",
+                            "x": 0.3873,
+                            "y": 0.7787,
+                            "width": 0.0493,
+                            "height": 0.0347
+                        },
+                        {
+                            "id": "valentine_room_door",
+                            "x": 0.8455,
+                            "y": 0.4041,
+                            "width": 0.0382,
+                            "height": 0.7900
+                        }
+                    ],
+                    "interactive": {
+                        "valentine_room_clock": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "valentine_clock"
+                            }
+                        ],
+                        "valentine_room_table": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "valentine_table"
+                            }
+                        ],
+                        "valentine_room_letter1": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "valentine_letter1"
+                            }
+                        ],
+                        "valentine_room_letter2": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "valentine_letter2"
+                            }
+                        ],
+                        "valentine_room_door": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "valentine_door"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "valentine_clock",
+                    "background": "valentine_clock.jpeg",
+                    "puzzle": "valentine3",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "valentine_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "valentine_table",
+                    "background": "valentine_table.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "valentine_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "valentine_letter1",
+                    "background": "valentine_letter1.jpeg",
+                    "puzzle": "valentine1",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "valentine_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "valentine_letter2",
+                    "background": "valentine_letter2.jpeg",
+                    "puzzle": "valentine2",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "valentine_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "valentine_door",
+                    "background": "valentine_door.jpeg",
+                    "puzzle": "valentine",
+                    "puzzle_depends_on": [
+                        "valentine1",
+                        "valentine2",
+                        "valentine3"
+                    ],
+                    "objects": [
+                        {
+                            "id": "valentine_door_door",
+                            "x": 0.5338,
+                            "y": 0.4502,
+                            "width": 0.2624,
+                            "height": 0.8489
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "valentine_room"
+                            }
+                        ],
+                        "valentine_door_door": [
+                            {
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "valentine1_solved",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Bravo! Das war gar nicht so einfach. Dann versuch es gleich mal mit dem zweiten Rätsel."
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": "valentine2_solved",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Das Periodensystem scheinst du durchschaut zu haben. Dann mal weiter ..."
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": "valentine3_solved",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Sehr gut. Wenn du jetzt alle Lösungen zusammen hast, kannst du es an der Tür versuchen."
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": "valentine_solved",
+            "load_actions": [
+                {
+                    "type": "blocking_text",
+                    "text": "Das war schon etwas anspruchsvoller. Aber du hast noch nicht einmal die Hälfte der Strecke zurückgelegt. Und die anderen sind immer noch vor dir. Beeil dich, wenn du nicht als Letztes am Fahrstuhl ankommen willst.",
+                    "next": [
+                        {
+                            "type": "enter_code",
+                            "puzzle": "SERVICE_TO_COURTYARD",
+                            "code": "SERVICE_TO_COURTYARD"
+                        }
+                    ]
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": "emma_in_death_room",
+            "audio": {
+                "emma_death": [
+                    "emma_death.ogg",
+                    "emma_death.mp3"
+                ],
+                "goat": [
+                    "goat.ogg",
+                    "goat.mp3"
+                ]
+            },
+            "load_actions": [
+                {
+                    "type": "blocking_text",
+                    "text": "Dein Schlüssel passt. Dieser Raum ist nur für dich. Viel Erfolg!",
+                    "next": [
+                        {
+                            "type": "go_to_scene",
+                            "scene": "emma_death_room"
+                        }
+                    ]
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "emma_death_room",
+                    "background": "emma_death_room.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Hallo Emma. Du konntest den Schlüssel leicht unter dem Stein hervorholen, aber dies ist dein persönlicher Todesraum! Dieser Raum wird mit Wasserdampf geheizt und die Temperatur erhöht sich stetig. Wenn du die Rohre nicht schnell genug in der richtigen Reihenfolge zudrehst, wirst du also dampfgegart. Die Zeit läuft! Ich lehne mich mal zurück und schaue auf meinen Monitoren zu. Auch, wie die anderen beiden sich in ihren Räumen schlagen ...",
+                            "audio": "emma_death"
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "emma_death_room_floor",
+                            "x": 0.5355,
+                            "y": 0.8603,
+                            "width": 0.1333,
+                            "height": 0.1677
+                        },
+                        {
+                            "id": "emma_death_room_paper",
+                            "x": 0.7661,
+                            "y": 0.2787,
+                            "width": 0.0153,
+                            "height": 0.1163
+                        },
+                        {
+                            "id": "emma_death_room_valves",
+                            "x": 0.2161,
+                            "y": 0.4615,
+                            "width": 0.1877,
+                            "height": 0.6692
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_death_door"
+                            }
+                        ],
+                        "emma_death_room_floor": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_death_trapdoor_closed"
+                            }
+                        ],
+                        "emma_death_room_paper": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_death_paper"
+                            }
+                        ],
+                        "emma_death_room_valves": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_death_valves"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_death_trapdoor_closed",
+                    "background": "emma_death_trapdoor_closed.jpeg",
+                    "puzzle": "emma_death_trapdoor",
+                    "objects": [
+                        {
+                            "id": "emma_death_trapdoor_closed_goat",
+                            "x": 0.3635,
+                            "y": 0.4819,
+                            "width": 0.1682,
+                            "height": 0.3595
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_death_room"
+                            }
+                        ],
+                        "emma_death_trapdoor_closed_goat": [
+                            {
+                                "type": "play_audio",
+                                "audio": "goat"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_death_paper",
+                    "background": "emma_death_paper.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "guard": {
+                                    "type": "puzzle_solved",
+                                    "puzzle": "emma_death_trapdoor",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "emma_death_room"
+                            },
+                            {
+                                "guard": {
+                                    "type": "puzzle_solved",
+                                    "puzzle": "emma_death_trapdoor"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "emma_death_room_open"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_death_valves",
+                    "background": "emma_death_valves.jpeg",
+                    "puzzle": "emma_death_valves",
+                    "puzzle_depends_on": [
+                        "emma_death_trapdoor"
+                    ],
+                    "wrong_code_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Falsche Reihenfolge! Und langsam wird es doch recht heiß hier im Raum. Die Temperatur steigt und steigt ..."
+                        }
+                    ],
+                    "interactive_inherit": "emma_death_paper"
+                },
+                {
+                    "id": "emma_death_door",
+                    "background": "emma_death_door.jpeg",
+                    "puzzle": "emma_death_door",
+                    "puzzle_depends_on": [
+                        "emma_death_valves"
+                    ],
+                    "objects": [
+                        {
+                            "id": "emma_death_door_door",
+                            "x": 0.4671,
+                            "y": 0.4811,
+                            "width": 0.2072,
+                            "height": 0.7689
+                        }
+                    ],
+                    "interactive": {
+                        "right": [
+                            {
+                                "guard": {
+                                    "type": "puzzle_solved",
+                                    "puzzle": "emma_death_trapdoor",
+                                    "not": true
+                                },
+                                "type": "go_to_scene",
+                                "scene": "emma_death_room"
+                            },
+                            {
+                                "guard": {
+                                    "type": "puzzle_solved",
+                                    "puzzle": "emma_death_trapdoor"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "emma_death_room_open"
+                            }
+                        ],
+                        "emma_death_door_door": [
+                            {
+                                "guard": {
+                                    "type": "puzzle_solved",
+                                    "puzzle": "emma_death_door",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "puzzle_solved",
+                                    "puzzle": "emma_death_door"
+                                },
+                                "type": "go_to_scene",
+                                "scene": "cards_room"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "emma_opened_death_trapdoor",
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "emma_death_trapdoor_open"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "emma_death_trapdoor_open",
+                    "background": "emma_death_trapdoor_open.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_death_room_open"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_death_room_open",
+                    "background": "emma_death_room_open.jpeg",
+                    "interactive_inherit": "emma_death_room",
+                    "interactive": {
+                        "emma_death_room_floor": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_death_trapdoor_open"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "emma_solved_death_valves",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Glück gehabt, die Reihenfolge war korrekt. Die Temperatur kann sich nun nicht weiter erhöhen. Für den Moment bleibst du also am Leben. Jetzt musst du nur noch schnell hier rausfinden. Versuch dir den Lösungscode bis zur Tür zu merken."
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": "cards",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Es ist schon recht warm geworden in deinem Raum. Da bist du gerade noch mal mit heiler Haut davongekommen. Aber die anderen auch – und sie waren schon wieder einen Tick schneller als du. Es ist auch schon über die Hälfte des Weges geschafft, also leg nochmal einen Zahn zu!"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "cards_room",
+                    "background": "cards_room.jpeg",
+                    "puzzle": "cards",
+                    "objects": [
+                        {
+                            "id": "cards_room_zoom",
+                            "x": 0.6964,
+                            "y": 0.2477,
+                            "width": 0.1868,
+                            "height": 0.1239
+                        },
+                        {
+                            "id": "cards_room_door",
+                            "x": 0.7762,
+                            "y": 0.4434,
+                            "width": 0.0391,
+                            "height": 0.0952
+                        }
+                    ],
+                    "interactive": {
+                        "cards_room_zoom": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "cards_zoom"
+                            }
+                        ],
+                        "cards_room_door": [
+                            {
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "cards_zoom",
+                    "background": "cards_zoom.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "cards_room"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "doorbells",
+            "audio": {
+                "paper_fold1": [
+                    "paper_fold1.ogg",
+                    "paper_fold1.mp3"
+                ],
+                "paper_unfold1": [
+                    "paper_unfold1.ogg",
+                    "paper_unfold1.mp3"
+                ],
+                "paper_fold2": [
+                    "paper_fold2.ogg",
+                    "paper_fold2.mp3"
+                ],
+                "paper_unfold2": [
+                    "paper_unfold2.ogg",
+                    "paper_unfold2.mp3"
+                ],
+                "paper_fold3": [
+                    "paper_fold3.ogg",
+                    "paper_fold3.mp3"
+                ],
+                "paper_unfold3": [
+                    "paper_unfold3.ogg",
+                    "paper_unfold3.mp3"
+                ],
+                "paper_fold4": [
+                    "paper_fold4.ogg",
+                    "paper_fold4.mp3"
+                ],
+                "paper_unfold4": [
+                    "paper_unfold4.ogg",
+                    "paper_unfold4.mp3"
+                ]
+            },
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "doorbells"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "doorbells",
+                    "background": "doorbells.jpeg",
+                    "puzzle": "doorbells",
+                    "objects": [
+                        {
+                            "id": "door_with_bells_letter1",
+                            "x": 0.5758,
+                            "y": 0.8119,
+                            "width": 0.0374,
+                            "height": 0.0559
+                        },
+                        {
+                            "id": "door_with_bells_letter2",
+                            "x": 0.7100,
+                            "y": 0.9653,
+                            "width": 0.0425,
+                            "height": 0.0332
+                        },
+                        {
+                            "id": "door_with_bells_letter3",
+                            "x": 0.8956,
+                            "y": 0.9018,
+                            "width": 0.0314,
+                            "height": 0.0544
+                        },
+                        {
+                            "id": "door_with_bells_letter4",
+                            "x": 0.9113,
+                            "y": 0.7409,
+                            "width": 0.0323,
+                            "height": 0.0529
+                        },
+                        {
+                            "id": "door_with_bells_door",
+                            "x": 0.6964,
+                            "y": 0.3822,
+                            "width": 0.1953,
+                            "height": 0.7069
+                        },
+                        {
+                            "id": "doorbells_zoom",
+                            "x": 0.9024,
+                            "y": 0.2024,
+                            "width": 0.1826,
+                            "height": 0.2145
+                        }
+                    ],
+                    "interactive": {
+                        "door_with_bells_letter1": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "doorbells_letter1"
+                            },
+                            {
+                                "type": "play_audio",
+                                "audio": "paper_unfold1"
+                            }
+                        ],
+                        "door_with_bells_letter2": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "doorbells_letter2"
+                            },
+                            {
+                                "type": "play_audio",
+                                "audio": "paper_unfold2"
+                            }
+                        ],
+                        "door_with_bells_letter3": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "doorbells_letter3"
+                            },
+                            {
+                                "type": "play_audio",
+                                "audio": "paper_unfold3"
+                            }
+                        ],
+                        "door_with_bells_letter4": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "doorbells_letter4"
+                            },
+                            {
+                                "type": "play_audio",
+                                "audio": "paper_unfold4"
+                            }
+                        ],
+                        "doorbells_zoom": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "doorbells_zoom"
+                            }
+                        ],
+                        "door_with_bells_door": [
+                            {
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "doorbells_letter1",
+                    "background": "doorbells_letter1.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "doorbells"
+                            },
+                            {
+                                "type": "play_audio",
+                                "audio": "paper_fold1"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "doorbells_letter2",
+                    "background": "doorbells_letter2.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "doorbells"
+                            },
+                            {
+                                "type": "play_audio",
+                                "audio": "paper_fold2"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "doorbells_letter3",
+                    "background": "doorbells_letter3.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "doorbells"
+                            },
+                            {
+                                "type": "play_audio",
+                                "audio": "paper_fold3"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "doorbells_letter4",
+                    "background": "doorbells_letter4.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "doorbells"
+                            },
+                            {
+                                "type": "play_audio",
+                                "audio": "paper_fold4"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "doorbells_zoom",
+                    "background": "doorbells_zoom.jpeg",
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "doorbells"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "doorbells_solved",
+            "load_actions": [
+                {
+                    "type": "blocking_text",
+                    "text": "Richtiger Code. Die Tür ist offen.",
+                    "next": [
+                        {
+                            "type": "enter_code",
+                            "puzzle": "SERVICE_TO_PRIVATE_DOORS",
+                            "code": "SERVICE_TO_PRIVATE_DOORS"
+                        }
+                    ]
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": "private_room",
+            "audio": {
+                "emma_private": [
+                    "emma_private.ogg",
+                    "emma_private.mp3"
+                ],
+                "emma_private_puzzle": [
+                    "emma_private_puzzle.ogg",
+                    "emma_private_puzzle.mp3"
+                ],
+                "background_emma_private": [
+                    "background_emma_private.ogg",
+                    "background_emma_private.mp3"
+                ]
+            },
+            "load_actions": [
+                {
+                    "type": "blocking_text",
+                    "text": "Respekt! Soviel Kraft sieht man dir gar nicht an. Dann mal hereinspaziert!",
+                    "next": [
+                        {
+                            "type": "go_to_scene",
+                            "scene": "emma_private_room"
+                        }
+                    ]
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "emma_private_room",
+                    "background": "emma_private_room.jpeg",
+                    "first_entry_actions": [
+                        {
+                            "type": "set_background_music",
+                            "audio": "background_emma_private",
+                            "audio_config": {
+                                "volume": 0.25
+                            }
+                        },
+                        {
+                            "type": "show_text",
+                            "text": "Hallo Emma! Willkommen in deinem Zimmer! Nimm dir was zu essen und was zu trinken. Stärke dich ein wenig. Der bisherige Weg war doch recht kräftezehrend und ein bisschen was liegt ja auch noch vor dir. Schau dich ganz genau um. Vermisst du deinen Hund? Und was ist eigentlich mit deinem Lover? Da ist man gerade frisch verliebt und wird gleich auf unbestimmte Zeit voneinander getrennt. Es gibt so viele Gründe, um als Erstes beim Fahrstuhl anzukommen. Aber so leicht lässt sich die Tür nicht öffnen ...",
+                            "audio": "emma_private"
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "emma_private_room_table1",
+                            "x": 0.2255,
+                            "y": 0.5566,
+                            "width": 0.1333,
+                            "height": 0.2009
+                        },
+                        {
+                            "id": "emma_private_room_table2",
+                            "x": 0.5656,
+                            "y": 0.3875,
+                            "width": 0.0561,
+                            "height": 0.1103
+                        },
+                        {
+                            "id": "emma_private_room_dog",
+                            "x": 0.4178,
+                            "y": 0.0816,
+                            "width": 0.1274,
+                            "height": 0.1631
+                        }
+                    ],
+                    "interactive": {
+                        "right": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_private_door"
+                            }
+                        ],
+                        "emma_private_room_table1": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_private_table1"
+                            },
+                            {
+                                "type": "background_music_tween",
+                                "tween": {
+                                    "volume": 0.1,
+                                    "duration": 1000
+                                }
+                            }
+                        ],
+                        "emma_private_room_table2": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_private_table2"
+                            }
+                        ],
+                        "emma_private_room_dog": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_private_dog"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_private_table1",
+                    "background": "emma_private_table1.jpeg",
+                    "objects": [
+                        {
+                            "id": "emma_private_table1_photo",
+                            "x": 0.4102,
+                            "y": 0.5159,
+                            "width": 0.1665,
+                            "height": 0.2130
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_private_room"
+                            },
+                            {
+                                "type": "background_music_tween",
+                                "tween": {
+                                    "volume": 0.25,
+                                    "duration": 1000
+                                }
+                            }
+                        ],
+                        "emma_private_table1_photo": [
+                            {
+                                "type": "play_audio",
+                                "audio": "emma_private_puzzle"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_private_table2",
+                    "background": "emma_private_table2.jpeg",
+                    "entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Probier ruhig einen Chip. Oder besser gleich 5!"
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "id": "emma_private_table2_dog",
+                            "x": 0.4968,
+                            "y": 0.4577,
+                            "width": 0.0747,
+                            "height": 0.2447
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_private_room"
+                            }
+                        ],
+                        "emma_private_table2_dog": [
+                            {
+                                "type": "show_text",
+                                "text": "Ist der süüüüß!!!"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_private_dog",
+                    "background": "emma_private_dog.jpeg",
+                    "entry_actions": [
+                        {
+                            "type": "show_text",
+                            "text": "Ich möchte noch einmal betonen, dass du deinem Hund auch sehr fehlst."
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_private_room"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "emma_private_door",
+                    "background": "emma_private_door.jpeg",
+                    "puzzle": "emma_private_room",
+                    "objects": [
+                        {
+                            "id": "emma_private_door_door",
+                            "x": 0.2149,
+                            "y": 0.5340,
+                            "width": 0.1223,
+                            "height": 0.3912
+                        }
+                    ],
+                    "interactive": {
+                        "left": [
+                            {
+                                "type": "go_to_scene",
+                                "scene": "emma_private_room"
+                            }
+                        ],
+                        "emma_private_door_door": [
+                            {
+                                "guard": {
+                                    "type": "puzzle_solved",
+                                    "puzzle": "emma_private_room",
+                                    "not": true
+                                },
+                                "type": "show_text",
+                                "text": "Die Tür ist verschlossen!"
+                            },
+                            {
+                                "guard": {
+                                    "type": "puzzle_solved",
+                                    "puzzle": "emma_private_room"
+                                },
+                                "type": "enter_code",
+                                "puzzle": "SERVICE_PRIVATE_ROOM_TO_ELEVATOR",
+                                "code": "SERVICE_PRIVATE_ROOM_TO_ELEVATOR"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "emma_solved_private_room",
+            "load_actions": [
+                {
+                    "type": "show_text",
+                    "text": "Das ging überraschend schnell! Da konntest du dich aber früh losreißen von deinen Lieben. Die anderen beiden sind nicht so schnell. Jetzt bist du also vorne! Nutze deinen Vorsprung weise!"
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": "inside_elevator",
+            "audio": {
+                "elevator_help": [
+                    "emma_elevator_help.ogg",
+                    "emma_elevator_help.mp3"
+                ]
+            },
+            "load_actions": [
+                {
+                    "type": "go_to_scene",
+                    "scene": "elevator_closed"
+                }
+            ],
+            "scenes": [
+                {
+                    "id": "elevator_closed",
+                    "background": "emma_elevator_closed.jpeg",
+                    "puzzle": "elevator_hints",
+                    "first_entry_actions": [
+                        {
+                            "type": "blocking_text",
+                            "text": "Soso. Da hast du es also tatsächlich vor allen anderen in den Fahrstuhl geschafft. Aber natürlich wäre es zu leicht, wenn du einfach damit losfahren könntest. Du weißt ja auch noch gar nicht, in welche Etage du musst. Aber schau dich um: Auch das lässt sich herausfinden.<br><br>ACHTUNG: Dies ist das letzte Rätsel! Nur eine Nummer bringt dich in die Freiheit, die anderen direkt wieder zurück in eine Gefängniszelle. Du hast nur <b>einen Versuch</b>, die richtige Etage auszuwählen!!!",
+                            "next": []
+                        },
+                        {
+                            "type": "set_background_music",
+                            "audio": "background_elevator",
+                            "audio_config": {
+                                "volume": 0.5
+                            }
+                        }
+                    ],
+                    "interactive_inherit": "elevator_template"
+                },
+                {
+                    "id": "elevator_open",
+                    "background": "emma_elevator_open.jpeg",
+                    "puzzle": "elevator_hints",
+                    "interactive_inherit": "elevator_template"
+                }
+            ]
+        }
+    ]
+}
