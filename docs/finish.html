@@ -35,12 +35,20 @@
             <h2 class="tm-content-title">Deine Statistiken</h2>
             <div id="rooms"></div>
             <h2 class="tm-content-title mb-5">Gesamtdauer: <span id="total-time"></span></h2>
-        
+
+            <h2 class="tm-content-title">Spenden</h2>
+            <p id="donation">
+              Hat Euch unser Spiel gefallen? Dann freuen wir uns, wenn Du über
+              <a class="link" href="https://www.aktion-deutschland-hilft.de/de/hilfseinsaetze/nothilfe-ukraine/"
+                 target="_blank" rel="noopener">Aktion Deutschland Hilft – Nothilfe Ukraine</a>
+              eine Spende hinterlässt. Vielen Dank :)
+            </p>
+
             <h2 class="tm-content-title">Feedback</h2>
             <p>
               Schreib uns, wie dir das Spiel gefallen hat und wo/wie du von uns gehört hast – vielen Dank :)
             </p>
-            <a id="feedback-link" class="btn btn-overhan" href="mailto:info@overhan-escape.de">FEEDBACK SENDEN</a>
+            <a id="feedback-link" class="btn btn-overhan" href="mailto:escapeoverhan@gmail.com">FEEDBACK SENDEN</a>
             <p class="mt-4"><a href="index.html" class="link">Noch eine Runde mit einem anderen Charakter?</a></p>
           </div>
         </section>
@@ -101,7 +109,7 @@
             document.getElementById('total-time').textContent = total;
             const subject = 'Feedback Overhan Escape (' + (NAMES[run.character] || run.character) + ', ' + total + ')';
             document.getElementById('feedback-link').href =
-              'mailto:info@overhan-escape.de?subject=' + encodeURIComponent(subject);
+              'mailto:escapeoverhan@gmail.com?subject=' + encodeURIComponent(subject);
             document.getElementById('run').hidden = false;
           })();
         </script>
