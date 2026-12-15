@@ -2344,7 +2344,7 @@
                 },
                 {
                     "type": "background_fade_tween",
-                    "color": "0x000000",
+                    "color": "0xffffff",
                     "tween": {
                         "alpha": {
                             "from": 0,
@@ -2413,7 +2413,7 @@
                         },
                         {
                             "type": "background_fade_tween",
-                            "color": "0x000000",
+                            "color": "0xffffff",
                             "tween": {
                                 "alpha": {
                                     "start": 1,
