@@ -187,6 +187,7 @@
             "scenes": [
                 {
                     "id": "floor_cells",
+                    "place": "floor_cells",
                     "background": "floor_cells.jpeg",
                     "first_entry_actions": [
                         {
@@ -366,6 +367,7 @@
                 },
                 {
                     "id": "john_cell_revisited",
+                    "place": "john_cell",
                     "background": "john_cell_box_open.jpeg",
                     "objects": [
                         {
@@ -400,6 +402,7 @@
                 },
                 {
                     "id": "john_box_revisited",
+                    "place": "john_cell",
                     "background": "john_box_empty.jpeg",
                     "first_entry_actions": [
                         {
@@ -418,6 +421,7 @@
                 },
                 {
                     "id": "emma_cell_revisited",
+                    "place": "emma_cell",
                     "background": "emma_cell_box_open.jpeg",
                     "objects": [
                         {
@@ -452,6 +456,7 @@
                 },
                 {
                     "id": "emma_box_revisited",
+                    "place": "emma_cell",
                     "background": "emma_box_empty.jpeg",
                     "first_entry_actions": [
                         {
@@ -470,6 +475,7 @@
                 },
                 {
                     "id": "alex_cell_revisited",
+                    "place": "alex_cell",
                     "background": "alex_cell_box_open.jpeg",
                     "objects": [
                         {
@@ -504,6 +510,7 @@
                 },
                 {
                     "id": "alex_box_revisited",
+                    "place": "alex_cell",
                     "background": "alex_box_empty.jpeg",
                     "first_entry_actions": [
                         {
@@ -539,6 +546,8 @@
             "scenes": [
                 {
                     "id": "way_to_steps",
+                    "place": "outside_cells",
+                    "outside": true,
                     "background": "way_to_steps.jpeg",
                     "first_entry_actions": [
                         {
@@ -594,6 +603,8 @@
                 },
                 {
                     "id": "steps_outside",
+                    "place": "outside_cells",
+                    "outside": true,
                     "background": "steps_outside.jpeg",
                     "first_entry_actions": [
                         {
@@ -603,7 +614,7 @@
                                 "value": true
                             },
                             "type": "show_text",
-                            "text": "Du hast Glück, dass du die Schuhe anhast! Die Treppe ist elektronisch gesichert. Barfuß hätte es dir die Füße verkohlt. Unten geht’s weiter. Da geht der Spaß dann erst richtig los!"
+                            "text": "Du hast Glück, dass du die Schuhe anhast! Die Treppe ist elektrisch gesichert. Barfuß hätte es dir die Füße verkohlt. Unten geht’s weiter. Da geht der Spaß dann erst richtig los!"
                         }
                     ],
                     "objects": [
@@ -633,7 +644,7 @@
                                     "value": false
                                 },
                                 "type": "show_text",
-                                "text": "Hey! Hast du gesehen, dass die Treppe elektronisch gesichert ist? Deine Schuhe wurden dir ja abgenommen, als du eingesperrt wurdest. Sie sind in einer Kiste verwahrt. Hmmm, eine Kiste? War da nicht irgendwo eine Kiste??? Du musst zurück!"
+                                "text": "Hey! Hast du gesehen, dass die Treppe elektrisch gesichert ist? Deine Schuhe wurden dir ja abgenommen, als du eingesperrt wurdest. Sie sind in einer Kiste verwahrt. Hmmm, eine Kiste? War da nicht irgendwo eine Kiste??? Du musst zurück!"
                             }
                         ],
                         "left": [
@@ -646,6 +657,8 @@
                 },
                 {
                     "id": "gears",
+                    "place": "outside_cells",
+                    "outside": true,
                     "background": "gears.jpeg",
                     "first_entry_actions": [
                         {
@@ -674,6 +687,8 @@
                 },
                 {
                     "id": "gears_zoom",
+                    "place": "outside_cells",
+                    "outside": true,
                     "background": "gears_zoom.jpeg",
                     "interactive": {
                         "left": [
@@ -707,6 +722,7 @@
             "scenes": [
                 {
                     "id": "fanout_doors",
+                    "place": "fanout",
                     "background": "fanout_doors.jpeg",
                     "first_entry_actions": [
                         {
@@ -887,6 +903,7 @@
                 },
                 {
                     "id": "fanout_zoom",
+                    "place": "fanout",
                     "background": "fanout_zoom.jpeg",
                     "puzzle": "fanout_hints",
                     "interactive": {
@@ -922,6 +939,8 @@
             "scenes": [
                 {
                     "id": "courtyard",
+                    "place": "courtyard",
+                    "outside": true,
                     "background": "courtyard.jpeg",
                     "first_entry_actions": [
                         {
@@ -992,6 +1011,8 @@
                 },
                 {
                     "id": "courtyard_stairs_up",
+                    "place": "courtyard",
+                    "outside": true,
                     "background": "courtyard_stairs_up.jpeg",
                     "objects": [
                         {
@@ -1032,6 +1053,8 @@
                 },
                 {
                     "id": "courtyard_upstairs_key",
+                    "place": "courtyard",
+                    "outside": true,
                     "background": "courtyard_upstairs_key.jpeg",
                     "objects": [
                         {
@@ -1093,6 +1116,8 @@
                 },
                 {
                     "id": "courtyard_upstairs_empty",
+                    "place": "courtyard",
+                    "outside": true,
                     "background": "courtyard_upstairs_empty.jpeg",
                     "interactive": {
                         "left": [
@@ -1105,6 +1130,8 @@
                 },
                 {
                     "id": "courtyard_stone_key",
+                    "place": "courtyard",
+                    "outside": true,
                     "background": "courtyard_stone_key.jpeg",
                     "objects": [
                         {
@@ -1166,6 +1193,8 @@
                 },
                 {
                     "id": "courtyard_stone_empty",
+                    "place": "courtyard",
+                    "outside": true,
                     "background": "courtyard_stone_empty.jpeg",
                     "interactive": {
                         "left": [
@@ -1178,6 +1207,8 @@
                 },
                 {
                     "id": "courtyard_stairs_down",
+                    "place": "courtyard",
+                    "outside": true,
                     "background": "courtyard_stairs_down.jpeg",
                     "entry_actions": [
                         {
@@ -1237,6 +1268,7 @@
                 },
                 {
                     "id": "courtyard_downstairs_key",
+                    "place": "courtyard_cellar",
                     "background": "courtyard_downstairs_key.jpeg",
                     "objects": [
                         {
@@ -1298,6 +1330,7 @@
                 },
                 {
                     "id": "courtyard_downstairs_empty",
+                    "place": "courtyard_cellar",
                     "background": "courtyard_downstairs_empty.jpeg",
                     "interactive": {
                         "left": [
@@ -1310,6 +1343,7 @@
                 },
                 {
                     "id": "courtyard_downstairs_doors",
+                    "place": "courtyard_cellar",
                     "background": "courtyard_downstairs_doors.jpeg",
                     "entry_actions": [
                         {
@@ -1509,6 +1543,7 @@
             "scenes": [
                 {
                     "id": "private_doors",
+                    "place": "private_doors",
                     "background": "private_doors.jpeg",
                     "objects": [
                         {
@@ -1625,6 +1660,7 @@
             "scenes": [
                 {
                     "id": "elevator_entrance",
+                    "place": "elevator_entrance",
                     "background": "elevator_entrance.jpeg",
                     "first_entry_actions": [
                         {
@@ -1670,6 +1706,7 @@
                 },
                 {
                     "id": "elevator_template",
+                    "place": "elevator",
                     "background": "black_pixel.png",
                     "objects": [
                         {
@@ -2151,6 +2188,7 @@
                 },
                 {
                     "id": "elevator_sticker",
+                    "place": "elevator",
                     "background": "elevator_sticker.jpeg",
                     "interactive": {
                         "left": [
@@ -2250,6 +2288,7 @@
             "scenes": [
                 {
                     "id": "SERVICE_before_game_over",
+                    "place": null,
                     "background": "black_pixel.png",
                     "first_entry_actions": [
                         {
@@ -2305,14 +2344,17 @@
                 },
                 {
                     "id": "game_over_alex",
+                    "place": null,
                     "background": "alex_cell.jpeg"
                 },
                 {
                     "id": "game_over_john",
+                    "place": null,
                     "background": "john_cell.jpeg"
                 },
                 {
                     "id": "game_over_emma",
+                    "place": null,
                     "background": "emma_cell.jpeg"
                 }
             ]
@@ -2350,7 +2392,8 @@
                             "from": 0,
                             "to": 1
                         },
-                        "duration": 5000
+                        "duration": 5000,
+                        "ease": "Sine.easeIn"
                     }
                 },
                 {
@@ -2375,6 +2418,7 @@
             "scenes": [
                 {
                     "id": "SERVICE_before_epilogue",
+                    "place": null,
                     "background": "overhan_factory.jpeg",
                     "first_entry_actions": [
                         {
@@ -2419,8 +2463,9 @@
                                     "start": 1,
                                     "to": 0
                                 },
-                                "delay": 2000,
-                                "duration": 5000
+                                "delay": 1000,
+                                "duration": 9000,
+                                "ease": "Sine.easeInOut"
                             }
                         },
                         {
@@ -2450,6 +2495,7 @@
                 },
                 {
                     "id": "epilogue_alex",
+                    "place": null,
                     "background": "epilogue_alex.jpeg",
                     "interactive": {
                         "epilogue_boring_life": [
@@ -2470,6 +2516,7 @@
                 },
                 {
                     "id": "epilogue_john",
+                    "place": null,
                     "background": "epilogue_john.jpeg",
                     "interactive": {
                         "epilogue_boring_life": [
@@ -2490,6 +2537,7 @@
                 },
                 {
                     "id": "epilogue_emma",
+                    "place": null,
                     "background": "epilogue_emma.jpeg",
                     "interactive": {
                         "epilogue_boring_life": [
@@ -2561,14 +2609,17 @@
             "scenes": [
                 {
                     "id": "boring_life_alex",
+                    "place": null,
                     "background": "alex_private_room.jpeg"
                 },
                 {
                     "id": "boring_life_john",
+                    "place": null,
                     "background": "john_private_room.jpeg"
                 },
                 {
                     "id": "boring_life_emma",
+                    "place": null,
                     "background": "emma_private_room.jpeg"
                 }
             ]
@@ -2601,6 +2652,7 @@
             "scenes": [
                 {
                     "id": "rebel",
+                    "place": null,
                     "background": "rebel.jpeg"
                 }
             ]

@@ -8,10 +8,13 @@
  *   - fade colour (`color` on background_fade_tween)
  *   - `stop_on_completion` on background_music_tween
  *   - per-player statistics (`statistics`, `ending` in puzzles), see ../js/run_stats.js
+ *   - place transitions: a short fade when the player enters another room (`place`, `outside` on scenes)
  */
 (function () {
   const AUDIO_PATH = 'assets/audio/'
   const BACKGROUND_PATH = 'assets/background/'
+  /** Fade into another place: from black when entering a room, from white when stepping outside. */
+  const PLACE_FADE = { inside: 0x000000, outside: 0xffffff, duration: 1000 }
 
   /** Loads a game config and merges its `includes` like the old server did. */
   async function loadGameConfig (url) {
@@ -180,6 +183,36 @@
         this.recorder.puzzleSolved(this.gameConfig.puzzles[puzzle])
       }
       super.processCorrectCode(puzzle, code, newStage)
+    }
+
+    // --- Place transitions ---------------------------------------------------------
+    // Scenes name the place (room) they show: `place`, and `outside: true` for the open air.
+    // Moving to a scene in another place fades it in from black, or from white when the
+    // player steps outside. Scenes without a place (endings) have their own fades in the config.
+
+    createFadeRectangle () {
+      super.createFadeRectangle()
+      // Above the config's own fades (background_fade_tween), so the two never fight.
+      this.uiElements.transitionRectangle = this.add.rectangle(0, 0, this.gameWidth(), this.gameHeight(), 0x000000)
+        .setAlpha(0)
+        .setOrigin(0, 0)
+        .setDepth(11)
+    }
+
+    changeScene (newSceneId) {
+      const from = this.currentScene()
+      const to = this.gameDescription.scenes[newSceneId]
+      super.changeScene(newSceneId)
+      if (from && to && from.place && to.place && from.place !== to.place) {
+        this.fadeInScene(to.outside && !from.outside ? PLACE_FADE.outside : PLACE_FADE.inside)
+      }
+    }
+
+    fadeInScene (color) {
+      const rect = this.uiElements.transitionRectangle
+      this.tweens.killTweensOf(rect)
+      rect.setFillStyle(color).setAlpha(1)
+      this.tweens.add({ targets: rect, alpha: 0, duration: PLACE_FADE.duration, ease: 'Sine.easeInOut' })
     }
 
     hintButtonHandler (hintIndex) {
