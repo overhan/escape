@@ -44,6 +44,7 @@
             "scenes": [
                 {
                     "id": "demo_closed",
+                    "place": "demo_room",
                     "background": "demo/demo_closed.jpeg",
                     "objects": [
                         {
@@ -112,6 +113,7 @@
                 },
                 {
                     "id": "demo_paper",
+                    "place": "demo_room",
                     "background": "demo/demo_paper.jpeg",
                     "puzzle": "demo_paper",
                     "interactive": {
@@ -166,6 +168,7 @@
             "scenes": [
                 {
                     "id": "demo_box_closed",
+                    "place": "demo_room",
                     "background": "demo/demo_box_closed.jpeg",
                     "objects": [
                         {
@@ -193,6 +196,7 @@
                 },
                 {
                     "id": "demo_box_open",
+                    "place": "demo_room",
                     "background": "demo/demo_box_open.jpeg",
                     "objects": [
                         {
@@ -224,6 +228,7 @@
                 },
                 {
                     "id": "demo_box_empty",
+                    "place": "demo_room",
                     "background": "demo/demo_box_empty.jpeg",
                     "interactive": {
                         "left": [
@@ -236,6 +241,7 @@
                 },
                 {
                     "id": "demo_open",
+                    "place": "demo_room",
                     "background": "demo/demo_open.jpeg",
                     "interactive": {
                         "demo_room_paper": [
@@ -266,6 +272,7 @@
                 },
                 {
                     "id": "demo_empty",
+                    "place": "demo_room",
                     "background": "demo/demo_empty.jpeg",
                     "interactive": {
                         "demo_room_paper": [
@@ -296,6 +303,7 @@
                 },
                 {
                     "id": "demo_map",
+                    "place": "demo_room",
                     "background": "demo/demo_map.jpeg",
                     "puzzle": "demo_map",
                     "entry_actions": [

@@ -154,6 +154,16 @@ def check(game_id):
         base = scene.get('interactive_inherit')
         if base and base not in scenes:
             errors.append(f'scene {scene["id"]}: unknown interactive_inherit {base}')
+    # places: rooms the player moves between fade in (OverhanGame.changeScene)
+    outside = {}
+    for scene in scenes.values():
+        if 'place' not in scene:
+            errors.append(f'scene {scene["id"]}: no place (null: none, e.g. endings with their own fades)')
+        place = scene.get('place')
+        if not place:
+            continue
+        if outside.setdefault(place, bool(scene.get('outside'))) != bool(scene.get('outside')):
+            errors.append(f'scene {scene["id"]}: place {place} is both inside and outside')
 
     # actions
     character = game_character(config)

@@ -67,10 +67,10 @@ Format reference: navkolo's `test_config/config.json` at v1.1.0. Extras handled 
 - `statistics: {group, caption, close_group: {caption?, thumbnail}}` on puzzles feeds the statistics page.
   A `close_group` ends a room. `thumbnail` is a file name in `game/assets/background/`.
 - `ending: "<name>"` on a puzzle marks the run as finished.
-- Room transitions: after an answer typed by the player loads a new stage, the next scene change fades in
-  from black (1.5 s; cancelled if the player clicks in the room first). `transition: {color?, duration?}`
-  on a puzzle overrides it, also for codes entered by config actions (which have none by default);
-  `transition: false` turns it off. The elevator ending's white light is plain `background_fade_tween`.
+- Places: every scene has `place` (the room it shows) and `outside: true` if it is in the open air.
+  Moving to a scene in another place fades it in for 1 s: from black when entering a room, from white
+  when stepping outside. `"place": null` (endings) means no fade; those scenes have their own
+  `background_fade_tween` (the elevator ending's white light). `check_configs.py` requires `place`.
 - Shared stages serve all three characters. Steps for one character are guarded with
   `{"type": "variable", "variable": "character", "value": "john"}`, and the checker skips steps ruled out
   for the game it checks.

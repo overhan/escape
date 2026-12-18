@@ -173,6 +173,7 @@
             "scenes": [
                 {
                     "id": "alex_cell",
+                    "place": "alex_cell",
                     "background": "alex_cell.jpeg",
                     "puzzle": "alex_wall",
                     "first_entry_actions": [
@@ -273,6 +274,7 @@
                 },
                 {
                     "id": "alex_wall_drawing",
+                    "place": "alex_cell",
                     "background": "alex_wall_drawing.jpeg",
                     "interactive": {
                         "left": [
@@ -298,6 +300,7 @@
                 },
                 {
                     "id": "alex_box_closed",
+                    "place": "alex_cell",
                     "background": "alex_box_closed.jpeg",
                     "puzzle": "alex_box",
                     "objects": [
@@ -341,6 +344,7 @@
             "scenes": [
                 {
                     "id": "alex_box_open",
+                    "place": "alex_cell",
                     "background": "alex_box_open.jpeg",
                     "objects": [
                         {
@@ -371,6 +375,7 @@
                 },
                 {
                     "id": "alex_box_empty",
+                    "place": "alex_cell",
                     "background": "alex_box_empty.jpeg",
                     "interactive": {
                         "left": [
@@ -383,6 +388,7 @@
                 },
                 {
                     "id": "alex_cell_box_open",
+                    "place": "alex_cell",
                     "background": "alex_cell_box_open.jpeg",
                     "puzzle": "alex_wall",
                     "interactive_inherit": "alex_cell",
@@ -408,6 +414,7 @@
             "scenes": [
                 {
                     "id": "room_with_colors",
+                    "place": "colors_room",
                     "background": "room_with_colors.jpeg",
                     "objects": [
                         {
@@ -448,6 +455,7 @@
                 },
                 {
                     "id": "room_with_colors_open",
+                    "place": "colors_room",
                     "background": "room_with_colors_open.jpeg",
                     "interactive_inherit": "room_with_colors",
                     "interactive": {
@@ -461,6 +469,7 @@
                 },
                 {
                     "id": "room_with_colors_wall",
+                    "place": "colors_room",
                     "background": "room_with_colors_wall.jpeg",
                     "interactive": {
                         "left": [
@@ -486,6 +495,7 @@
                 },
                 {
                     "id": "room_with_colors_box",
+                    "place": "colors_room",
                     "background": "room_with_colors_box.jpeg",
                     "interactive": {
                         "left": [
@@ -498,6 +508,7 @@
                 },
                 {
                     "id": "room_with_colors_left",
+                    "place": "colors_room",
                     "background": "room_with_colors_left.jpeg",
                     "puzzle": "colors",
                     "objects": [
@@ -579,6 +590,7 @@
             "scenes": [
                 {
                     "id": "alex_death_room_closed",
+                    "place": "alex_death_room",
                     "background": "alex_death_room_closed.jpeg",
                     "first_entry_actions": [
                         {
@@ -633,6 +645,7 @@
                 },
                 {
                     "id": "alex_death_valves",
+                    "place": "alex_death_room",
                     "background": "alex_death_valves.jpeg",
                     "puzzle": "alex_death_valves",
                     "wrong_code_actions": [
@@ -680,6 +693,7 @@
                 },
                 {
                     "id": "alex_death_box",
+                    "place": "alex_death_room",
                     "background": "alex_death_box.jpeg",
                     "interactive": {
                         "left": [
@@ -703,6 +717,7 @@
             "scenes": [
                 {
                     "id": "alex_death_room_open",
+                    "place": "alex_death_room",
                     "background": "alex_death_room_open.jpeg",
                     "interactive": {
                         "alex_death_room_window": [
@@ -733,6 +748,7 @@
             "scenes": [
                 {
                     "id": "scissors",
+                    "place": "scissors_room",
                     "background": "scissors.jpeg",
                     "puzzle": "scissors",
                     "objects": [
@@ -781,6 +797,7 @@
                 },
                 {
                     "id": "scissors_zoom",
+                    "place": "scissors_room",
                     "background": "scissors_zoom.jpeg",
                     "interactive": {
                         "left": [
@@ -856,6 +873,7 @@
             "scenes": [
                 {
                     "id": "alex_private_room",
+                    "place": "alex_private_room",
                     "background": "alex_private_room.jpeg",
                     "first_entry_actions": [
                         {
@@ -943,6 +961,7 @@
                 },
                 {
                     "id": "alex_private_chips",
+                    "place": "alex_private_room",
                     "background": "alex_private_chips.jpeg",
                     "objects": [
                         {
@@ -974,6 +993,7 @@
                 },
                 {
                     "id": "alex_private_tiger",
+                    "place": "alex_private_room",
                     "background": "alex_private_tiger.jpeg",
                     "entry_actions": [
                         {
@@ -996,6 +1016,7 @@
                 },
                 {
                     "id": "alex_private_poster",
+                    "place": "alex_private_room",
                     "background": "alex_private_poster.jpeg",
                     "entry_actions": [
                         {
@@ -1014,6 +1035,7 @@
                 },
                 {
                     "id": "alex_private_guitar",
+                    "place": "alex_private_room",
                     "background": "alex_private_guitar.jpeg",
                     "objects": [
                         {
@@ -1126,6 +1148,7 @@
                 },
                 {
                     "id": "alex_private_door",
+                    "place": "alex_private_room",
                     "background": "alex_private_door.jpeg",
                     "puzzle": "alex_private_room",
                     "objects": [
@@ -1195,6 +1218,7 @@
             "scenes": [
                 {
                     "id": "elevator_closed",
+                    "place": "elevator",
                     "background": "alex_elevator_closed.jpeg",
                     "puzzle": "elevator_hints",
                     "first_entry_actions": [
@@ -1215,6 +1239,7 @@
                 },
                 {
                     "id": "elevator_open",
+                    "place": "elevator",
                     "background": "alex_elevator_open.jpeg",
                     "puzzle": "elevator_hints",
                     "interactive_inherit": "elevator_template"
