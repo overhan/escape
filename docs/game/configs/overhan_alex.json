@@ -408,6 +408,7 @@
             "scenes": [
                 {
                     "id": "room_with_colors",
+                    "fade_on_entry": true,
                     "background": "room_with_colors.jpeg",
                     "objects": [
                         {
@@ -579,6 +580,7 @@
             "scenes": [
                 {
                     "id": "alex_death_room_closed",
+                    "fade_on_entry": true,
                     "background": "alex_death_room_closed.jpeg",
                     "first_entry_actions": [
                         {
@@ -733,6 +735,7 @@
             "scenes": [
                 {
                     "id": "scissors",
+                    "fade_on_entry": true,
                     "background": "scissors.jpeg",
                     "puzzle": "scissors",
                     "objects": [
@@ -856,6 +859,7 @@
             "scenes": [
                 {
                     "id": "alex_private_room",
+                    "fade_on_entry": true,
                     "background": "alex_private_room.jpeg",
                     "first_entry_actions": [
                         {
@@ -1195,6 +1199,7 @@
             "scenes": [
                 {
                     "id": "elevator_closed",
+                    "fade_on_entry": true,
                     "background": "alex_elevator_closed.jpeg",
                     "puzzle": "elevator_hints",
                     "first_entry_actions": [

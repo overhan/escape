@@ -187,6 +187,7 @@
             "scenes": [
                 {
                     "id": "floor_cells",
+                    "fade_on_entry": true,
                     "background": "floor_cells.jpeg",
                     "first_entry_actions": [
                         {
@@ -603,7 +604,7 @@
                                 "value": true
                             },
                             "type": "show_text",
-                            "text": "Du hast Glück, dass du die Schuhe anhast! Die Treppe ist elektronisch gesichert. Barfuß hätte es dir die Füße verkohlt. Unten geht’s weiter. Da geht der Spaß dann erst richtig los!"
+                            "text": "Du hast Glück, dass du die Schuhe anhast! Die Treppe ist elektrisch gesichert. Barfuß hätte es dir die Füße verkohlt. Unten geht’s weiter. Da geht der Spaß dann erst richtig los!"
                         }
                     ],
                     "objects": [
@@ -633,7 +634,7 @@
                                     "value": false
                                 },
                                 "type": "show_text",
-                                "text": "Hey! Hast du gesehen, dass die Treppe elektronisch gesichert ist? Deine Schuhe wurden dir ja abgenommen, als du eingesperrt wurdest. Sie sind in einer Kiste verwahrt. Hmmm, eine Kiste? War da nicht irgendwo eine Kiste??? Du musst zurück!"
+                                "text": "Hey! Hast du gesehen, dass die Treppe elektrisch gesichert ist? Deine Schuhe wurden dir ja abgenommen, als du eingesperrt wurdest. Sie sind in einer Kiste verwahrt. Hmmm, eine Kiste? War da nicht irgendwo eine Kiste??? Du musst zurück!"
                             }
                         ],
                         "left": [
@@ -646,6 +647,7 @@
                 },
                 {
                     "id": "gears",
+                    "fade_on_entry": true,
                     "background": "gears.jpeg",
                     "first_entry_actions": [
                         {
@@ -707,6 +709,7 @@
             "scenes": [
                 {
                     "id": "fanout_doors",
+                    "fade_on_entry": true,
                     "background": "fanout_doors.jpeg",
                     "first_entry_actions": [
                         {
@@ -922,6 +925,7 @@
             "scenes": [
                 {
                     "id": "courtyard",
+                    "fade_on_entry": true,
                     "background": "courtyard.jpeg",
                     "first_entry_actions": [
                         {
@@ -1509,6 +1513,7 @@
             "scenes": [
                 {
                     "id": "private_doors",
+                    "fade_on_entry": true,
                     "background": "private_doors.jpeg",
                     "objects": [
                         {
@@ -1625,6 +1630,7 @@
             "scenes": [
                 {
                     "id": "elevator_entrance",
+                    "fade_on_entry": true,
                     "background": "elevator_entrance.jpeg",
                     "first_entry_actions": [
                         {
@@ -2563,14 +2569,17 @@
             "scenes": [
                 {
                     "id": "boring_life_alex",
+                    "fade_on_entry": true,
                     "background": "alex_private_room.jpeg"
                 },
                 {
                     "id": "boring_life_john",
+                    "fade_on_entry": true,
                     "background": "john_private_room.jpeg"
                 },
                 {
                     "id": "boring_life_emma",
+                    "fade_on_entry": true,
                     "background": "emma_private_room.jpeg"
                 }
             ]
@@ -2603,6 +2612,7 @@
             "scenes": [
                 {
                     "id": "rebel",
+                    "fade_on_entry": true,
                     "background": "rebel.jpeg"
                 }
             ]
