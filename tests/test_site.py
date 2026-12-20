@@ -106,6 +106,35 @@ def test_unknown_character_goes_home(page, path):
     page.wait_for_url(re.compile(r'/escape/(index\.html)?$'))
 
 
+def test_scene_map(page):
+    page.goto(urljoin(BASE_URL, 'map.html?c=alex'))
+    expect(page.get_by_role('heading', name='Scene Map')).to_be_visible()
+    expect(page.locator('.scene-node').first).to_be_visible()
+    scene_ids = page.locator('.scene-node').evaluate_all("nodes => nodes.map(node => node.dataset.sceneId)")
+    assert not any(scene_id in {
+        'emma_private_room', 'emma_death_room', 'emma_death_trapdoor_closed',
+        'john_private_room', 'john_death_room', 'john_death_door'
+    } for scene_id in scene_ids)
+    assert page.locator('.scene-node.shared').count() > 0
+    copy_color = page.locator('.scene-copy').first.evaluate('(button) => getComputedStyle(button).color')
+    assert copy_color in ('rgb(170, 170, 170)', 'rgba(170, 170, 170, 1)')
+    puzzle_edge = page.locator('.transition-edge.enter-code[data-source="alex_box_closed"][data-target="alex_box_open"]')
+    expect(puzzle_edge).to_have_count(1)
+    assert page.locator('.transition-edge.enter-code[data-source="floor_cells"]').count() == 0
+    gray_edge = page.locator('.transition-edge:not(.enter-code)[data-source="alex_box_open"][data-target="alex_box_empty"]')
+    expect(gray_edge).to_have_count(1)
+    gears_edge = page.locator('.transition-edge.enter-code[data-source="gears"][data-target="fanout_doors"]')
+    expect(gears_edge).to_have_count(1)
+    stage_labels = page.locator('.stage-label').evaluate_all("labels => labels.map(label => label.textContent)")
+    assert stage_labels.index('start') < stage_labels.index('floor_cells')
+    assert 'outside_cells' in stage_labels
+    page.locator('.scene-node[data-scene-id="alex_box_open"]').hover()
+    expect(page.locator('.edge-label')).to_contain_text('alex_box_empty')
+    page.locator('.scene-node').first.click()
+    expect(page.locator('.scene-node.selected')).to_have_count(1)
+    assert not page.problems, page.problems
+
+
 def test_school_game_starts(page):
     page.goto(urljoin(BASE_URL, 'school_game/'))
     wait_for_game(page)
