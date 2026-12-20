@@ -242,7 +242,6 @@
             "scenes": [
                 {
                     "id": "john_cell",
-                    "place": "john_cell",
                     "background": "john_cell.jpeg",
                     "puzzle": "john_wall",
                     "first_entry_actions": [
@@ -343,7 +342,6 @@
                 },
                 {
                     "id": "john_wall_drawing",
-                    "place": "john_cell",
                     "background": "john_wall_drawing.jpeg",
                     "interactive": {
                         "left": [
@@ -369,7 +367,6 @@
                 },
                 {
                     "id": "john_box_closed",
-                    "place": "john_cell",
                     "background": "john_box_closed.jpeg",
                     "puzzle": "john_box",
                     "objects": [
@@ -413,7 +410,6 @@
             "scenes": [
                 {
                     "id": "john_box_open",
-                    "place": "john_cell",
                     "background": "john_box_open.jpeg",
                     "objects": [
                         {
@@ -444,7 +440,6 @@
                 },
                 {
                     "id": "john_box_empty",
-                    "place": "john_cell",
                     "background": "john_box_empty.jpeg",
                     "interactive": {
                         "left": [
@@ -457,7 +452,6 @@
                 },
                 {
                     "id": "john_cell_box_open",
-                    "place": "john_cell",
                     "background": "john_cell_box_open.jpeg",
                     "puzzle": "john_wall",
                     "interactive_inherit": "john_cell",
@@ -493,7 +487,6 @@
             "scenes": [
                 {
                     "id": "map_room_door_dark",
-                    "place": "map_room",
                     "background": "map_room_door_dark.jpeg",
                     "first_entry_actions": [
                         {
@@ -525,7 +518,6 @@
                 },
                 {
                     "id": "map_room_door",
-                    "place": "map_room",
                     "background": "map_room_door.jpeg",
                     "objects": [
                         {
@@ -576,7 +568,6 @@
                 },
                 {
                     "id": "map_room_closed",
-                    "place": "map_room",
                     "background": "map_room_closed.jpeg",
                     "objects": [
                         {
@@ -630,7 +621,6 @@
                 },
                 {
                     "id": "map_room_open",
-                    "place": "map_room",
                     "background": "map_room_open.jpeg",
                     "interactive_inherit": "map_room_closed",
                     "interactive": {
@@ -644,7 +634,6 @@
                 },
                 {
                     "id": "map_room_paper",
-                    "place": "map_room",
                     "background": "map_room_paper.jpeg",
                     "interactive": {
                         "left": [
@@ -670,7 +659,6 @@
                 },
                 {
                     "id": "map_room_box",
-                    "place": "map_room",
                     "background": "map_room_box.jpeg",
                     "puzzle": "map_box",
                     "interactive": {
@@ -684,7 +672,6 @@
                 },
                 {
                     "id": "map_room_map",
-                    "place": "map_room",
                     "background": "map_room_map.jpeg",
                     "puzzle": "map",
                     "puzzle_depends_on": [
@@ -764,7 +751,6 @@
             "scenes": [
                 {
                     "id": "john_death_room",
-                    "place": "john_death_room",
                     "background": "john_death_room.jpeg",
                     "first_entry_actions": [
                         {
@@ -968,7 +954,6 @@
                 },
                 {
                     "id": "john_death_door",
-                    "place": "john_death_room",
                     "background": "john_death_door.jpeg",
                     "puzzle": "john_death_door",
                     "puzzle_depends_on": [
@@ -1026,7 +1011,6 @@
                 },
                 {
                     "id": "john_death_book",
-                    "place": "john_death_room",
                     "background": "john_death_book.jpeg",
                     "puzzle": "john_death_book",
                     "wrong_code_actions": [
@@ -1050,7 +1034,6 @@
                 },
                 {
                     "id": "john_death_duck",
-                    "place": "john_death_room",
                     "background": "john_death_duck.jpeg",
                     "puzzle": "john_death2",
                     "wrong_code_actions": [
@@ -1074,7 +1057,6 @@
                 },
                 {
                     "id": "john_death_wall1",
-                    "place": "john_death_room",
                     "background": "john_death_wall1.jpeg",
                     "puzzle": "john_death1",
                     "wrong_code_actions": [
@@ -1098,7 +1080,6 @@
                 },
                 {
                     "id": "john_death_wall2",
-                    "place": "john_death_room",
                     "background": "john_death_wall2.jpeg",
                     "objects": [
                         {
@@ -1152,7 +1133,6 @@
                 },
                 {
                     "id": "john_death_wall3",
-                    "place": "john_death_room",
                     "background": "john_death_wall3.jpeg",
                     "puzzle": "john_death3",
                     "puzzle_depends_on": [
@@ -1224,7 +1204,6 @@
             "scenes": [
                 {
                     "id": "john_death_book_open",
-                    "place": "john_death_room",
                     "background": "john_death_book_open.jpeg",
                     "interactive": {
                         "left": [
@@ -1262,7 +1241,6 @@
             "scenes": [
                 {
                     "id": "pillars",
-                    "place": "pillars_room",
                     "background": "pillars.jpeg",
                     "objects": [
                         {
@@ -1297,7 +1275,6 @@
                 },
                 {
                     "id": "pillar",
-                    "place": "pillars_room",
                     "background": "pillar.jpeg",
                     "interactive": {
                         "left": [
@@ -1310,7 +1287,6 @@
                 },
                 {
                     "id": "pillars_door",
-                    "place": "pillars_room",
                     "background": "pillars_door.jpeg",
                     "puzzle": "pillars",
                     "objects": [
@@ -1395,7 +1371,6 @@
             "scenes": [
                 {
                     "id": "john_private_room",
-                    "place": "john_private_room",
                     "background": "john_private_room.jpeg",
                     "first_entry_actions": [
                         {
@@ -1476,7 +1451,6 @@
                 },
                 {
                     "id": "john_private_wall",
-                    "place": "john_private_room",
                     "background": "john_private_wall.jpeg",
                     "first_entry_actions": [
                         {
@@ -1523,7 +1497,6 @@
                 },
                 {
                     "id": "john_private_certificate",
-                    "place": "john_private_room",
                     "background": "john_private_certificate.jpeg",
                     "interactive": {
                         "left": [
@@ -1536,7 +1509,6 @@
                 },
                 {
                     "id": "john_private_wine",
-                    "place": "john_private_room",
                     "background": "john_private_wine.jpeg",
                     "entry_actions": [
                         {
@@ -1570,7 +1542,6 @@
                 },
                 {
                     "id": "john_private_fruit",
-                    "place": "john_private_room",
                     "background": "john_private_fruit.jpeg",
                     "first_entry_actions": [
                         {
@@ -1604,7 +1575,6 @@
                 },
                 {
                     "id": "john_private_door",
-                    "place": "john_private_room",
                     "background": "john_private_door.jpeg",
                     "puzzle": "john_private_room",
                     "objects": [
@@ -1674,7 +1644,6 @@
             "scenes": [
                 {
                     "id": "elevator_closed",
-                    "place": "elevator",
                     "background": "john_elevator_closed.jpeg",
                     "puzzle": "elevator_hints",
                     "first_entry_actions": [
@@ -1695,7 +1664,6 @@
                 },
                 {
                     "id": "elevator_open",
-                    "place": "elevator",
                     "background": "john_elevator_open.jpeg",
                     "puzzle": "elevator_hints",
                     "interactive_inherit": "elevator_template"

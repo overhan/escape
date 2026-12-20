@@ -8,13 +8,13 @@
  *   - fade colour (`color` on background_fade_tween)
  *   - `stop_on_completion` on background_music_tween
  *   - per-player statistics (`statistics`, `ending` in puzzles), see ../js/run_stats.js
- *   - place transitions: a short fade when the player enters another room (`place`, `outside` on scenes)
+ *   - room transitions: the next room fades in after a correct answer (`transition` in puzzles)
  */
 (function () {
   const AUDIO_PATH = 'assets/audio/'
   const BACKGROUND_PATH = 'assets/background/'
-  /** Fade into another place: from black when entering a room, from white when stepping outside. */
-  const PLACE_FADE = { inside: 0x000000, outside: 0xffffff, duration: 1000 }
+  /** Fade-in of the next room after an answer typed by the player; `transition` on a puzzle overrides it. */
+  const DEFAULT_TRANSITION = { color: '0x000000', duration: 1500 }
 
   /** Loads a game config and merges its `includes` like the old server did. */
   async function loadGameConfig (url) {
@@ -136,7 +136,12 @@
         this.hideMessageIfOpen()
         setTimeout(() => {
           this.keepMessageOnce = true
-          this.processCode(action.puzzle, action.code)
+          this.codeFromAction = true
+          try {
+            this.processCode(action.puzzle, action.code)
+          } finally {
+            this.codeFromAction = false
+          }
         }, 0)
       }
 
@@ -179,16 +184,29 @@
     }
 
     processCorrectCode (puzzle, code, newStage) {
+      const puzzleConfig = this.gameConfig.puzzles[puzzle]
       if (this.recorder) {
-        this.recorder.puzzleSolved(this.gameConfig.puzzles[puzzle])
+        this.recorder.puzzleSolved(puzzleConfig)
+      }
+      if (!this.gameState.loadedStages.has(newStage)) {
+        // Set before the stage loads: its load_actions may change the scene right away.
+        // Codes entered by config actions (doors, service codes) keep what is pending unless
+        // their puzzle has its own `transition` (false: none).
+        if ('transition' in puzzleConfig) {
+          const transition = puzzleConfig.transition
+          this.pendingTransition = transition ? Object.assign({}, DEFAULT_TRANSITION, transition) : null
+        } else if (!this.codeFromAction) {
+          this.pendingTransition = Object.assign({}, DEFAULT_TRANSITION)
+        }
       }
       super.processCorrectCode(puzzle, code, newStage)
     }
 
-    // --- Place transitions ---------------------------------------------------------
-    // Scenes name the place (room) they show: `place`, and `outside: true` for the open air.
-    // Moving to a scene in another place fades it in from black, or from white when the
-    // player steps outside. Scenes without a place (endings) have their own fades in the config.
+    // --- Room transitions ----------------------------------------------------------
+    // After a correct answer the next room fades in. Its scene often comes a bit later
+    // (after a message button, or a delayed action), so the fade waits for the next scene
+    // change. Clicking something in the room first means the answer did not lead to another
+    // room (e.g. a text in the same room): then there is no fade.
 
     createFadeRectangle () {
       super.createFadeRectangle()
@@ -200,19 +218,27 @@
     }
 
     changeScene (newSceneId) {
-      const from = this.currentScene()
-      const to = this.gameDescription.scenes[newSceneId]
+      const transition = this.pendingTransition
+      const toOtherScene = newSceneId !== this.gameState.currentSceneId
+      if (transition && toOtherScene) {
+        this.pendingTransition = null
+      }
       super.changeScene(newSceneId)
-      if (from && to && from.place && to.place && from.place !== to.place) {
-        this.fadeInScene(to.outside && !from.outside ? PLACE_FADE.outside : PLACE_FADE.inside)
+      if (transition && toOtherScene) {
+        this.fadeInScene(transition)
       }
     }
 
-    fadeInScene (color) {
+    fadeInScene (transition) {
       const rect = this.uiElements.transitionRectangle
       this.tweens.killTweensOf(rect)
-      rect.setFillStyle(color).setAlpha(1)
-      this.tweens.add({ targets: rect, alpha: 0, duration: PLACE_FADE.duration, ease: 'Sine.easeInOut' })
+      rect.setFillStyle(Number(transition.color)).setAlpha(1)
+      this.tweens.add({ targets: rect, alpha: 0, duration: transition.duration, ease: 'Sine.easeInOut' })
+    }
+
+    objectClicked (objectName) {
+      this.pendingTransition = null
+      super.objectClicked(objectName)
     }
 
     hintButtonHandler (hintIndex) {

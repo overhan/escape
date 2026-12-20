@@ -252,7 +252,6 @@
             "scenes": [
                 {
                     "id": "emma_cell",
-                    "place": "emma_cell",
                     "background": "emma_cell.jpeg",
                     "puzzle": "emma_wall",
                     "first_entry_actions": [
@@ -340,7 +339,6 @@
                 },
                 {
                     "id": "emma_box_closed",
-                    "place": "emma_cell",
                     "background": "emma_box_closed.jpeg",
                     "puzzle": "emma_box",
                     "objects": [
@@ -384,7 +382,6 @@
             "scenes": [
                 {
                     "id": "emma_box_open",
-                    "place": "emma_cell",
                     "background": "emma_box_open.jpeg",
                     "objects": [
                         {
@@ -415,7 +412,6 @@
                 },
                 {
                     "id": "emma_box_empty",
-                    "place": "emma_cell",
                     "background": "emma_box_empty.jpeg",
                     "interactive": {
                         "left": [
@@ -428,7 +424,6 @@
                 },
                 {
                     "id": "emma_cell_box_open",
-                    "place": "emma_cell",
                     "background": "emma_cell_box_open.jpeg",
                     "puzzle": "emma_wall",
                     "interactive_inherit": "emma_cell",
@@ -454,7 +449,6 @@
             "scenes": [
                 {
                     "id": "valentine_room",
-                    "place": "valentine_room",
                     "background": "valentine_room.jpeg",
                     "objects": [
                         {
@@ -528,7 +522,6 @@
                 },
                 {
                     "id": "valentine_clock",
-                    "place": "valentine_room",
                     "background": "valentine_clock.jpeg",
                     "puzzle": "valentine3",
                     "interactive": {
@@ -542,7 +535,6 @@
                 },
                 {
                     "id": "valentine_table",
-                    "place": "valentine_room",
                     "background": "valentine_table.jpeg",
                     "interactive": {
                         "left": [
@@ -555,7 +547,6 @@
                 },
                 {
                     "id": "valentine_letter1",
-                    "place": "valentine_room",
                     "background": "valentine_letter1.jpeg",
                     "puzzle": "valentine1",
                     "interactive": {
@@ -569,7 +560,6 @@
                 },
                 {
                     "id": "valentine_letter2",
-                    "place": "valentine_room",
                     "background": "valentine_letter2.jpeg",
                     "puzzle": "valentine2",
                     "interactive": {
@@ -583,7 +573,6 @@
                 },
                 {
                     "id": "valentine_door",
-                    "place": "valentine_room",
                     "background": "valentine_door.jpeg",
                     "puzzle": "valentine",
                     "puzzle_depends_on": [
@@ -691,7 +680,6 @@
             "scenes": [
                 {
                     "id": "emma_death_room",
-                    "place": "emma_death_room",
                     "background": "emma_death_room.jpeg",
                     "first_entry_actions": [
                         {
@@ -752,7 +740,6 @@
                 },
                 {
                     "id": "emma_death_trapdoor_closed",
-                    "place": "emma_death_room",
                     "background": "emma_death_trapdoor_closed.jpeg",
                     "puzzle": "emma_death_trapdoor",
                     "objects": [
@@ -781,7 +768,6 @@
                 },
                 {
                     "id": "emma_death_paper",
-                    "place": "emma_death_room",
                     "background": "emma_death_paper.jpeg",
                     "interactive": {
                         "left": [
@@ -807,7 +793,6 @@
                 },
                 {
                     "id": "emma_death_valves",
-                    "place": "emma_death_room",
                     "background": "emma_death_valves.jpeg",
                     "puzzle": "emma_death_valves",
                     "puzzle_depends_on": [
@@ -823,7 +808,6 @@
                 },
                 {
                     "id": "emma_death_door",
-                    "place": "emma_death_room",
                     "background": "emma_death_door.jpeg",
                     "puzzle": "emma_death_door",
                     "puzzle_depends_on": [
@@ -892,7 +876,6 @@
             "scenes": [
                 {
                     "id": "emma_death_trapdoor_open",
-                    "place": "emma_death_room",
                     "background": "emma_death_trapdoor_open.jpeg",
                     "interactive": {
                         "left": [
@@ -905,7 +888,6 @@
                 },
                 {
                     "id": "emma_death_room_open",
-                    "place": "emma_death_room",
                     "background": "emma_death_room_open.jpeg",
                     "interactive_inherit": "emma_death_room",
                     "interactive": {
@@ -940,7 +922,6 @@
             "scenes": [
                 {
                     "id": "cards_room",
-                    "place": "cards_room",
                     "background": "cards_room.jpeg",
                     "puzzle": "cards",
                     "objects": [
@@ -976,7 +957,6 @@
                 },
                 {
                     "id": "cards_zoom",
-                    "place": "cards_room",
                     "background": "cards_zoom.jpeg",
                     "interactive": {
                         "left": [
@@ -1034,7 +1014,6 @@
             "scenes": [
                 {
                     "id": "doorbells",
-                    "place": "doorbells_room",
                     "background": "doorbells.jpeg",
                     "puzzle": "doorbells",
                     "objects": [
@@ -1138,7 +1117,6 @@
                 },
                 {
                     "id": "doorbells_letter1",
-                    "place": "doorbells_room",
                     "background": "doorbells_letter1.jpeg",
                     "interactive": {
                         "left": [
@@ -1155,7 +1133,6 @@
                 },
                 {
                     "id": "doorbells_letter2",
-                    "place": "doorbells_room",
                     "background": "doorbells_letter2.jpeg",
                     "interactive": {
                         "left": [
@@ -1172,7 +1149,6 @@
                 },
                 {
                     "id": "doorbells_letter3",
-                    "place": "doorbells_room",
                     "background": "doorbells_letter3.jpeg",
                     "interactive": {
                         "left": [
@@ -1189,7 +1165,6 @@
                 },
                 {
                     "id": "doorbells_letter4",
-                    "place": "doorbells_room",
                     "background": "doorbells_letter4.jpeg",
                     "interactive": {
                         "left": [
@@ -1206,7 +1181,6 @@
                 },
                 {
                     "id": "doorbells_zoom",
-                    "place": "doorbells_room",
                     "background": "doorbells_zoom.jpeg",
                     "interactive": {
                         "left": [
@@ -1267,7 +1241,6 @@
             "scenes": [
                 {
                     "id": "emma_private_room",
-                    "place": "emma_private_room",
                     "background": "emma_private_room.jpeg",
                     "first_entry_actions": [
                         {
@@ -1342,7 +1315,6 @@
                 },
                 {
                     "id": "emma_private_table1",
-                    "place": "emma_private_room",
                     "background": "emma_private_table1.jpeg",
                     "objects": [
                         {
@@ -1377,7 +1349,6 @@
                 },
                 {
                     "id": "emma_private_table2",
-                    "place": "emma_private_room",
                     "background": "emma_private_table2.jpeg",
                     "entry_actions": [
                         {
@@ -1411,7 +1382,6 @@
                 },
                 {
                     "id": "emma_private_dog",
-                    "place": "emma_private_room",
                     "background": "emma_private_dog.jpeg",
                     "entry_actions": [
                         {
@@ -1430,7 +1400,6 @@
                 },
                 {
                     "id": "emma_private_door",
-                    "place": "emma_private_room",
                     "background": "emma_private_door.jpeg",
                     "puzzle": "emma_private_room",
                     "objects": [
@@ -1500,7 +1469,6 @@
             "scenes": [
                 {
                     "id": "elevator_closed",
-                    "place": "elevator",
                     "background": "emma_elevator_closed.jpeg",
                     "puzzle": "elevator_hints",
                     "first_entry_actions": [
@@ -1521,7 +1489,6 @@
                 },
                 {
                     "id": "elevator_open",
-                    "place": "elevator",
                     "background": "emma_elevator_open.jpeg",
                     "puzzle": "elevator_hints",
                     "interactive_inherit": "elevator_template"
