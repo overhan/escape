@@ -9,12 +9,14 @@
  *   - `stop_on_completion` on background_music_tween
  *   - per-player statistics (`statistics`, `ending` in puzzles), see ../js/run_stats.js
  *   - room transitions: the next room fades in after a correct answer (`transition` in puzzles)
+ *   - optional scene fades: `fade_on_entry: true` fades on the first visit through Navkolo's visitedScenes
  */
 (function () {
   const AUDIO_PATH = 'assets/audio/'
   const BACKGROUND_PATH = 'assets/background/'
   /** Fade-in of the next room after an answer typed by the player; `transition` on a puzzle overrides it. */
   const DEFAULT_TRANSITION = { color: '0x000000', duration: 1500 }
+  const FIRST_ENTRY_FADE_DURATION = 300
 
   /** Loads a game config and merges its `includes` like the old server did. */
   async function loadGameConfig (url) {
@@ -223,10 +225,72 @@
       if (transition && toOtherScene) {
         this.pendingTransition = null
       }
-      super.changeScene(newSceneId)
-      if (transition && toOtherScene) {
+
+      const destination = this.gameDescription.scenes[newSceneId]
+      const firstEntry = !this.gameState.visitedScenes.has(newSceneId)
+      const hasExplicitFade = this.actionListHasExplicitFade(this.actionListForCurrentTransition)
+      const shouldFadeFirstEntry = toOtherScene && destination && destination.fade_on_entry &&
+        firstEntry && !hasExplicitFade && !transition
+
+      if (shouldFadeFirstEntry) {
+        this.fadeThroughBlack(newSceneId)
+      } else {
+        super.changeScene(newSceneId)
+      }
+      if (transition && toOtherScene && !shouldFadeFirstEntry) {
         this.fadeInScene(transition)
       }
+    }
+
+    processActions (actions) {
+      const previousActionList = this.actionListForCurrentTransition
+      this.actionListForCurrentTransition = actions
+      try {
+        super.processActions(actions)
+      } finally {
+        this.actionListForCurrentTransition = previousActionList
+      }
+    }
+
+    actionListHasExplicitFade (actions) {
+      if (!Array.isArray(actions)) return false
+      for (const action of actions) {
+        if (action.guard && !this.checkGuard(action.guard)) continue
+        if (action.type === 'background_fade_tween') return true
+        if (action.type === 'grouped_actions' || action.type === 'delayed_actions') {
+          if (this.actionListHasExplicitFade(action.next)) return true
+        }
+        if (action.type === 'blocking_text') {
+          if (this.actionListHasExplicitFade(action.next)) return true
+        }
+        if (action.type === 'alternative') {
+          for (const alternatives of action.alternatives || []) {
+            if (this.actionListHasExplicitFade(alternatives)) return true
+          }
+        }
+      }
+      return false
+    }
+
+    fadeThroughBlack (newSceneId) {
+      const rect = this.uiElements.transitionRectangle
+      this.tweens.killTweensOf(rect)
+      rect.setFillStyle(0x000000).setAlpha(0)
+      this.tweens.add({
+        targets: rect,
+        alpha: 1,
+        duration: FIRST_ENTRY_FADE_DURATION,
+        ease: 'Sine.easeInOut',
+        onComplete: () => {
+          super.changeScene(newSceneId)
+          this.tweens.add({
+            targets: rect,
+            alpha: 0,
+            duration: FIRST_ENTRY_FADE_DURATION,
+            ease: 'Sine.easeInOut'
+          })
+        }
+      })
     }
 
     fadeInScene (transition) {

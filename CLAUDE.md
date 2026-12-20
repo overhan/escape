@@ -71,6 +71,11 @@ Format reference: navkolo's `test_config/config.json` at v1.1.0. Extras handled 
   from black (1.5 s; cancelled if the player clicks in the room first). `transition: {color?, duration?}`
   on a puzzle overrides it, also for codes entered by config actions (which have none by default);
   `transition: false` turns it off. The elevator ending's white light is plain `background_fade_tween`.
+- Optional first-entry scene fade: `fade_on_entry: true` on a scene performs a short black fade through
+  Navkolo's existing `gameState.visitedScenes` set. It is skipped when the transition action list already
+  contains a passing `background_fade_tween`.
+- A scene map for development is at `docs/map.html`; it merges character configs and shows scene thumbnails,
+  puzzle locks and transitions. Scene IDs can be selected and copied onto the development clipboard.
 - Shared stages serve all three characters. Steps for one character are guarded with
   `{"type": "variable", "variable": "character", "value": "john"}`, and the checker skips steps ruled out
   for the game it checks.
