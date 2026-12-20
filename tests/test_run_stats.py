@@ -135,7 +135,11 @@ def test_statistics_page_shows_last_run(page):
     assert page.locator('.stat-row h5').inner_text().startswith('Zelle')
     assert page.locator('.stat-row .badge.active').all_inner_texts() == ['??']
     assert 'game/assets/background/john_cell.jpeg' in page.locator('.stat-row img').get_attribute('src')
+    assert page.locator('#feedback-link').get_attribute('href').startswith('mailto:escapeoverhan@gmail.com?')
     assert 'John' in page.locator('#feedback-link').get_attribute('href')
+    donation = page.locator('#donation a')
+    assert donation.is_visible()
+    assert donation.get_attribute('href').startswith('https://www.aktion-deutschland-hilft.de/')
 
 
 def test_statistics_page_keeps_finished_run_after_new_game(page):

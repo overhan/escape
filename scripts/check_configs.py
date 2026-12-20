@@ -145,6 +145,8 @@ def check(game_id):
     for scene in scenes.values():
         if 'puzzle' in scene and scene['puzzle'] not in puzzles:
             errors.append(f'scene {scene["id"]}: unknown puzzle {scene["puzzle"]}')
+        if 'fade_on_entry' in scene and not isinstance(scene['fade_on_entry'], bool):
+            errors.append(f'scene {scene["id"]}: fade_on_entry must be true or false')
         for dep in scene.get('puzzle_depends_on', []):
             if dep not in puzzles:
                 errors.append(f'scene {scene["id"]}: unknown puzzle_depends_on {dep}')

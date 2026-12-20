@@ -1,0 +1,208 @@
+html,
+body {
+  min-height: 100%;
+}
+
+.map-page {
+  margin: 30px 0;
+}
+
+.map-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.map-controls select {
+  padding: 6px 10px;
+}
+
+.map-help {
+  color: #ccc;
+}
+
+.map-legend {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 10px;
+  color: #ccc;
+  align-items: center;
+}
+
+.legend-line {
+  display: inline-block;
+  width: 28px;
+  border-top: 2px dashed rgb(255, 212, 90);
+  margin-right: 7px;
+  vertical-align: middle;
+}
+
+.legend-line.shared {
+  width: 20px;
+  height: 12px;
+  border: 3px solid rgb(90, 180, 255);
+  border-top-style: solid;
+  vertical-align: middle;
+}
+
+#map-scroll {
+  width: 100%;
+  overflow: auto;
+  border: 1px solid #555;
+  background: #242424;
+}
+
+#map-canvas {
+  position: relative;
+  min-height: 300px;
+  width: 1100px;
+}
+
+.stage-label {
+  position: absolute;
+  color: rgb(255, 212, 90);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.scene-node {
+  position: absolute;
+  width: 220px;
+  height: 150px;
+  box-sizing: border-box;
+  border: 2px solid #777;
+  border-radius: 4px;
+  background: #111;
+  cursor: pointer;
+  overflow: hidden;
+  color: white;
+  text-align: left;
+  padding: 0;
+  font: inherit;
+}
+
+.scene-node:hover,
+.scene-node:focus {
+  border-color: rgb(255, 212, 90);
+  outline: none;
+}
+
+.scene-node.selected {
+  border-color: rgb(255, 212, 90);
+  box-shadow: 0 0 0 3px rgba(255, 212, 90, 0.25);
+}
+
+.scene-node.shared {
+  border: 4px solid rgb(90, 180, 255);
+}
+
+.scene-node.shared.selected {
+  border-color: rgb(255, 212, 90);
+  box-shadow: 0 0 0 3px rgba(255, 212, 90, 0.25), 0 0 0 6px rgba(90, 180, 255, 0.35);
+}
+
+.scene-node img {
+  display: block;
+  width: 220px;
+  height: 108px;
+  object-fit: cover;
+  background: #000;
+}
+
+.scene-node .scene-caption {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.15;
+  overflow: hidden;
+}
+
+.scene-node .lock {
+  flex: none;
+}
+
+.scene-node .fade-badge {
+  margin-left: 0;
+  border: 1px solid rgb(255, 212, 90);
+  color: rgb(255, 212, 90);
+  border-radius: 3px;
+  padding: 1px 3px;
+  font-size: 10px;
+}
+
+.scene-copy {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: #aaa;
+  cursor: pointer;
+  padding: 0;
+  line-height: 24px;
+  flex: none;
+}
+
+.scene-copy:hover,
+.scene-copy:focus {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  outline: none;
+}
+
+.transition-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.transition-edge {
+  stroke: #aaa;
+  stroke-width: 1.5;
+  fill: none;
+  marker-end: url(#arrow);
+}
+
+.transition-edge.enter-code {
+  stroke: rgb(255, 212, 90);
+  stroke-dasharray: 5 4;
+}
+
+.transition-edge.outgoing {
+  stroke-width: 4;
+  stroke: rgb(255, 238, 160);
+  filter: drop-shadow(0 0 3px rgba(255, 212, 90, 0.8));
+}
+
+.transition-edge.enter-code.outgoing {
+  stroke: rgb(255, 212, 90);
+}
+
+.edge-label {
+  position: absolute;
+  z-index: 3;
+  max-width: 210px;
+  padding: 3px 6px;
+  border-radius: 3px;
+  background: rgba(17, 17, 17, 0.95);
+  border: 1px solid rgb(255, 212, 90);
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.2;
+  pointer-events: none;
+  white-space: nowrap;
+}

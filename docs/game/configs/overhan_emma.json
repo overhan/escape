@@ -449,6 +449,7 @@
             "scenes": [
                 {
                     "id": "valentine_room",
+                    "fade_on_entry": true,
                     "background": "valentine_room.jpeg",
                     "objects": [
                         {
@@ -680,6 +681,7 @@
             "scenes": [
                 {
                     "id": "emma_death_room",
+                    "fade_on_entry": true,
                     "background": "emma_death_room.jpeg",
                     "first_entry_actions": [
                         {
@@ -922,6 +924,7 @@
             "scenes": [
                 {
                     "id": "cards_room",
+                    "fade_on_entry": true,
                     "background": "cards_room.jpeg",
                     "puzzle": "cards",
                     "objects": [
@@ -1014,6 +1017,7 @@
             "scenes": [
                 {
                     "id": "doorbells",
+                    "fade_on_entry": true,
                     "background": "doorbells.jpeg",
                     "puzzle": "doorbells",
                     "objects": [
@@ -1241,6 +1245,7 @@
             "scenes": [
                 {
                     "id": "emma_private_room",
+                    "fade_on_entry": true,
                     "background": "emma_private_room.jpeg",
                     "first_entry_actions": [
                         {
@@ -1469,6 +1474,7 @@
             "scenes": [
                 {
                     "id": "elevator_closed",
+                    "fade_on_entry": true,
                     "background": "emma_elevator_closed.jpeg",
                     "puzzle": "elevator_hints",
                     "first_entry_actions": [

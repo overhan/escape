@@ -487,6 +487,7 @@
             "scenes": [
                 {
                     "id": "map_room_door_dark",
+                    "fade_on_entry": true,
                     "background": "map_room_door_dark.jpeg",
                     "first_entry_actions": [
                         {
@@ -751,6 +752,7 @@
             "scenes": [
                 {
                     "id": "john_death_room",
+                    "fade_on_entry": true,
                     "background": "john_death_room.jpeg",
                     "first_entry_actions": [
                         {
@@ -1241,6 +1243,7 @@
             "scenes": [
                 {
                     "id": "pillars",
+                    "fade_on_entry": true,
                     "background": "pillars.jpeg",
                     "objects": [
                         {
@@ -1371,6 +1374,7 @@
             "scenes": [
                 {
                     "id": "john_private_room",
+                    "fade_on_entry": true,
                     "background": "john_private_room.jpeg",
                     "first_entry_actions": [
                         {
@@ -1644,6 +1648,7 @@
             "scenes": [
                 {
                     "id": "elevator_closed",
+                    "fade_on_entry": true,
                     "background": "john_elevator_closed.jpeg",
                     "puzzle": "elevator_hints",
                     "first_entry_actions": [
