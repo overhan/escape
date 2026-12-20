@@ -247,6 +247,13 @@
                 {
                     "type": "go_to_scene",
                     "scene": "emma_cell"
+                },
+                {
+                    "type": "play_audio",
+                    "audio": "gong",
+                    "audio_config": {
+                        "volume": 0.5
+                    }
                 }
             ],
             "scenes": [
@@ -272,13 +279,6 @@
                         {
                             "type": "set_background_music",
                             "audio": "background_indoor"
-                        },
-                        {
-                            "type": "play_audio",
-                            "audio": "gong",
-                            "audio_config": {
-                                "volume": 0.5
-                            }
                         },
                         {
                             "type": "delayed_actions",
