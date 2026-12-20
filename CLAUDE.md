@@ -67,10 +67,6 @@ Format reference: navkolo's `test_config/config.json` at v1.1.0. Extras handled 
 - `statistics: {group, caption, close_group: {caption?, thumbnail}}` on puzzles feeds the statistics page.
   A `close_group` ends a room. `thumbnail` is a file name in `game/assets/background/`.
 - `ending: "<name>"` on a puzzle marks the run as finished.
-- Room transitions: after an answer typed by the player loads a new stage, the next scene change fades in
-  from black (1.5 s; cancelled if the player clicks in the room first). `transition: {color?, duration?}`
-  on a puzzle overrides it, also for codes entered by config actions (which have none by default);
-  `transition: false` turns it off. The elevator ending's white light is plain `background_fade_tween`.
 - Optional first-entry scene fade: `fade_on_entry: true` on a scene performs a short black fade through
   Navkolo's existing `gameState.visitedScenes` set. It is skipped when the transition action list already
   contains a passing `background_fade_tween`.
